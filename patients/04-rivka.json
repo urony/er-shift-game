@@ -1,0 +1,127 @@
+{
+  "id": "rivka",
+  "name": "רבקה שטרן",
+  "age": 74,
+  "sex": "female",
+  "headline": "המילים לא יוצאות",
+  "hiddenDiagnosis": "אירוע מוחי איסכמי: חסימה של העורק המוחי האמצעי השמאלי, על רקע פרפור פרוזדורים שהפסיקה לטפל בו",
+  "arrivalMinute": 20,
+  "arrivalStyle": "אמבולנס, סירנה, הודעה בכל המסכים",
+  "trueUrgency": 1,
+  "triage": {"complaint": "פתאום לא מדברת ויד ימין חלשה", "nurseNote": "אמבולנס! הבת אומרת שזה קרה בארוחת צהריים. צריך אתכם עכשיו."},
+  "vitals": {"hr": 108, "hrNote": "לא סדיר", "bp": "194/104", "rr": 18, "spo2": 95, "temp": 36.6},
+  "weightKg": 66,
+  "persona": {
+    "character": "מורה לספרות בדימוס, עצמאית וגאה. מבינה כל מה שאומרים לה ולא מצליחה להוציא מילים. מתוסכלת, דומעת, מנסה שוב ושוב.",
+    "speech": "מילים בודדות ומקוטעות: \"כן... לא... ה... הספ...\". לפעמים מילה לא נכונה. עונה נכון בהנהון.",
+    "secret": "הפסיקה לפני שלושה שבועות את מדלל הדם כי היו לה שטפי דם בידיים והתביישה. לא סיפרה לבת.",
+    "arc": "אם מדברים אליה ישירות ובסבלנות ולא רק אל הבת, היא לוחצת את היד של התלמיד. אם מטפלים בזמן, בסוף היא אומרת מילה שלמה: \"תודה\"."
+  },
+  "companion": {"name": "מיכל", "role": "בתה", "character": "מדברת מהר ומבולבלת בזמנים. בתחילה אומרת \"היא לא הרגישה טוב מהבוקר\". רק בשאלה מדויקת מתברר שבשעה 12:35 אמה עוד דיברה רגיל."},
+  "openingLine": "ה... ה... (מרימה את יד שמאל ומצביעה על הפה) ...לא.",
+  "history": {
+    "what_happened": {"answer": "ה... לא... (בוכה)", "companionAdds": "ישבנו לאכול, הכף נפלה לה מהיד, והיא התחילה לדבר ג'יבריש.", "key": true},
+    "onset": {"answer": "(מנענעת בראש)", "companionAdds": "היום... היא לא הרגישה משהו מהבוקר. עייפה כזאת."},
+    "last_normal": {"answer": "(מנסה להראות באצבעות)", "companionAdds": "רגע, בדיוק: באחת פחות עשרים וחמש היא עוד הקריאה לי מתכון בקול. הסתכלתי על השעון כי שמתי טיימר. אז היא דיברה מצוין.", "key": true, "critical": true},
+    "activity": {"answer": "ה... מרק.", "companionAdds": "אכלנו מרק."},
+    "weakness": {"answer": "(מנסה להרים את יד ימין ולא מצליחה) לא.", "companionAdds": "גם הרגל. הפרמדיקים סחבו אותה.", "key": true},
+    "speech_vision": {"answer": "ה... ספ... ספל. לא. (מתוסכלת)", "companionAdds": "היא מורה לספרות. אין מצב שהיא מדברת ככה.", "key": true},
+    "headache": {"answer": "(מנענעת: לא)", "companionAdds": "היא לא התלוננה על ראש ולא נפלה.", "key": true},
+    "diseases": {"answer": "(מצביעה על הלב)", "companionAdds": "לחץ דם, ומשהו עם הקצב של הלב. פרפור.", "key": true},
+    "medications": {"answer": "(מצביעה על התיק)", "companionAdds": "כדור ללחץ דם, ומדלל דם. היא מסודרת עם זה.", "key": true},
+    "adherence": {"answer": "(מהססת, ואז מנענעת: לא. מראה את שטפי הדם על הזרוע)", "companionAdds": "אמא? ...הפסקת את המדלל?! (בודקת בקופסה) יש פה שלושה שבועות של כדורים שלא נלקחו.", "key": true, "critical": true},
+    "surgery_bleeding": {"answer": "(מנענעת: לא)", "companionAdds": "לא היה ניתוח, ולא דימום חוץ מהסימנים הכחולים.", "key": true},
+    "previous": {"answer": "(מנענעת: לא)", "companionAdds": "אף פעם."},
+    "allergies": {"answer": "(מנענעת: לא)", "companionAdds": "אין לה."},
+    "smoking": {"answer": "(מנענעת: לא)"},
+    "alcohol": {"answer": "(מנענעת: לא)", "companionAdds": "יין בקידוש."},
+    "food": {"answer": "מ... מרק."},
+    "breath": {"answer": "(מנענעת: לא)"},
+    "nausea": {"answer": "(מנענעת: לא)"},
+    "palpitations": {"answer": "(מנידה בראש: קצת)"},
+    "family": {"answer": "...", "companionAdds": "אמא שלה קיבלה שבץ בגיל שמונים."},
+    "weight": {"answer": "...", "companionAdds": "שישים ושש, שקלו אותה בקופת חולים."},
+    "orientation": {"answer": "רי... רי... (מהנהנת כשאומרים \"רבקה\")"},
+    "worry": {"answer": "(אוחזת בידכם ובוכה)"},
+    "reassure": {"answer": "(לוחצת את היד שלכם. מהנהנת.)"},
+    "private_talk": {"answer": "(היא לא יכולה לספר בעצמה. כדאי להשאיר את הבת.)"}
+  },
+  "exam": {
+    "general": "ערנית, מבוהלת, מנסה לדבר.",
+    "neuro_face": "זווית הפה הימנית שמוטה. את המצח היא מקמטת משני הצדדים.",
+    "neuro_strength": "יד ימין לא מתרוממת נגד כוח הכובד, רגל ימין חלשה. צד שמאל תקין.",
+    "neuro_speech": "מבינה הוראות פשוטות. לא מצליחה להפיק משפט או לחזור על מילה.",
+    "pupils": "המבט נוטה שמאלה. אישונים שווים.",
+    "heart": "קצב לא סדיר לחלוטין.",
+    "lungs": "נקיות.",
+    "skin": "שטפי דם ישנים, צהבהבים, על האמות.",
+    "belongings": "קופסת כדורים שבועית. תאי מדלל הדם של שלושת השבועות האחרונים מלאים. מכתב שחרור: פרפור פרוזדורים, אפיקסבן."
+  },
+  "tests": {
+    "glucose": {"result": "118 mg/dL (תקין). זה לא היפוגליקמיה.", "key": true},
+    "ct_head": {"result": "אין דימום. העורק המוחי האמצעי משמאל נראה בהיר (חשד לקריש).", "key": true},
+    "cta": {"result": "חסימה של העורק המוחי האמצעי השמאלי בתחילתו. מתאים לשליפת קריש.", "key": true},
+    "ecg": {"result": "פרפור פרוזדורים, 108 בדקה.", "key": true},
+    "coag": {"result": "INR 1.0. אין עדות להשפעת נוגדי קרישה (בדיקה זו לבדה לא מזהה אפיקסבן, ולכן חשוב לברר מתי נלקחה המנה האחרונה)."},
+    "cbc": {"result": "תקינה, טסיות תקינות."},
+    "chem": {"result": "תקין."},
+    "troponin": {"result": "מתחת לסף (תקין)"},
+    "echo": {"result": "עלייה שמאלית מורחבת."}
+  },
+  "treatments": {
+    "bp_lower": {"grade": "critical", "response": "לחץ הדם ירד ל-172/96. עכשיו מותר לתת ממיס קרישים.", "vitals": {"bp": "172/96"}, "why": "ממיס קרישים בלחץ דם מעל 185/110 מעלה את הסיכון לדימום במוח. מורידים בזהירות, לא עד לתקין."},
+    "thrombolysis": {"grade": "critical", "requires": ["test:glucose", "test:ct_head", "treat:bp_lower"], "response": "הנוירולוג מאשר. התרופה בפנים.", "effect": "improve",
+      "ifMissing": {
+        "test:ct_head": {"blocked": true, "response": "הרוקח עוצר אתכם: \"בלי CT? אם זה דימום אתם הורגים אותה.\""},
+        "treat:bp_lower": {"blocked": true, "response": "האחות: \"לחץ הדם 194/104. אי אפשר לתת ככה.\""},
+        "test:glucose": {"blocked": true, "response": "הנוירולוג: \"מישהו בדק לה סוכר?\""}
+      }
+    },
+    "thrombectomy": {"grade": "critical", "requires": ["test:cta"], "response": "צוות צנתור המוח: \"מעולה, תעלו אותה.\"", "effect": "improve",
+      "ifMissing": {"test:cta": {"blocked": true, "response": "\"איפה הקריש? תשלחו הדמיה של כלי הדם.\""}}},
+    "monitor": {"grade": "helpful", "response": "פרפור פרוזדורים על המוניטור."},
+    "iv_line": {"grade": "helpful", "response": "נפתח עירוי ביד שמאל."},
+    "aspirin": {"grade": "harmful", "response": "היא משתעלת, הכדור כמעט נכנס לקנה.", "why": "לא נותנים אספירין לפני CT (אולי זה דימום), לא ביממה שאחרי ממיס קרישים, ולא בבליעה לפני בדיקת בליעה."},
+    "heparin": {"grade": "harmful", "response": "הנוירולוג בצעקה: \"מי נתן הפרין?!\" עכשיו אסור לתת ממיס קרישים.", "why": "בשלב החריף נוגד קרישה מעלה את סיכון הדימום ופוסל את הטיפול העיקרי.", "effect": "blocks:thrombolysis"},
+    "sweet_drink": {"grade": "harmful", "response": "היא נחנקת ומשתעלת.", "why": "אחרי שבץ הבליעה עלולה להיפגע."},
+    "food": {"grade": "harmful", "response": "היא נחנקת.", "why": "אחרי שבץ לא אוכלים לפני בדיקת בליעה."},
+    "oxygen": {"grade": "unneeded", "response": "ניתן חמצן.", "why": "ריווי 95% תקין."},
+    "glucose_iv": {"grade": "harmful", "response": "הסוכר קפץ ל-240.", "why": "הסוכר תקין, וסוכר גבוה מחמיר את הנזק המוחי."}
+  },
+  "timeline": [
+    {"id": "daughter", "afterMinutes": 4, "unlessDone": ["thrombolysis"], "message": "מיכל תופסת אתכם במסדרון: \"אמרו לי שכל דקה חשובה. למה לא קורה כלום?\""},
+    {"id": "brain_cells", "afterMinutes": 10, "unlessDone": ["thrombolysis", "thrombectomy"], "message": "הנוירולוג: \"עוברות הדקות. בכל דקה מתים כמעט שני מיליון תאי עצב.\""},
+    {"id": "worse", "afterMinutes": 22, "unlessDone": ["thrombolysis", "thrombectomy"], "message": "רבקה כבר לא עוקבת אחרי הוראות. הנזק מתרחב."},
+    {"id": "better", "afterTreatment": "thrombectomy", "afterMinutes": 6, "message": "טלפון מצנתור המוח: \"הקריש בחוץ. היא הזיזה את יד ימין ואמרה 'תודה'.\""}
+  ],
+  "diagnosis": {
+    "correct": "stroke",
+    "options": ["אירוע מוחי איסכמי", "דימום מוחי", "היפוגליקמיה", "שיתוק פנים היקפי", "התקף חרדה"],
+    "disposition": "stroke_unit"
+  },
+  "debrief": {
+    "mustDo": [
+      {"action": "ask:last_normal", "why": "החלון לטיפול נמדד מהרגע האחרון שבו הייתה תקינה, לא מהרגע שמצאו אותה."},
+      {"action": "test:glucose", "withinMinutes": 4, "why": "היפוגליקמיה מתחזה לשבץ."},
+      {"action": "test:ct_head", "withinMinutes": 5, "why": "רק הדמיה מבדילה בין קריש לדימום."},
+      {"action": "ask:adherence", "why": "אם הייתה לוקחת את מדלל הדם, ממיס הקרישים היה אסור."},
+      {"action": "treat:thrombolysis", "withinMinutes": 18, "why": "אפשרי עד 4.5 שעות, ומוקדם טוב בהרבה."},
+      {"action": "treat:thrombectomy", "why": "חסימה של כלי גדול: שולפים את הקריש."}
+    ],
+    "mustAvoid": ["aspirin", "heparin", "food", "sweet_drink"],
+    "teachingPoints": [
+      "פנים, יד, דיבור, זמן.",
+      "פגיעה בהמיספרה השמאלית: חולשה בצד ימין ופגיעה בדיבור.",
+      "בפרפור פרוזדורים נוצרים קרישים בעלייה השמאלית, והם יכולים להגיע למוח.",
+      "שיתוק מרכזי חוסך את המצח. שיתוק של עצב הפנים לא.",
+      "להפסיק תרופה בלי לספר לרופא עלול לעלות ביוקר."
+    ],
+    "curriculumLinks": ["אזורי המוח ותפקידם", "הצטלבות מסלולי העצבים", "פרפור פרוזדורים", "קרישת דם", "מחזור הדם הגדול"]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a 74 year old woman, short silver hair, reading glasses on a chain, elegant cardigan, lying on an emergency room stretcher, right corner of mouth drooping, intelligent frustrated eyes. Respectful, soft hospital light. No text.",
+    "imageStates": {"worse": "same woman, drowsy, eyes half closed", "better": "same woman, smiling faintly, raising her right hand"},
+    "voice": "אישה בת 74, קול רך ותרבותי. מילים בודדות, מאומצות, עם הפסקות ארוכות.",
+    "voiceLines": ["ה... ה... לא.", "ספ... ספל. לא.", "תו... תודה."]
+  }
+}

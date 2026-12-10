@@ -1,0 +1,57 @@
+# בדיקת שלמות: כל מזהה בתיקי המטופלים קיים בקטלוג ובבנק השאלות.
+# הרצה: python tools/validate.py
+import json, pathlib, sys
+
+sys.stdout.reconfigure(encoding="utf-8")
+root = pathlib.Path(__file__).resolve().parent.parent
+load = lambda p: json.loads(p.read_text(encoding="utf-8"))
+catalog = load(root / "data" / "catalog.json")
+intents = load(root / "data" / "intents.json")["intents"]
+events = load(root / "data" / "events.json")["events"]
+patients = [load(p) for p in sorted((root / "patients").glob("*.json"))]
+errors = []
+
+def check(ids, allowed, where):
+    for i in ids:
+        if i not in allowed:
+            errors.append(f"{where}: מזהה לא מוכר '{i}'")
+
+for p in patients:
+    n = p["id"]
+    check(p["history"], intents, f"{n}.history")
+    check(p.get("recovery", {}).get("history", {}), intents, f"{n}.recovery")
+    check(p["exam"], catalog["exams"], f"{n}.exam")
+    check(p["tests"], catalog["tests"], f"{n}.tests")
+    check(p["treatments"], catalog["treatments"], f"{n}.treatments")
+    check([p["diagnosis"]["disposition"]], catalog["dispositions"], f"{n}.disposition")
+    check(p["debrief"]["mustAvoid"], p["treatments"], f"{n}.mustAvoid")
+    for m in p["debrief"]["mustDo"]:
+        kind, i = m["action"].split(":")
+        table = {"test": p["tests"], "treat": p["treatments"], "ask": p["history"]}[kind]
+        check([i], table, f"{n}.mustDo")
+    for t, v in p["treatments"].items():
+        for req in v.get("requires", []):
+            kind, i = req.split(":")
+            check([i], catalog["tests" if kind == "test" else "treatments"], f"{n}.{t}.requires")
+        if "recoverWith" in v:
+            check([v["recoverWith"]], catalog["treatments"], f"{n}.{t}.recoverWith")
+    for step in p["timeline"]:
+        check(step.get("unlessDone", []), catalog["treatments"], f"{n}.timeline.{step['id']}")
+        if "afterTreatment" in step:
+            check([step["afterTreatment"]], catalog["treatments"], f"{n}.timeline.{step['id']}")
+        if "emergency" in step:
+            check([step["emergency"]["needs"]], catalog["treatments"], f"{n}.timeline.{step['id']}")
+
+ids = {p["id"] for p in patients}
+for e in events:
+    if "patient" in e:
+        check([e["patient"]], ids, f"event.{e['id']}")
+
+for p in patients:
+    print(f"{p['name']}: {len(p['history'])} תשובות, {len(p['exam'])} ממצאים בבדיקה, "
+          f"{len(p['tests'])} בדיקות מותאמות, {len(p['treatments'])} טיפולים עם תגובה")
+print(f"בנק שאלות: {len(intents)} | הפרעות: {len(events)}")
+if errors:
+    print("\n".join(errors))
+    sys.exit(1)
+print("תקין: אין מזהים שבורים.")

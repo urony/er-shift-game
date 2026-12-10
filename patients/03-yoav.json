@@ -1,0 +1,122 @@
+{
+  "id": "yoav",
+  "name": "יואב ברק",
+  "age": 23,
+  "sex": "male",
+  "headline": "\"הוא פשוט שיכור\"",
+  "hiddenDiagnosis": "היפוגליקמיה קשה בסוכרת מסוג 1, אחרי אלכוהול, כדורגל ודילוג על ארוחה",
+  "arrivalMinute": 8,
+  "trueUrgency": 1,
+  "triage": {"complaint": "בלבול והתנהגות אלימה, כנראה אלכוהול", "nurseNote": "חברה הביאה אותו מהמעונות. מריח מאלכוהול. דחף את המאבטח. שמתי אותו בחדר, שיתפכח."},
+  "vitals": {"hr": 118, "bp": "132/72", "rr": 20, "spo2": 98, "temp": 36.1},
+  "weightKg": 72,
+  "persona": {
+    "character": "כשהסוכר נמוך: תוקפני, מבולבל, חוזר על עצמו, לא שיתופי. אחרי גלוקוז: סטודנט לתואר ראשון, מנומס, מצחיק ונבוך מאוד, מתנצל בלי סוף.",
+    "speech": "לפני: מילים מרוחות, משפטים קצרים וכועסים. אחרי: רהוט, \"וואי, סליחה, באמת סליחה.\"",
+    "secret": "לא אוהב שיודעים שיש לו סוכרת. החברה החדשה, נועה, יודעת רק במעורפל.",
+    "arc": "המהפך אחרי הגלוקוז הוא רגע השיא: אותו אדם, פתאום אחר."
+  },
+  "companion": {"name": "נועה", "role": "חברה מהמעונות", "character": "לחוצה, מרגישה אשמה, עונה בכנות אבל לא יודעת מה חשוב. מספרת על הסוכרת רק כששואלים על מחלות, תרופות או זריקות."},
+  "openingLine": "עזבו אותי... אמרתי לכם... עזבו... איפה הנעל שלי.",
+  "history": {
+    "what_happened": {"answer": "כלום! לא קרה כלום! תעזבו!", "companionAdds": "היינו על הדשא אחרי המשחק, ופתאום הוא התחיל לדבר שטויות."},
+    "onset": {"answer": "מה... מתי מה...", "companionAdds": "לפני חצי שעה בערך. קודם הוא היה לגמרי רגיל.", "key": true},
+    "last_normal": {"answer": "...", "companionAdds": "לפני שעה הוא עוד צחק איתנו."},
+    "activity": {"answer": "ניצחנו. שלוש אחת.", "companionAdds": "שעתיים כדורגל, ואז ישר לבירות.", "key": true},
+    "alcohol": {"answer": "שתי... שבע... לא יודע.", "companionAdds": "שתי בירות, באמת. זה לא מסביר איך הוא נראה.", "key": true},
+    "food": {"answer": "לא רעב!", "companionAdds": "הוא לא אכל כלום מהצהריים. אמר שיאכל אחר כך.", "key": true},
+    "diseases": {"answer": "אין לי! אין!", "companionAdds": "רגע... יש לו סוכרת. הוא מזריק, אני חושבת.", "key": true, "critical": true},
+    "medications": {"answer": "אל תיגעו בתיק.", "companionAdds": "יש לו כזה עט עם מחט בתיק. אינסולין?", "key": true},
+    "insulin_dose": {"answer": "הזרקתי... כן... כמו תמיד.", "companionAdds": "ראיתי אותו מזריק לפני המשחק.", "key": true},
+    "exercise": {"answer": "שלוש אחת!", "companionAdds": "שעתיים רצוף."},
+    "drugs": {"answer": "מה אתה שוטר?", "companionAdds": "לא. בטוח שלא."},
+    "headache": {"answer": "לא נגעו בי!", "companionAdds": "הוא לא נפל ולא קיבל מכה."},
+    "orientation": {"answer": "יואב. אנחנו... במגרש.", "key": true},
+    "sweating": {"answer": "חם פה!", "companionAdds": "הוא מזיע ורועד, ובחוץ קר."},
+    "weakness": {"answer": "(מנופף בשתי הידיים) תעזוב!"},
+    "speech_vision": {"answer": "אתם... שניים. שלושה."},
+    "allergies": {"answer": "...", "companionAdds": "לא יודעת."},
+    "previous": {"answer": "...", "companionAdds": "שותף שלו אמר שפעם בצבא קרה משהו כזה."},
+    "smoking": {"answer": "לא!"},
+    "family": {"answer": "אמא שלי תהרוג אותי."},
+    "weight": {"answer": "שבעים... משהו."},
+    "reassure": {"answer": "אל תגיד לי להירגע!"}
+  },
+  "recovery": {
+    "trigger": "glucose_iv",
+    "delayMinutes": 2,
+    "openingLine": "רגע... איפה אני? ...וואי. דחפתי מישהו? אני ממש מצטער.",
+    "vitals": {"hr": 84, "bp": "122/74", "rr": 14},
+    "history": {
+      "what_happened": {"answer": "הזרקתי לפני המשחק כמו תמיד, אחר כך לא היה לי זמן לאכול, ואז הבירות."},
+      "insulin_dose": {"answer": "ארוך טווח בערב, וקצר לפני אוכל. הזרקתי קצר כי חשבתי שנאכל. לא אכלנו.", "key": true},
+      "diseases": {"answer": "סוכרת סוג 1, מגיל אחת עשרה."},
+      "food": {"answer": "משהו בצהריים. עכשיו אני גווע."},
+      "previous": {"answer": "פעם אחת בצבא. מאז הייתי זהיר. עד היום."},
+      "alcohol": {"answer": "שתי בירות. באמת."},
+      "orientation": {"answer": "יואב ברק, בן 23, ונראה לי שאני במיון."},
+      "reassure": {"answer": "תודה. באמת."}
+    }
+  },
+  "exam": {
+    "general": "תוקפני ומבולבל, מזיע מאוד, רועד.",
+    "skin": "חיוור, קר ולח. סימני הזרקה קטנים בבטן.",
+    "neuro_strength": "מזיז את כל הגפיים בכוח שווה.",
+    "neuro_speech": "דיבור מרוח, לא מבצע הוראות.",
+    "neuro_face": "הפנים סימטריות.",
+    "pupils": "אישונים רחבים, שווים ומגיבים לאור. אין סימן לחבלה.",
+    "heart": "דופק מהיר וסדיר.",
+    "abdomen": "רכה. סימני הזרקה.",
+    "belongings": "עט אינסולין, חיישן סוכר שהתנתק, וחטיף שלא נפתח."
+  },
+  "tests": {
+    "glucose": {"result": "34 mg/dL: נמוך מאוד!", "key": true, "afterTreatment": {"glucose_iv": "156 mg/dL"}},
+    "alcohol": {"result": "0.6 g/L: שתה, אבל לא בכמות שמסבירה את המצב."},
+    "ecg": {"result": "טכיקרדיית סינוס."},
+    "ct_head": {"result": "תקין.", "note": "בזבוז: ה-CT תפוס, ובינתיים הסוכר לא טופל."},
+    "chem": {"result": "אשלגן 3.7 (תקין-נמוך). קריאטינין תקין."},
+    "blood_gas": {"result": "תקין, בלי חמצת."},
+    "tox": {"result": "שלילית."}
+  },
+  "treatments": {
+    "glucose_iv": {"grade": "critical", "response": "הגלוקוז זורם. אחרי שתי דקות יואב ממצמץ ומסתכל סביבו.", "effect": "recover"},
+    "iv_line": {"grade": "helpful", "response": "צריך שניים שיחזיקו אותו. העירוי בפנים."},
+    "glucagon": {"grade": "partial", "response": "שיפור איטי וחלקי. הסוכר 52.", "why": "גלוקגון מפרק גליקוגן בכבד. אחרי צום, מאמץ ואלכוהול המאגרים כמעט ריקים."},
+    "sweet_drink": {"grade": "context", "beforeRecovery": {"grade": "harmful", "response": "הוא משתנק ומשתעל. חלק נכנס לקנה הנשימה.", "why": "לא נותנים לשתות לאדם מבולבל: סכנת שאיפה לריאות."}, "afterRecovery": {"grade": "helpful", "response": "שותה בשקיקה."}},
+    "food": {"grade": "context", "beforeRecovery": {"grade": "harmful", "response": "הוא זורק את הסנדוויץ'. וחתיכה כמעט נתקעת לו.", "why": "לא מאכילים אדם מבולבל."}, "afterRecovery": {"grade": "critical", "response": "\"זה הסנדוויץ' הכי טוב בחיים שלי.\" הסוכר יישאר יציב."}},
+    "insulin": {"grade": "harmful", "response": "יואב מתחיל לפרכס.", "effect": "crash", "why": "אינסולין מוריד סוכר שכבר נמוך באופן מסכן חיים.", "recoverWith": "glucose_iv"},
+    "benzo": {"grade": "harmful", "response": "הוא נרדם. עכשיו אי אפשר לדעת אם המוח שלו מתאושש.", "why": "הרגעה מסתירה את הירידה בהכרה והסוכר נשאר נמוך."},
+    "fluids": {"grade": "unneeded", "response": "נוזלים בלי סוכר לא יעזרו."}
+  },
+  "timeline": [
+    {"id": "worse", "afterMinutes": 4, "unlessDone": ["glucose_iv"], "message": "נועה: \"הוא הפסיק לצעוק... הוא כמעט לא מגיב.\"", "vitals": {"hr": 126}},
+    {"id": "seizure", "afterMinutes": 9, "unlessDone": ["glucose_iv"], "message": "יואב מפרכס!", "emergency": {"needs": "glucose_iv", "withinSeconds": 90, "success": "הפרכוס נפסק. לאט לאט הוא חוזר.", "fail": "צוות החייאה לוקח אותו לטיפול נמרץ. ייתכן נזק מוחי."}},
+    {"id": "relapse", "afterTreatment": "glucose_iv", "afterMinutes": 10, "unlessDone": ["food"], "message": "יואב שוב מזיע ומדבר לאט. הסוכר 58.", "vitals": {"hr": 108}}
+  ],
+  "diagnosis": {
+    "correct": "hypoglycemia",
+    "options": ["היפוגליקמיה", "שכרות", "אירוע מוחי", "שימוש בסמים", "חבלת ראש"],
+    "disposition": "observation"
+  },
+  "debrief": {
+    "mustDo": [
+      {"action": "test:glucose", "withinMinutes": 5, "why": "בכל אדם מבולבל בודקים סוכר ראשון. דקה אחת."},
+      {"action": "treat:glucose_iv", "withinMinutes": 7, "why": "המוח תלוי בגלוקוז."},
+      {"action": "treat:food", "why": "הגלוקוז לווריד נגמר מהר, והאינסולין עדיין פועל."}
+    ],
+    "mustAvoid": ["insulin", "benzo"],
+    "teachingPoints": [
+      "\"שיכור\" היא אבחנה מסוכנת. היפוגליקמיה נראית בדיוק ככה.",
+      "הזעה, רעד ודופק מהיר הם אדרנלין. בלבול ותוקפנות הם מוח בלי גלוקוז.",
+      "אלכוהול מעכב ייצור גלוקוז חדש בכבד. מאמץ מרוקן מאגרים. אינסולין בלי אוכל משלים את המשולש.",
+      "אחרי שהמטופל מתעורר העבודה לא נגמרה: אוכל, בדיקה חוזרת והשגחה."
+    ],
+    "curriculumLinks": ["אינסולין וגלוקגון", "גליקוגן וגלוקונאוגנזה בכבד", "סוכרת סוג 1", "משוב שלילי"]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a 23 year old man, sweaty messy brown hair, football jersey with grass stains, sitting on an emergency room bed, confused and agitated, unfocused eyes. Soft hospital light. No text.",
+    "imageStates": {"worse": "same man slumped, eyes closed", "better": "same man, alert, embarrassed smile, holding a sandwich"},
+    "voice": "גבר צעיר. לפני הטיפול: דיבור מרוח, כועס, איטי. אחרי: ברור, חם ומתנצל. אותו קול.",
+    "voiceLines": ["עזבו אותי... איפה הנעל שלי.", "אל תיגעו בתיק!", "רגע... איפה אני? וואי, אני ממש מצטער."]
+  }
+}
