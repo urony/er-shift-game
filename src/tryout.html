@@ -123,14 +123,15 @@ function panel(id) {
   table.innerHTML = "<tr><th>מדד</th><th>תוצאה</th><th>תקין</th></tr>";
   for (const [key, name, unit, range, normal] of catalog.panels[id]) {
     const value = patient.panels[id]?.[key] ?? normal;
-    const [lo, hi] = range.split("-").map(Number);
+    const shown = (patient.sex === "female" && catalog.femaleRanges[key]) || range;
+    const [lo, hi] = shown.split("-").map(Number);
     const out = +value < lo || +value > hi;
     const tr = table.insertRow();
     tr.insertCell().textContent = name;
     const cell = tr.insertCell();
     cell.innerHTML = `<bdi dir="ltr">${value} ${unit}</bdi>${out ? (+value > hi ? " ▲" : " ▼") : ""}`;
     if (out) cell.className = "abn";
-    tr.insertCell().innerHTML = `<bdi dir="ltr">${range}</bdi>`;
+    tr.insertCell().innerHTML = `<bdi dir="ltr">${shown}</bdi>`;
   }
   d.append(table);
   $("log").scrollTop = $("log").scrollHeight;

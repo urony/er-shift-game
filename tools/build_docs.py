@@ -209,6 +209,8 @@ def patients_doc(out):
         for panel, values in p["panels"].items():
             for key, name, unit, rng, normal in cat["panels"][panel]:
                 if key in values:
+                    if p["sex"] == "female":
+                        rng = cat["femaleRanges"].get(key, rng)
                     lo, hi = map(float, rng.split("-"))
                     if not lo <= float(values[key]) <= hi:
                         rows.append([name, f"{values[key]} {unit}", rng])

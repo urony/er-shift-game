@@ -261,7 +261,8 @@
       "response": "לחץ הדם עלה ל-112/70. החדר הימני צריך מילוי.",
       "vitals": {
         "bp": "112/70"
-      }
+      },
+      "repeatable": true
     },
     "heparin": {
       "grade": "helpful",
@@ -346,6 +347,26 @@
       "grade": "harmful",
       "response": "הדופק עולה והכאב מתגבר.",
       "why": "אין בעיה בסימפונות, ודופק מהיר מעמיס על הלב."
+    },
+    "paper_bag": {
+      "grade": "harmful",
+      "response": "הנשימה נהיית קשה יותר.",
+      "why": "שקית מורידה חמצן. מסוכן, ולא מטפל בשום דבר."
+    },
+    "food": {
+      "grade": "harmful",
+      "response": "\"סוף סוף.\" ואז הוא מקיא.",
+      "why": "לפני צנתור לא אוכלים."
+    },
+    "sweet_drink": {
+      "grade": "harmful",
+      "response": "הוא מקיא.",
+      "why": "לפני צנתור לא שותים."
+    },
+    "steroids": {
+      "grade": "harmful",
+      "response": "המצב מחמיר.",
+      "why": "עלולים להזיק לריפוי שריר הלב אחרי אוטם."
     }
   },
   "timeline": [

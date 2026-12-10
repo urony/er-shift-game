@@ -236,7 +236,8 @@
     },
     "coag": {},
     "blood_gas": {
-      "lactate": "3.1"
+      "lactate": "3.1",
+      "hco3": "21"
     }
   },
   "treatments": {
@@ -245,12 +246,13 @@
       "response": "פותחים שני עירויים רחבים."
     },
     "fluids": {
-      "grade": "helpful",
+      "grade": "critical",
       "response": "לחץ הדם עלה ל-106/68.",
       "vitals": {
         "bp": "106/68",
         "hr": 108
-      }
+      },
+      "repeatable": true
     },
     "blood_transfusion": {
       "grade": "critical",
@@ -265,18 +267,29 @@
       "ifMissing": {
         "test:blood_type": {
           "blocked": true,
-          "response": "בנק הדם: \"בלי סוג דם והצלבה? תשלחו דגימה.\""
+          "waivedAfterEvent": "collapse",
+          "response": "בנק הדם: \"שלחו עכשיו דגימה לסוג והצלבה. אם הוא קורס, נשחרר מיד דם מסוג O.\""
         }
-      }
+      },
+      "repeatable": true
     },
     "ppi": {
-      "grade": "critical",
+      "grade": "helpful",
       "response": "ניתן לווריד. מפחית את החומצה ועוזר לקריש להחזיק."
     },
     "gastroscopy": {
       "grade": "critical",
       "response": "הגסטרואנטרולוג: \"נשמע כמו דימום פעיל. מורידים אותו אליי.\"",
-      "effect": "stabilize"
+      "effect": "stabilize",
+      "requires": [
+        "treat:fluids|treat:blood_transfusion"
+      ],
+      "ifMissing": {
+        "treat:fluids|treat:blood_transfusion": {
+          "blocked": true,
+          "response": "הגסטרואנטרולוג: \"בלחץ דם כזה אני לא מכניס צינור. קודם תייצבו אותו.\""
+        }
+      }
     },
     "monitor": {
       "grade": "helpful",
@@ -374,6 +387,51 @@
       "grade": "unneeded",
       "response": "\"הגב קצת יותר טוב.\"",
       "why": "בטוח יותר לגב, אבל לא מטפל בבעיה."
+    },
+    "morphine": {
+      "grade": "harmful",
+      "response": "לחץ הדם יורד.",
+      "why": "לחץ הדם נמוך, ומורפין מוריד אותו עוד."
+    },
+    "benzo": {
+      "grade": "harmful",
+      "response": "הוא נרדם ולחץ הדם יורד.",
+      "why": "מוריד לחץ דם ומסתיר הידרדרות."
+    },
+    "steroids": {
+      "grade": "harmful",
+      "response": "המצב מחמיר.",
+      "why": "מעלים סיכון לדימום בקיבה, בעיקר יחד עם איבופרופן."
+    },
+    "paper_bag": {
+      "grade": "harmful",
+      "response": "הנשימה נהיית קשה יותר.",
+      "why": "שקית מורידה חמצן. מסוכן, ולא מטפל בשום דבר."
+    },
+    "insulin": {
+      "grade": "harmful",
+      "response": "הסוכר צונח.",
+      "why": "הסוכר תקין."
+    },
+    "k_binder": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "האשלגן תקין."
+    },
+    "adrenaline": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הלב כבר עובד קשה. חסר דם."
+    },
+    "glucagon": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "calcium": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין בעיית אשלגן."
     }
   },
   "timeline": [
@@ -382,7 +440,8 @@
       "afterMinutes": 9,
       "unlessDone": [
         "fluids",
-        "blood_transfusion"
+        "blood_transfusion",
+        "gastroscopy"
       ],
       "message": "סמיר מקיא דם.",
       "vitals": {
@@ -394,8 +453,9 @@
       "id": "collapse",
       "afterMinutes": 16,
       "unlessDone": [
+        "fluids",
         "blood_transfusion",
-        "fluids"
+        "gastroscopy"
       ],
       "message": "סמיר איבד הכרה. לחץ הדם כמעט לא נמדד!",
       "emergency": {
@@ -404,6 +464,24 @@
         "success": "הנוזלים רצים. הוא פוקח עיניים. עכשיו דם וגסטרוסקופיה!",
         "fail": "צוות טיפול נמרץ לוקח אותו במצב קשה."
       }
+    },
+    {
+      "id": "drop_again",
+      "afterTreatment": "fluids",
+      "afterMinutes": 7,
+      "unlessDone": [
+        "blood_transfusion",
+        "gastroscopy"
+      ],
+      "message": "לחץ הדם שוב נופל. נוזלים לא מחזירים המוגלובין, והדימום נמשך.",
+      "vitals": {
+        "bp": "86/54",
+        "hr": 128
+      },
+      "fixWith": [
+        "blood_transfusion",
+        "gastroscopy"
+      ]
     },
     {
       "id": "stable",
@@ -461,7 +539,8 @@
       "איבופרופן מעכב פרוסטגלנדינים שמגינים על דופן הקיבה.",
       "פחות דם: הלב מפצה בדופק מהיר, וכשקמים לחץ הדם נופל.",
       "אוריאה גבוהה עם קריאטינין תקין: החלבון של הדם התעכל במעי.",
-      "המוגלובין נושא חמצן. הריווי יכול להיות תקין גם כשחסר חמצן לרקמות."
+      "המוגלובין נושא חמצן. הריווי יכול להיות תקין גם כשחסר חמצן לרקמות.",
+      "אצל מטופל יציב נותנים דם בדרך כלל כשההמוגלובין סביב 7. כשלחץ הדם נופל לא מחכים."
     ],
     "curriculumLinks": [
       "המוגלובין ואנמיה",
