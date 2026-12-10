@@ -7,8 +7,17 @@
   "hiddenDiagnosis": "התקף חרדה (פאניקה) עם נשימת יתר, אחרי שנשללו סיבות גופניות",
   "arrivalMinute": 0,
   "trueUrgency": 3,
-  "triage": {"complaint": "כאב בחזה ודופק מהיר", "nurseNote": "נכנסה בוכה, אומרת שהיא מתה. מאוד נסערת."},
-  "vitals": {"hr": 124, "bp": "138/84", "rr": 30, "spo2": 100, "temp": 36.8},
+  "triage": {
+    "complaint": "כאב בחזה ודופק מהיר",
+    "nurseNote": "נכנסה בוכה, אומרת שהיא מתה. מאוד נסערת."
+  },
+  "vitals": {
+    "hr": 124,
+    "bp": "138/84",
+    "rr": 30,
+    "spo2": 100,
+    "temp": 36.8
+  },
   "weightKg": 61,
   "persona": {
     "character": "מהנדסת תוכנה, חדה, מדברת מהר, כבר חיפשה את כל התסמינים בגוגל ומשתמשת במונחים רפואיים לא מדויקים. מפוחדת באמת. זה לא \"הצגה\".",
@@ -19,43 +28,132 @@
   "companion": null,
   "openingLine": "משהו לא בסדר עם הלב שלי. אני לא מצליחה לנשום, הידיים שלי נרדמות. אבא שלי עבר התקף לב. אני הבאה, נכון?",
   "history": {
-    "what_happened": {"answer": "ישבתי בעבודה ופתאום הלב התחיל להשתולל, ולחץ בחזה, וחשבתי שאני מתה."},
-    "onset": {"answer": "לפני ארבעים דקות. פתאום, בבת אחת. תוך כמה דקות זה הגיע לשיא.", "key": true},
-    "activity": {"answer": "ישבתי מול המחשב, לפני פגישה עם המנהל. לא עשיתי שום מאמץ.", "key": true},
-    "pain_location": {"answer": "פה, בצד שמאל. אפשר לשים אצבע על זה."},
-    "pain_character": {"answer": "דקירות כאלה, באות והולכות.", "key": true},
-    "pain_radiation": {"answer": "לא יודעת... קראתי שזה אמור להקרין ליד שמאל, אז אולי?"},
-    "pain_severity": {"answer": "שמונה. תשע. אני לא יודעת!"},
-    "pain_modifiers": {"answer": "כשאני לוחצת פה זה כואב. מאמץ לא משנה."},
-    "breath": {"answer": "אני לא מצליחה להכניס אוויר! אני נושמת ונושמת וזה לא מספיק.", "key": true},
-    "palpitations": {"answer": "כן! מאה ארבעים לפי השעון שלי."},
-    "tingling": {"answer": "בשתי הידיים, וסביב הפה. זה שבץ?", "key": true},
-    "dizziness": {"answer": "מסוחררת, אבל לא התעלפתי."},
-    "sweating": {"answer": "כן, ידיים מזיעות ורועדות."},
-    "nausea": {"answer": "קצת."},
-    "weakness": {"answer": "הכל רועד, אבל אני יכולה להזיז הכל."},
-    "speech_vision": {"answer": "הכל נראה לי רחוק, כאילו אני לא באמת פה."},
-    "headache": {"answer": "לא."},
-    "fever": {"answer": "לא, לא הייתי חולה."},
-    "previous": {"answer": "לא... לא ככה.", "afterCalmAnswer": "האמת? זה קרה כבר פעמיים החודש. בלילה. עבר אחרי רבע שעה ולא סיפרתי לאף אחד.", "key": true},
-    "diseases": {"answer": "אני בריאה. עשיתי בדיקות לפני חצי שנה."},
-    "medications": {"answer": "רק גלולות.", "key": true},
-    "adherence": {"answer": "כן, כל יום."},
-    "otc_drugs": {"answer": "לא, כלום."},
-    "allergies": {"answer": "לפניצילין."},
-    "smoking": {"answer": "לא."},
-    "alcohol": {"answer": "כוס יין לפעמים. היום לא."},
-    "drugs": {"answer": "לא, בחיים."},
-    "caffeine": {"answer": "שלושה קפה ושני משקאות אנרגיה. יש דדליין.", "key": true},
-    "food": {"answer": "לא ממש אכלתי היום."},
-    "family": {"answer": "אבא שלי עבר אוטם לפני חודשיים. בגיל שישים ושתיים.", "key": true},
-    "legs_travel": {"answer": "גלולות כן. לא טסתי, לא היה ניתוח, הרגליים רגילות.", "key": true},
-    "surgery_bleeding": {"answer": "לא."},
-    "stress": {"answer": "הכל בסדר, סתם עבודה.", "afterCalmAnswer": "אני לא ישנה מאז שאבא היה בבית חולים. כל פעם שהלב שלי דופק אני בטוחה שזה קורה גם לי.", "key": true},
-    "weight": {"answer": "שישים ואחת."},
-    "orientation": {"answer": "טל. מיון. כן, אני יודעת איפה אני."},
-    "worry": {"answer": "שאני אמות כמו שאבא כמעט מת.", "key": true},
-    "reassure": {"answer": "(נושמת) אתם בטוחים? ...אוקיי. תישארו רגע.", "effect": "calm"}
+    "what_happened": {
+      "answer": "ישבתי בעבודה ופתאום הלב התחיל להשתולל, ולחץ בחזה, וחשבתי שאני מתה."
+    },
+    "onset": {
+      "answer": "לפני ארבעים דקות. פתאום, בבת אחת. תוך כמה דקות זה הגיע לשיא.",
+      "key": true
+    },
+    "activity": {
+      "answer": "ישבתי מול המחשב, לפני פגישה עם המנהל. לא עשיתי שום מאמץ.",
+      "key": true
+    },
+    "pain_location": {
+      "answer": "פה, בצד שמאל. אפשר לשים אצבע על זה."
+    },
+    "pain_character": {
+      "answer": "דקירות כאלה, באות והולכות.",
+      "key": true
+    },
+    "pain_radiation": {
+      "answer": "לא יודעת... קראתי שזה אמור להקרין ליד שמאל, אז אולי?"
+    },
+    "pain_severity": {
+      "answer": "שמונה. תשע. אני לא יודעת!"
+    },
+    "pain_modifiers": {
+      "answer": "כשאני לוחצת פה זה כואב. מאמץ לא משנה."
+    },
+    "breath": {
+      "answer": "אני לא מצליחה להכניס אוויר! אני נושמת ונושמת וזה לא מספיק.",
+      "key": true
+    },
+    "palpitations": {
+      "answer": "כן! מאה ארבעים לפי השעון שלי."
+    },
+    "tingling": {
+      "answer": "בשתי הידיים, וסביב הפה. זה שבץ?",
+      "key": true
+    },
+    "dizziness": {
+      "answer": "מסוחררת, אבל לא התעלפתי."
+    },
+    "sweating": {
+      "answer": "כן, ידיים מזיעות ורועדות."
+    },
+    "nausea": {
+      "answer": "קצת."
+    },
+    "weakness": {
+      "answer": "הכל רועד, אבל אני יכולה להזיז הכל."
+    },
+    "speech_vision": {
+      "answer": "הכל נראה לי רחוק, כאילו אני לא באמת פה."
+    },
+    "headache": {
+      "answer": "לא."
+    },
+    "fever": {
+      "answer": "לא, לא הייתי חולה."
+    },
+    "previous": {
+      "answer": "לא... לא ככה.",
+      "afterCalmAnswer": "האמת? זה קרה כבר פעמיים החודש. בלילה. עבר אחרי רבע שעה ולא סיפרתי לאף אחד.",
+      "key": true
+    },
+    "diseases": {
+      "answer": "אני בריאה. עשיתי בדיקות לפני חצי שנה."
+    },
+    "medications": {
+      "answer": "רק גלולות.",
+      "key": true
+    },
+    "adherence": {
+      "answer": "כן, כל יום."
+    },
+    "otc_drugs": {
+      "answer": "לא, כלום."
+    },
+    "allergies": {
+      "answer": "לפניצילין."
+    },
+    "smoking": {
+      "answer": "לא."
+    },
+    "alcohol": {
+      "answer": "כוס יין לפעמים. היום לא."
+    },
+    "drugs": {
+      "answer": "לא, בחיים."
+    },
+    "caffeine": {
+      "answer": "שלושה קפה ושני משקאות אנרגיה. יש דדליין.",
+      "key": true
+    },
+    "food": {
+      "answer": "לא ממש אכלתי היום."
+    },
+    "family": {
+      "answer": "אבא שלי עבר אוטם לפני חודשיים. בגיל שישים ושתיים.",
+      "key": true
+    },
+    "legs_travel": {
+      "answer": "גלולות כן. לא טסתי, לא היה ניתוח, הרגליים רגילות.",
+      "key": true
+    },
+    "surgery_bleeding": {
+      "answer": "לא."
+    },
+    "stress": {
+      "answer": "הכל בסדר, סתם עבודה.",
+      "afterCalmAnswer": "אני לא ישנה מאז שאבא היה בבית חולים. כל פעם שהלב שלי דופק אני בטוחה שזה קורה גם לי.",
+      "key": true
+    },
+    "weight": {
+      "answer": "שישים ואחת."
+    },
+    "orientation": {
+      "answer": "טל. מיון. כן, אני יודעת איפה אני."
+    },
+    "worry": {
+      "answer": "שאני אמות כמו שאבא כמעט מת.",
+      "key": true
+    },
+    "reassure": {
+      "answer": "(נושמת) אתם בטוחים? ...אוקיי. תישארו רגע.",
+      "effect": "calm"
+    }
   },
   "exam": {
     "general": "נסערת, נושמת מהר ושטחי, אוחזת בחזה.",
@@ -68,54 +166,215 @@
     "belongings": "שעון חכם, פחית משקה אנרגיה, מדבקות של גלולות."
   },
   "tests": {
-    "ecg": {"result": "טכיקרדיית סינוס, 124. בלי שינויי ST.", "key": true},
-    "troponin": {"result": "מתחת לסף (תקין)", "key": true},
-    "d_dimer": {"result": "מתחת לסף (תקין). בסבירות קלינית נמוכה זה מאפשר לשלול תסחיף ריאתי."},
-    "blood_gas": {"result": "pH 7.52, pCO2 27 mmHg, HCO3 23 mmol/L: בססת נשימתית מנשימת יתר.", "key": true},
-    "tsh": {"result": "תקין"},
-    "glucose": {"result": "92 mg/dL (תקין)"},
-    "cbc": {"result": "תקינה, בלי אנמיה."},
-    "cxr": {"result": "תקין."},
-    "tox": {"result": "שלילית."}
+    "ecg": {
+      "result": "טכיקרדיית סינוס, 124. בלי שינויי ST.",
+      "key": true
+    },
+    "troponin": {
+      "result": "מתחת לסף (תקין)",
+      "key": true
+    },
+    "d_dimer": {
+      "result": "מתחת לסף (תקין). בסבירות קלינית נמוכה זה מאפשר לשלול תסחיף ריאתי."
+    },
+    "blood_gas": {
+      "result": "pH 7.52, pCO2 27 mmHg, HCO3 23 mmol/L: בססת נשימתית מנשימת יתר.",
+      "key": true
+    },
+    "tsh": {
+      "result": "תקין"
+    },
+    "glucose": {
+      "result": "92 mg/dL (תקין)"
+    },
+    "cbc": {
+      "result": "תקינה, בלי אנמיה."
+    },
+    "cxr": {
+      "result": "תקין."
+    },
+    "tox": {
+      "result": "שלילית."
+    }
   },
   "treatments": {
-    "calm_breathing": {"grade": "critical", "response": "אתם נושמים איתה לאט. אחרי שתי דקות: \"הידיים חוזרות אליי.\"", "vitals": {"hr": 92, "rr": 16}, "effect": "calm"},
-    "benzo": {"grade": "optional", "response": "אחרי כמה דקות היא רגועה וקצת ישנונית.", "vitals": {"hr": 88, "rr": 14}, "effect": "calm", "why": "אפשרי אם השיחה לא עוזרת, אחרי ששללו סיבה גופנית."},
-    "monitor": {"grade": "helpful", "response": "דופק מהיר וסדיר. הצפצופים מלחיצים אותה."},
-    "oxygen": {"grade": "unneeded", "response": "המסכה רק מלחיצה אותה יותר.", "why": "הריווי 100%."},
-    "paper_bag": {"grade": "harmful", "response": "היא נבהלת: \"אני נחנקת!\"", "why": "לא מומלץ: עלול להוריד חמצן, ומסוכן אם הסיבה היא בעצם לב או ריאה."},
-    "aspirin": {"grade": "unneeded", "response": "\"אז זה באמת הלב!\"", "why": "אין סימן לאוטם, והתרופה מחזקת את הפחד."},
-    "nitro": {"grade": "unneeded", "response": "עכשיו גם יש לה כאב ראש.", "why": "אין התוויה."},
-    "cath_lab": {"grade": "harmful", "response": "הקרדיולוג: \"אק\"ג תקין, בת 29. למה קראתם לי?\" טל שומעת \"צנתור\" ונכנסת לפאניקה.", "why": "צנתור מיותר מסכן את המטופלת ותופס צוות."}
+    "calm_breathing": {
+      "grade": "critical",
+      "response": "אתם נושמים איתה לאט. אחרי שתי דקות: \"הידיים חוזרות אליי.\"",
+      "vitals": {
+        "hr": 92,
+        "rr": 16
+      },
+      "effect": "calm"
+    },
+    "benzo": {
+      "grade": "optional",
+      "response": "אחרי כמה דקות היא רגועה וקצת ישנונית.",
+      "vitals": {
+        "hr": 88,
+        "rr": 14
+      },
+      "effect": "calm",
+      "why": "אפשרי אם השיחה לא עוזרת, אחרי ששללו סיבה גופנית."
+    },
+    "monitor": {
+      "grade": "helpful",
+      "response": "דופק מהיר וסדיר. הצפצופים מלחיצים אותה."
+    },
+    "oxygen": {
+      "grade": "unneeded",
+      "response": "המסכה רק מלחיצה אותה יותר.",
+      "why": "הריווי 100%."
+    },
+    "paper_bag": {
+      "grade": "harmful",
+      "response": "היא נבהלת: \"אני נחנקת!\"",
+      "why": "לא מומלץ: עלול להוריד חמצן, ומסוכן אם הסיבה היא בעצם לב או ריאה."
+    },
+    "aspirin": {
+      "grade": "unneeded",
+      "response": "\"אז זה באמת הלב!\"",
+      "why": "אין סימן לאוטם, והתרופה מחזקת את הפחד."
+    },
+    "nitro": {
+      "grade": "unneeded",
+      "response": "עכשיו גם יש לה כאב ראש.",
+      "why": "אין התוויה."
+    },
+    "cath_lab": {
+      "grade": "harmful",
+      "response": "הקרדיולוג: \"אק\"ג תקין, בת 29. למה קראתם לי?\" טל שומעת \"צנתור\" ונכנסת לפאניקה.",
+      "why": "צנתור מיותר מסכן את המטופלת ותופס צוות."
+    },
+    "insulin": {
+      "grade": "harmful",
+      "response": "הסוכר צונח. טל רועדת ומתבלבלת.",
+      "why": "הסוכר תקין. אינסולין יגרום להיפוגליקמיה."
+    },
+    "heparin": {
+      "grade": "harmful",
+      "response": "\"יש לי קריש?!\"",
+      "why": "אין עדות לקריש או לאוטם, ויש סיכון לדימום."
+    },
+    "p2y12": {
+      "grade": "harmful",
+      "response": "\"זה לדם? אז זה הלב!\"",
+      "why": "אין אוטם, ויש סיכון לדימום."
+    },
+    "morphine": {
+      "grade": "harmful",
+      "response": "היא מטושטשת והנשימה נחלשת.",
+      "why": "אין כאב שמצדיק אופיואיד."
+    },
+    "beta_blocker": {
+      "grade": "unneeded",
+      "response": "הדופק יורד והיא מסוחררת.",
+      "why": "הדופק המהיר הוא תגובה לחרדה. מטפלים בסיבה."
+    },
+    "bp_lower": {
+      "grade": "harmful",
+      "response": "לחץ הדם ירד והיא מסוחררת.",
+      "why": "לחץ הדם כמעט תקין."
+    }
   },
   "timeline": [
-    {"id": "calls", "afterMinutes": 4, "unlessDone": ["calm_breathing", "benzo"], "message": "טל צועקת מהחדר: \"מישהו! אני לא מרגישה את הידיים!\"", "vitals": {"hr": 134, "rr": 34}},
-    {"id": "spasm", "afterMinutes": 11, "unlessDone": ["calm_breathing", "benzo"], "message": "כפות הידיים של טל התכווצו. המטופלים בחדרים הסמוכים מתלוננים.", "vitals": {"hr": 138, "rr": 36}}
+    {
+      "id": "calls",
+      "afterMinutes": 4,
+      "unlessDone": [
+        "calm_breathing",
+        "benzo"
+      ],
+      "message": "טל צועקת מהחדר: \"מישהו! אני לא מרגישה את הידיים!\"",
+      "vitals": {
+        "hr": 134,
+        "rr": 34
+      }
+    },
+    {
+      "id": "spasm",
+      "afterMinutes": 11,
+      "unlessDone": [
+        "calm_breathing",
+        "benzo"
+      ],
+      "message": "כפות הידיים של טל התכווצו. המטופלים בחדרים הסמוכים מתלוננים.",
+      "vitals": {
+        "hr": 138,
+        "rr": 36
+      }
+    }
   ],
   "diagnosis": {
     "correct": "panic",
-    "options": ["התקף חרדה", "אוטם בשריר הלב", "תסחיף ריאתי", "פעילות יתר של בלוטת התריס", "הפרעת קצב"],
+    "options": [
+      "התקף חרדה",
+      "אוטם בשריר הלב",
+      "תסחיף ריאתי",
+      "פעילות יתר של בלוטת התריס",
+      "הפרעת קצב"
+    ],
     "disposition": "discharge"
   },
-  "dischargeRequires": {"tests": ["ecg"], "recommended": ["troponin"], "treatments": ["calm_breathing"], "ifMissing": "שחררתם אותה בלי לשלול סיבה בלב. הפעם זה עבר בשלום, אבל זה הימור."},
+  "dischargeRequires": {
+    "tests": [
+      "ecg",
+      "d_dimer"
+    ],
+    "recommended": [
+      "troponin"
+    ],
+    "anyTreatment": [
+      "calm_breathing",
+      "benzo"
+    ],
+    "ifMissingTests": "שחררתם אותה בלי לשלול סיבה בלב ובריאות. היא על גלולות, עם דופק מהיר וקוצר נשימה.",
+    "ifMissingTreatment": "שחררתם אותה בלי להרגיע ולהסביר. היא תחזור הלילה."
+  },
   "debrief": {
     "mustDo": [
-      {"action": "test:ecg", "withinMinutes": 15, "why": "חרדה היא אבחנה שמגיעים אליה אחרי ששוללים לב."},
-      {"action": "treat:calm_breathing", "why": "זה הטיפול, והוא גם מפנה לכם זמן לחולים הדחופים."}
+      {
+        "action": "test:ecg",
+        "withinMinutes": 15,
+        "why": "חרדה היא אבחנה שמגיעים אליה אחרי ששוללים לב."
+      },
+      {
+        "action": "test:d_dimer",
+        "why": "גלולות, דופק מהיר וקוצר נשימה: צריך לשלול תסחיף ריאתי."
+      },
+      {
+        "action": "treat:calm_breathing",
+        "why": "זה הטיפול, והוא גם מפנה לכם זמן לחולים הדחופים."
+      }
     ],
-    "mustAvoid": ["paper_bag", "cath_lab"],
+    "mustAvoid": [
+      "paper_bag",
+      "cath_lab"
+    ],
     "teachingPoints": [
       "נשימת יתר מוציאה יותר מדי CO2. ה-pH עולה, הסידן החופשי בדם יורד, ומופיעים נימול והתכווצויות.",
       "מי שצועק הכי חזק הוא לא תמיד הכי דחוף.",
       "גם כשזו חרדה, הסבל אמיתי. מפנים להמשך טיפול ולא אומרים \"אין לך כלום\".",
       "גלולות הן גורם סיכון לקריש: צריך לשאול ולשקול תסחיף ריאתי."
     ],
-    "curriculumLinks": ["ויסות נשימה ו-CO2", "מאזן חומצה-בסיס", "מערכת העצבים הסימפתטית", "אדרנלין"]
+    "curriculumLinks": [
+      "ויסות נשימה ו-CO2",
+      "מאזן חומצה-בסיס",
+      "מערכת העצבים הסימפתטית",
+      "אדרנלין"
+    ]
   },
   "media": {
     "imagePrompt": "Photorealistic portrait of a 29 year old woman, dark curly hair tied messily, office clothes, smartwatch, sitting on an emergency room bed, wide frightened eyes, hand on chest, breathing fast. Soft hospital light. No text.",
-    "imageStates": {"worse": "same woman, hands curled in spasm, crying", "better": "same woman, calmer, holding a cup of water, tired small smile"},
+    "imageStates": {
+      "worse": "same woman, hands curled in spasm, crying",
+      "better": "same woman, calmer, holding a cup of water, tired small smile"
+    },
     "voice": "אישה בת 29, קול גבוה ומהיר, נשימות קטועות בין המילים. נרגעת ומאטה אחרי טיפול.",
-    "voiceLines": ["אני לא מצליחה לנשום!", "זה התקף לב, נכון? אתם לא אומרים לי.", "אוקיי... תישארו רגע."]
+    "voiceLines": [
+      "אני לא מצליחה לנשום!",
+      "זה התקף לב, נכון? אתם לא אומרים לי.",
+      "אוקיי... תישארו רגע."
+    ]
   }
 }

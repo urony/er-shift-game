@@ -31,8 +31,11 @@ for p in patients:
         check([i], table, f"{n}.mustDo")
     for t, v in p["treatments"].items():
         for req in v.get("requires", []):
-            kind, i = req.split(":")
-            check([i], catalog["tests" if kind == "test" else "treatments"], f"{n}.{t}.requires")
+            for option in req.split("|"):  # a|b = מספיק אחד מהם
+                kind, i = option.split(":")
+                table = {"test": catalog["tests"], "treat": catalog["treatments"],
+                         "ask": p["history"], "exam": catalog["exams"]}[kind]
+                check([i], table, f"{n}.{t}.requires")
         if "recoverWith" in v:
             check([v["recoverWith"]], catalog["treatments"], f"{n}.{t}.recoverWith")
     for step in p["timeline"]:

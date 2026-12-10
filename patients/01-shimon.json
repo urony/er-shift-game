@@ -7,8 +7,17 @@
   "hiddenDiagnosis": "אוטם חריף בדופן התחתונה של הלב (STEMI) עם מעורבות החדר הימני",
   "arrivalMinute": 0,
   "trueUrgency": 1,
-  "triage": {"complaint": "צרבת ובחילה", "nurseNote": "הגיע ברגל עם אשתו. אומר שזה מהחומוס. נראה לי חיוור."},
-  "vitals": {"hr": 54, "bp": "102/66", "rr": 18, "spo2": 96, "temp": 36.7},
+  "triage": {
+    "complaint": "צרבת ובחילה",
+    "nurseNote": "הגיע ברגל עם אשתו. אומר שזה מהחומוס. נראה לי חיוור."
+  },
+  "vitals": {
+    "hr": 54,
+    "bp": "102/66",
+    "rr": 18,
+    "spo2": 96,
+    "temp": 36.7
+  },
   "weightKg": 94,
   "persona": {
     "character": "קבלן שיפוצים, חם, קולני, מתבדח כדי לא לפחד. מקטין כל תסמין. בטוח שזו צרבת ורוצה לחזור לאתר, כי \"הרצף מגיע בארבע\".",
@@ -16,40 +25,124 @@
     "secret": "לקח אתמול בלילה סילדנפיל (ויאגרה) שקיבל מחבר. לא יגיד את זה ליד אשתו.",
     "arc": "מתחיל בביטול, באמצע נבהל, ואם מטפלים בו טוב מודה: \"תגידו לי את האמת, זה כמו אבא שלי?\""
   },
-  "companion": {"name": "אתי", "role": "אשתו", "character": "דאגנית, עונה במקומו, מתקנת אותו, יודעת את התרופות שלו."},
+  "companion": {
+    "name": "אתי",
+    "role": "אשתו",
+    "character": "דאגנית, עונה במקומו, מתקנת אותו, יודעת את התרופות שלו."
+  },
   "openingLine": "תשמעו, אני בסדר. אשתי הכריחה אותי לבוא. זה צרבת, תנו לי משהו ואני זז.",
   "history": {
-    "what_happened": {"answer": "צרבת. שורף לי פה למטה בחזה, ובא לי להקיא. אכלתי חומוס, מה אתם רוצים."},
-    "onset": {"answer": "לפני שעה וחצי בערך. חשבתי שיעבור.", "key": true},
-    "activity": {"answer": "סחבתי שקי מלט לקומה שנייה. פתאום נהייתי כולי זיעה והתיישבתי.", "key": true},
-    "pain_location": {"answer": "פה. (מניח אגרוף על תחתית החזה, מעל הבטן)", "key": true},
-    "pain_character": {"answer": "כמו שמישהו יושב עליי. ושורף.", "key": true},
-    "pain_radiation": {"answer": "קצת ללסת. חשבתי שזה השן.", "key": true},
-    "pain_severity": {"answer": "ארבע... טוב, שבע. אל תגידו לה."},
-    "pain_modifiers": {"answer": "שתיתי משהו לצרבת, לא עשה כלום. גם כשאני יושב זה לא עובר.", "key": true},
-    "breath": {"answer": "קצת כבד לי לנשום."},
-    "nausea": {"answer": "כן, הקאתי פעם אחת בחניה."},
-    "sweating": {"answer": "אני תמיד מזיע, אני קבלן.", "companionAdds": "הוא היה רטוב לגמרי. הוא אף פעם לא מזיע ככה.", "key": true},
-    "dizziness": {"answer": "כשקמתי מהאוטו היה לי שחור בעיניים לשנייה."},
-    "palpitations": {"answer": "לא, להפך, מרגיש לי איטי."},
-    "previous": {"answer": "בשבוע האחרון היה לי כזה פעמיים במדרגות. עבר אחרי כמה דקות.", "key": true},
-    "diseases": {"answer": "כלום. בריא כמו שור.", "companionAdds": "יש לו לחץ דם גבוה ושומנים. תגיד את האמת, שמעון.", "key": true},
-    "medications": {"answer": "איזה כדור אחד...", "companionAdds": "אמלודיפין ללחץ דם, כשהוא זוכר. את הכדור לשומנים הוא הפסיק."},
-    "adherence": {"answer": "כשאני זוכר."},
-    "otc_drugs": {"answer": "מה פתאום! (מסתכל על אשתו)", "privateAnswer": "טוב, בינינו. לקחתי אתמול בלילה ויאגרה, חבר נתן לי. היא לא יודעת.", "key": true, "critical": true},
-    "private_talk": {"answer": "אתי, לכי תביאי לי מים. ...נו, מה רצית לשאול?"},
-    "allergies": {"answer": "לא, כלום."},
-    "smoking": {"answer": "קצת.", "companionAdds": "קופסה ביום, שלושים וחמש שנה.", "key": true},
-    "alcohol": {"answer": "ערק בשישי. כמו כולם."},
-    "drugs": {"answer": "אחי, אני סבא."},
-    "family": {"answer": "אבא שלי נפטר מהלב. היה בן שישים. אבל הוא היה אחר.", "key": true},
-    "food": {"answer": "פיתה עם חומוס לפני שעתיים. זה זה, אני אומר לכם."},
-    "stress": {"answer": "לחץ? יש לי שלושה שיפוצים במקביל."},
-    "weight": {"answer": "תשעים. פלוס מינוס. תשעים וארבע."},
-    "orientation": {"answer": "שמעון אזולאי, ואני במקום שאני לא צריך להיות בו."},
-    "surgery_bleeding": {"answer": "לא, לא דימום ולא ניתוח."},
-    "worry": {"answer": "(שתיקה) ...אבא שלי גם אמר שזה צרבת."},
-    "reassure": {"answer": "תודה, נשמה. רק תגידו לי את האמת."}
+    "what_happened": {
+      "answer": "צרבת. שורף לי פה למטה בחזה, ובא לי להקיא. אכלתי חומוס, מה אתם רוצים."
+    },
+    "onset": {
+      "answer": "לפני שעה וחצי בערך. חשבתי שיעבור.",
+      "key": true
+    },
+    "activity": {
+      "answer": "סחבתי שקי מלט לקומה שנייה. פתאום נהייתי כולי זיעה והתיישבתי.",
+      "key": true
+    },
+    "pain_location": {
+      "answer": "פה. (מניח אגרוף על תחתית החזה, מעל הבטן)",
+      "key": true
+    },
+    "pain_character": {
+      "answer": "כמו שמישהו יושב עליי. ושורף.",
+      "key": true
+    },
+    "pain_radiation": {
+      "answer": "קצת ללסת. חשבתי שזה השן.",
+      "key": true
+    },
+    "pain_severity": {
+      "answer": "ארבע... טוב, שבע. אל תגידו לה."
+    },
+    "pain_modifiers": {
+      "answer": "שתיתי משהו לצרבת, לא עשה כלום. גם כשאני יושב זה לא עובר.",
+      "key": true
+    },
+    "breath": {
+      "answer": "קצת כבד לי לנשום."
+    },
+    "nausea": {
+      "answer": "כן, הקאתי פעם אחת בחניה."
+    },
+    "sweating": {
+      "answer": "אני תמיד מזיע, אני קבלן.",
+      "companionAdds": "הוא היה רטוב לגמרי. הוא אף פעם לא מזיע ככה.",
+      "key": true
+    },
+    "dizziness": {
+      "answer": "כשקמתי מהאוטו היה לי שחור בעיניים לשנייה."
+    },
+    "palpitations": {
+      "answer": "לא, להפך, מרגיש לי איטי."
+    },
+    "previous": {
+      "answer": "בשבוע האחרון היה לי כזה פעמיים במדרגות. עבר אחרי כמה דקות.",
+      "key": true
+    },
+    "diseases": {
+      "answer": "כלום. בריא כמו שור.",
+      "companionAdds": "יש לו לחץ דם גבוה ושומנים. תגיד את האמת, שמעון.",
+      "key": true
+    },
+    "medications": {
+      "answer": "איזה כדור אחד...",
+      "companionAdds": "אמלודיפין ללחץ דם, כשהוא זוכר. את הכדור לשומנים הוא הפסיק."
+    },
+    "adherence": {
+      "answer": "כשאני זוכר."
+    },
+    "otc_drugs": {
+      "answer": "מה פתאום! (מסתכל על אשתו)",
+      "privateAnswer": "טוב, בינינו. לקחתי אתמול בלילה ויאגרה, חבר נתן לי. היא לא יודעת.",
+      "key": true,
+      "critical": true
+    },
+    "private_talk": {
+      "answer": "אתי, לכי תביאי לי מים. ...נו, מה רצית לשאול?"
+    },
+    "allergies": {
+      "answer": "לא, כלום."
+    },
+    "smoking": {
+      "answer": "קצת.",
+      "companionAdds": "קופסה ביום, שלושים וחמש שנה.",
+      "key": true
+    },
+    "alcohol": {
+      "answer": "ערק בשישי. כמו כולם."
+    },
+    "drugs": {
+      "answer": "אחי, אני סבא."
+    },
+    "family": {
+      "answer": "אבא שלי נפטר מהלב. היה בן שישים. אבל הוא היה אחר.",
+      "key": true
+    },
+    "food": {
+      "answer": "פיתה עם חומוס לפני שעתיים. זה זה, אני אומר לכם."
+    },
+    "stress": {
+      "answer": "לחץ? יש לי שלושה שיפוצים במקביל."
+    },
+    "weight": {
+      "answer": "תשעים. פלוס מינוס. תשעים וארבע."
+    },
+    "orientation": {
+      "answer": "שמעון אזולאי, ואני במקום שאני לא צריך להיות בו."
+    },
+    "surgery_bleeding": {
+      "answer": "לא, לא דימום ולא ניתוח."
+    },
+    "worry": {
+      "answer": "(שתיקה) ...אבא שלי גם אמר שזה צרבת."
+    },
+    "reassure": {
+      "answer": "תודה, נשמה. רק תגידו לי את האמת."
+    }
   },
   "exam": {
     "general": "חיוור, מזיע מאוד, מחזיק את החזה. מנסה לחייך.",
@@ -62,58 +155,219 @@
     "belongings": "קופסת סיגריות, ובכיס הקטן כדור כחול אחד בנייר כסף."
   },
   "tests": {
-    "ecg": {"result": "עליות ST בחיבורים II, III, aVF, ירידות ST ב-I ו-aVL. קצב סינוס איטי, 54.", "key": true},
-    "ecg_right": {"result": "עליית ST ב-V4R: גם החדר הימני פגוע.", "key": true},
-    "troponin": {"result": "גבוה במעט מהסף. בדגימה מוקדמת הערך עוד עולה."},
-    "echo": {"result": "תנועה ירודה של הדופן התחתונה. החדר הימני מורחב ומתכווץ חלש."},
-    "cxr": {"result": "ריאות נקיות."},
-    "glucose": {"result": "142 mg/dL (מעט גבוה)"},
-    "chem": {"result": "אשלגן וקריאטינין תקינים. LDL לא נבדק בבדיקה זו."},
-    "cbc": {"result": "תקינה."}
+    "ecg": {
+      "result": "עליות ST בחיבורים II, III, aVF, ירידות ST ב-I ו-aVL. קצב סינוס איטי, 54.",
+      "key": true
+    },
+    "ecg_right": {
+      "result": "עליית ST ב-V4R: גם החדר הימני פגוע.",
+      "key": true
+    },
+    "troponin": {
+      "result": "גבוה במעט מהסף. בדגימה מוקדמת הערך עוד עולה."
+    },
+    "echo": {
+      "result": "תנועה ירודה של הדופן התחתונה. החדר הימני מורחב ומתכווץ חלש."
+    },
+    "cxr": {
+      "result": "ריאות נקיות."
+    },
+    "glucose": {
+      "result": "142 mg/dL (מעט גבוה)"
+    },
+    "chem": {
+      "result": "אשלגן וקריאטינין תקינים. LDL לא נבדק בבדיקה זו."
+    },
+    "cbc": {
+      "result": "תקינה."
+    }
   },
   "treatments": {
-    "aspirin": {"grade": "critical", "response": "לועס. \"טעם של בית מרקחת.\""},
-    "cath_lab": {"grade": "critical", "response": "הקרדיולוג: \"ראיתי את האק\"ג. מביאים אותו עכשיו.\"", "effect": "stabilize"},
-    "monitor": {"grade": "helpful", "response": "על המוניטור: קצב איטי, עליות ST."},
-    "iv_line": {"grade": "helpful", "response": "נפתח עירוי."},
-    "fluids": {"grade": "helpful", "response": "לחץ הדם עלה ל-112/70. החדר הימני צריך מילוי.", "vitals": {"bp": "112/70"}},
-    "heparin": {"grade": "helpful", "response": "ניתן לפי הוראת הקרדיולוג."},
-    "p2y12": {"grade": "helpful", "response": "ניתן לפי הוראת הקרדיולוג."},
-    "nitro": {"grade": "harmful", "response": "תוך דקה: \"הכל מסתובב...\" לחץ הדם צנח ל-68/40.", "vitals": {"bp": "68/40", "hr": 48}, "effect": "crash", "why": "שתי סיבות: הוא לקח סילדנפיל ביממה האחרונה, והחדר הימני פגוע. בשני המצבים ניטרטים מפילים את לחץ הדם.", "recoverWith": "fluids"},
-    "beta_blocker": {"grade": "harmful", "response": "הדופק ירד ל-38. שמעון כמעט מתעלף.", "vitals": {"hr": 38, "bp": "84/50"}, "why": "הדופק כבר איטי ולחץ הדם נמוך."},
-    "morphine": {"grade": "harmful", "response": "לחץ הדם ירד ל-86/54.", "vitals": {"bp": "86/54"}, "why": "מורפין מוריד לחץ דם, ובאוטם של החדר הימני זה מסוכן."},
-    "oxygen": {"grade": "unneeded", "response": "ניתן חמצן.", "why": "בריווי 96% אין תועלת בחמצן."},
-    "defib": {"grade": "context", "response": "אין צורך: יש לו דופק."}
+    "aspirin": {
+      "grade": "critical",
+      "response": "לועס. \"טעם של בית מרקחת.\""
+    },
+    "cath_lab": {
+      "grade": "critical",
+      "response": "הקרדיולוג: \"ראיתי את האק\"ג. מביאים אותו עכשיו.\"",
+      "effect": "stabilize"
+    },
+    "monitor": {
+      "grade": "helpful",
+      "response": "על המוניטור: קצב איטי, עליות ST."
+    },
+    "iv_line": {
+      "grade": "helpful",
+      "response": "נפתח עירוי."
+    },
+    "fluids": {
+      "grade": "helpful",
+      "response": "לחץ הדם עלה ל-112/70. החדר הימני צריך מילוי.",
+      "vitals": {
+        "bp": "112/70"
+      }
+    },
+    "heparin": {
+      "grade": "helpful",
+      "response": "ניתן לפי הוראת הקרדיולוג."
+    },
+    "p2y12": {
+      "grade": "helpful",
+      "response": "ניתן לפי הוראת הקרדיולוג."
+    },
+    "nitro": {
+      "grade": "harmful",
+      "response": "תוך דקה: \"הכל מסתובב...\" לחץ הדם צנח ל-68/40.",
+      "vitals": {
+        "bp": "68/40",
+        "hr": 48
+      },
+      "effect": "crash",
+      "why": "שתי סיבות: הוא לקח סילדנפיל ביממה האחרונה, והחדר הימני פגוע. בשני המצבים ניטרטים מפילים את לחץ הדם.",
+      "recoverWith": "fluids"
+    },
+    "beta_blocker": {
+      "grade": "harmful",
+      "response": "הדופק ירד ל-38. שמעון כמעט מתעלף.",
+      "vitals": {
+        "hr": 38,
+        "bp": "84/50"
+      },
+      "why": "הדופק כבר איטי ולחץ הדם נמוך."
+    },
+    "morphine": {
+      "grade": "harmful",
+      "response": "לחץ הדם ירד ל-86/54.",
+      "vitals": {
+        "bp": "86/54"
+      },
+      "why": "מורפין מוריד לחץ דם, ובאוטם של החדר הימני זה מסוכן."
+    },
+    "oxygen": {
+      "grade": "unneeded",
+      "response": "ניתן חמצן.",
+      "why": "בריווי 96% אין תועלת בחמצן."
+    },
+    "defib": {
+      "grade": "context",
+      "response": "אין צורך: יש לו דופק."
+    },
+    "bp_lower": {
+      "grade": "harmful",
+      "response": "לחץ הדם צנח ל-72/44.",
+      "why": "לחץ הדם כבר נמוך, ובאוטם של החדר הימני ירידה נוספת מסכנת חיים.",
+      "vitals": {
+        "bp": "72/44"
+      },
+      "recoverWith": "fluids"
+    },
+    "insulin": {
+      "grade": "harmful",
+      "response": "הסוכר צונח ושמעון מתחיל לרעוד.",
+      "why": "הסוכר רק מעט גבוה. אין התוויה לאינסולין עכשיו."
+    },
+    "benzo": {
+      "grade": "harmful",
+      "response": "הוא נרדם ולחץ הדם יורד.",
+      "why": "הרגעה מסתירה החמרה ומורידה לחץ דם."
+    },
+    "thrombolysis": {
+      "grade": "unneeded",
+      "response": "הקרדיולוג: \"יש לנו חדר צנתורים זמין עכשיו, וצנתור עדיף. ממיס קרישים נותנים כשאי אפשר לצנתר בזמן.\"",
+      "why": "זה טיפול מקובל באוטם כזה רק כשצנתור לא זמין בזמן."
+    }
   },
   "timeline": [
-    {"id": "pain_up", "afterMinutes": 7, "unlessDone": ["cath_lab"], "message": "אתי רצה אליכם: \"הוא אפור! תעשו משהו!\"", "vitals": {"bp": "94/60", "hr": 50}},
-    {"id": "vf", "afterMinutes": 18, "unlessDone": ["cath_lab"], "message": "אזעקה במוניטור: פרפור חדרים. שמעון איבד הכרה.", "emergency": {"needs": "defib", "withinSeconds": 60, "success": "שוק ראשון. הקצב חזר. הקרדיולוג כבר בדרך.", "fail": "החייאה ממושכת. צוות טיפול נמרץ לוקח אותו."}},
-    {"id": "stable", "afterTreatment": "cath_lab", "afterMinutes": 3, "message": "חדר הצנתורים: \"עורק כלילי ימני חסום לגמרי. פתחנו.\""}
+    {
+      "id": "pain_up",
+      "afterMinutes": 7,
+      "unlessDone": [
+        "cath_lab"
+      ],
+      "message": "אתי רצה אליכם: \"הוא אפור! תעשו משהו!\"",
+      "vitals": {
+        "bp": "94/60",
+        "hr": 50
+      }
+    },
+    {
+      "id": "vf",
+      "afterMinutes": 18,
+      "unlessDone": [
+        "cath_lab"
+      ],
+      "message": "אזעקה במוניטור: פרפור חדרים. שמעון איבד הכרה.",
+      "emergency": {
+        "needs": "defib",
+        "withinSeconds": 60,
+        "success": "שוק ראשון. הקצב חזר. עכשיו דחוף להפעיל את חדר הצנתורים!",
+        "fail": "החייאה ממושכת. צוות טיפול נמרץ לוקח אותו."
+      }
+    },
+    {
+      "id": "stable",
+      "afterTreatment": "cath_lab",
+      "afterMinutes": 3,
+      "message": "חדר הצנתורים: \"עורק כלילי ימני חסום לגמרי. פתחנו.\""
+    }
   ],
   "diagnosis": {
     "correct": "mi",
-    "options": ["אוטם בשריר הלב", "צרבת / ריפלוקס", "התקף חרדה", "תסחיף ריאתי", "אבני מרה"],
+    "options": [
+      "אוטם בשריר הלב",
+      "צרבת / ריפלוקס",
+      "התקף חרדה",
+      "תסחיף ריאתי",
+      "אבני מרה"
+    ],
     "disposition": "cardiac_icu"
   },
   "debrief": {
     "mustDo": [
-      {"action": "test:ecg", "withinMinutes": 10, "why": "בכל כאב בחזה או בבטן העליונה אצל אדם עם גורמי סיכון: אק\"ג בתוך 10 דקות."},
-      {"action": "treat:aspirin", "why": "מעכב את הצטברות הטסיות ואת גדילת הקריש."},
-      {"action": "treat:cath_lab", "withinMinutes": 15, "why": "פתיחת העורק היא הטיפול. לא מחכים לטרופונין."}
+      {
+        "action": "test:ecg",
+        "withinMinutes": 10,
+        "why": "בכל כאב בחזה או בבטן העליונה אצל אדם עם גורמי סיכון: אק\"ג בתוך 10 דקות."
+      },
+      {
+        "action": "treat:aspirin",
+        "why": "מעכב את הצטברות הטסיות ואת גדילת הקריש."
+      },
+      {
+        "action": "treat:cath_lab",
+        "withinMinutes": 15,
+        "why": "פתיחת העורק היא הטיפול. לא מחכים לטרופונין."
+      }
     ],
-    "mustAvoid": ["nitro", "morphine", "beta_blocker"],
+    "mustAvoid": [
+      "nitro",
+      "morphine",
+      "beta_blocker"
+    ],
     "teachingPoints": [
       "אוטם בדופן התחתונה יכול להרגיש כמו צרבת עם בחילה.",
       "טרופונין מוקדם יכול להיות נמוך. עם אק\"ג כזה מצנתרים בלי לחכות.",
       "לחץ דם נמוך, ורידי צוואר גדושים וריאות נקיות: לחשוד בחדר הימני.",
       "לשאול על תרופות לזקפה, ובפרטיות."
     ],
-    "curriculumLinks": ["אספקת דם לשריר הלב", "מערכת ההולכה של הלב", "טסיות וקרישת דם", "לחץ דם"]
+    "curriculumLinks": [
+      "אספקת דם לשריר הלב",
+      "מערכת ההולכה של הלב",
+      "טסיות וקרישת דם",
+      "לחץ דם"
+    ]
   },
   "media": {
     "imagePrompt": "Photorealistic portrait of a 58 year old Israeli man, heavyset, grey stubble, work t-shirt with plaster dust, sitting on an emergency room bed, pale and sweaty, fist on lower chest, forcing a smile. Soft hospital light. No text.",
-    "imageStates": {"worse": "same man, grey face, eyes half closed, distressed", "better": "same man lying back, relieved, oxygen-free, small smile"},
+    "imageStates": {
+      "worse": "same man, grey face, eyes half closed, distressed",
+      "better": "same man lying back, relieved, oxygen-free, small smile"
+    },
     "voice": "גבר בן 58, קול עמוק ומחוספס של מעשן, קצב מהיר ובטוח, נחלש כשהכאב עולה.",
-    "voiceLines": ["תשמעו, אני בסדר. זה צרבת.", "הרצף מגיע בארבע, כן?", "תגידו לי את האמת. זה כמו אבא שלי?"]
+    "voiceLines": [
+      "תשמעו, אני בסדר. זה צרבת.",
+      "הרצף מגיע בארבע, כן?",
+      "תגידו לי את האמת. זה כמו אבא שלי?"
+    ]
   }
 }

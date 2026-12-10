@@ -229,7 +229,7 @@ def patients_doc(out):
             kind, key = m["action"].split(":")
             name = {"test": lambda: cat["tests"][key]["name"], "treat": lambda: cat["treatments"][key]["name"],
                     "ask": lambda: "לשאול: " + intents[key]["label"]}[kind]()
-            limit = f" (עד דקה {m['withinMinutes']} מההגעה)" if "withinMinutes" in m else ""
+            limit = f" (להזמין או לתת עד דקה {m['withinMinutes']} מההגעה)" if "withinMinutes" in m else ""
             para(d, f"{name}{limit}: {m['why']}", "List Bullet")
         para(d, "**אסור:** " + ", ".join(cat["treatments"][x]["name"] for x in db["mustAvoid"]))
         para(d, "**נקודות לימוד:**")
