@@ -1,0 +1,487 @@
+{
+  "id": "samir",
+  "name": "סמיר חדאד",
+  "age": 47,
+  "sex": "male",
+  "headline": "\"פשוט לא אכלתי היום\"",
+  "hiddenDiagnosis": "דימום ממערכת העיכול העליונה (כיב בקיבה) משימוש רב באיבופרופן, עם אנמיה חריפה",
+  "arrivalMinute": 15,
+  "trueUrgency": 2,
+  "triage": {
+    "complaint": "סחרחורת, כמעט התעלף",
+    "nurseNote": "מורה לנהיגה, כמעט התעלף באמצע שיעור. אומר שלא אכל. נתתי לו מים."
+  },
+  "vitals": {
+    "hr": 118,
+    "bp": "96/62",
+    "rr": 20,
+    "spo2": 97,
+    "temp": 36.4
+  },
+  "weightKg": 78,
+  "persona": {
+    "character": "מורה לנהיגה, מנומס, מאופק, לא רוצה להטריח. מתנצל שבא. דואג לתלמידה שנשארה ברכב.",
+    "speech": "קצר ומדויק. עונה בדיוק על מה ששואלים ולא מוסיף כלום מעצמו.",
+    "secret": "לוקח כבר שבועיים שישה עד שמונה כדורי איבופרופן ביום לכאבי גב. הצואה שלו שחורה יומיים, והוא מתבייש לדבר על זה. תופס את הכדורים כ\"לא תרופה\".",
+    "arc": "בהתחלה \"אני בסדר\". אם שואלים בלי לשפוט, מספר הכול. אם מידרדר: מפחד לאבד את היכולת לעבוד."
+  },
+  "companion": null,
+  "openingLine": "סליחה על הבלגן. כנראה פשוט לא אכלתי היום. תנו לי משהו מתוק ואני חוזר לעבודה.",
+  "history": {
+    "what_happened": {
+      "answer": "קמתי מהרכב והכול השחיר. כמעט נפלתי."
+    },
+    "onset": {
+      "answer": "לפני שעה. אבל חלש אני כבר יומיים.",
+      "key": true
+    },
+    "last_normal": {
+      "answer": "לפני שלושה ימים הרגשתי רגיל."
+    },
+    "activity": {
+      "answer": "לימדתי חניה ברוורס. יצאתי להזיז קונוס."
+    },
+    "pain_location": {
+      "answer": "קצת פה, בבטן למעלה. והגב, כבר שבועיים.",
+      "key": true
+    },
+    "pain_character": {
+      "answer": "בבטן שורף. בגב זה תפוס."
+    },
+    "pain_radiation": {
+      "answer": "לא."
+    },
+    "pain_severity": {
+      "answer": "בטן שלוש. גב שש."
+    },
+    "pain_modifiers": {
+      "answer": "בבטן זה גרוע יותר כשהיא ריקה.",
+      "key": true
+    },
+    "time_course": {
+      "answer": "החולשה רק מתגברת."
+    },
+    "associated": {
+      "answer": "עייפות, והלב דופק כשאני עולה מדרגות."
+    },
+    "breath": {
+      "answer": "קצת, כשאני מתאמץ."
+    },
+    "nausea": {
+      "answer": "הקאתי בבוקר. היה כהה, כמו קפה טחון.",
+      "key": true
+    },
+    "sweating": {
+      "answer": "כן, זיעה קרה."
+    },
+    "palpitations": {
+      "answer": "כן, דופק מהר."
+    },
+    "dizziness": {
+      "answer": "כשאני קם. כשאני שוכב זה עובר.",
+      "key": true
+    },
+    "weakness": {
+      "answer": "חלש בכל הגוף, לא בצד אחד."
+    },
+    "tingling": {
+      "answer": "לא."
+    },
+    "speech_vision": {
+      "answer": "רק השחיר לי כשקמתי."
+    },
+    "headache": {
+      "answer": "קצת."
+    },
+    "fever": {
+      "answer": "לא."
+    },
+    "previous": {
+      "answer": "היה לי כיב לפני כמה שנים. חשבתי שעבר.",
+      "key": true
+    },
+    "diseases": {
+      "answer": "לא. אולי אותו כיב."
+    },
+    "medications": {
+      "answer": "לא, אני לא לוקח תרופות.",
+      "key": true
+    },
+    "otc_drugs": {
+      "answer": "כדורים לגב, מהסופר. איבופרופן. שישה, שמונה ביום. זה לא באמת תרופה, נכון?",
+      "key": true,
+      "critical": true
+    },
+    "adherence": {
+      "answer": "את הכדורים לגב אני לוקח בלי להחמיץ."
+    },
+    "allergies": {
+      "answer": "לא."
+    },
+    "smoking": {
+      "answer": "כן, חצי קופסה."
+    },
+    "alcohol": {
+      "answer": "לא שותה."
+    },
+    "drugs": {
+      "answer": "לא."
+    },
+    "caffeine": {
+      "answer": "הרבה קפה. בין שיעור לשיעור."
+    },
+    "food": {
+      "answer": "קפה בבוקר. לא היה לי תיאבון."
+    },
+    "stool": {
+      "answer": "(מהסס) האמת, כבר יומיים זה יוצא שחור. דביק כזה. לא נעים לי.",
+      "key": true,
+      "critical": true
+    },
+    "urine": {
+      "answer": "פחות מהרגיל, וכהה."
+    },
+    "surgery_bleeding": {
+      "answer": "לא היה ניתוח. דימום... לא ראיתי דם אדום.",
+      "key": true
+    },
+    "exposure": {
+      "answer": "לא משהו מיוחד."
+    },
+    "skin_itch": {
+      "answer": "לא."
+    },
+    "dialysis": {
+      "answer": "דיאליזה? לא, הכליות בסדר."
+    },
+    "insulin_dose": {
+      "answer": "אני לא סוכרתי."
+    },
+    "exercise": {
+      "answer": "לא, הגב לא מאפשר."
+    },
+    "family": {
+      "answer": "לאבא היה כיב."
+    },
+    "stress": {
+      "answer": "טסטים כל השבוע. כן, יש לחץ."
+    },
+    "legs_travel": {
+      "answer": "יושב ברכב כל היום, אבל הרגליים בסדר."
+    },
+    "weight": {
+      "answer": "שבעים ושמונה."
+    },
+    "orientation": {
+      "answer": "סמיר חדאד. מיון. יום חמישי."
+    },
+    "worry": {
+      "answer": "יש לי תלמידה עם טסט מחר."
+    },
+    "reassure": {
+      "answer": "תודה. אני לא אוהב להטריח.",
+      "effect": "calm"
+    },
+    "private_talk": {
+      "answer": "כן. יש משהו שלא נעים לי... תשאלו על השירותים."
+    }
+  },
+  "exam": {
+    "general": "חיוור מאוד, מדבר בשקט, מנסה להתיישב ונשכב בחזרה.",
+    "head": "הפנים סימטריות, חיוורות.",
+    "eyes": "הלחמיות לבנות כמעט לגמרי.",
+    "mouth": "שפתיים חיוורות ויבשות.",
+    "neck": "ורידי הצוואר שטוחים.",
+    "chest": "דופק מהיר וסדיר. ריאות נקיות.",
+    "abdomen": "רגישות בבטן העליונה. אין נוקשות.",
+    "back": "שריר תפוס בגב התחתון.",
+    "arms": "כוח תקין. הדופק מהיר וחלש.",
+    "legs": "בלי נפיחות.",
+    "skin": "חיוור, קר, לח.",
+    "neuro": "בהכרה מלאה, עונה לעניין.",
+    "rectal": "צואה שחורה ודביקה, בריח חריף: דם מעוכל.",
+    "belongings": "שתי חפיסות איבופרופן, אחת ריקה."
+  },
+  "tests": {
+    "ecg": {
+      "result": "טכיקרדיית סינוס, 118. בלי שינויי ST."
+    },
+    "glucose": {
+      "result": "104 mg/dL (תקין). זה לא חוסר אוכל.",
+      "key": true
+    },
+    "troponin": {
+      "result": "מתחת לסף (תקין)"
+    },
+    "blood_type": {
+      "result": "A חיובי. מנות דם מוכנות.",
+      "key": true
+    },
+    "cxr": {
+      "result": "תקין. אין אוויר חופשי מתחת לסרעפת."
+    }
+  },
+  "panels": {
+    "cbc": {
+      "hb": "7.4",
+      "hct": "23",
+      "mcv": "86",
+      "plt": "330",
+      "wbc": "11.2"
+    },
+    "chem": {
+      "urea": "72",
+      "creat": "1.0",
+      "glu": "104"
+    },
+    "coag": {},
+    "blood_gas": {
+      "lactate": "3.1"
+    }
+  },
+  "treatments": {
+    "iv_line": {
+      "grade": "critical",
+      "response": "פותחים שני עירויים רחבים."
+    },
+    "fluids": {
+      "grade": "helpful",
+      "response": "לחץ הדם עלה ל-106/68.",
+      "vitals": {
+        "bp": "106/68",
+        "hr": 108
+      }
+    },
+    "blood_transfusion": {
+      "grade": "critical",
+      "requires": [
+        "test:blood_type"
+      ],
+      "response": "מנת דם זורמת. הצבע חוזר לפנים.",
+      "vitals": {
+        "bp": "112/72",
+        "hr": 96
+      },
+      "ifMissing": {
+        "test:blood_type": {
+          "blocked": true,
+          "response": "בנק הדם: \"בלי סוג דם והצלבה? תשלחו דגימה.\""
+        }
+      }
+    },
+    "ppi": {
+      "grade": "critical",
+      "response": "ניתן לווריד. מפחית את החומצה ועוזר לקריש להחזיק."
+    },
+    "gastroscopy": {
+      "grade": "critical",
+      "response": "הגסטרואנטרולוג: \"נשמע כמו דימום פעיל. מורידים אותו אליי.\"",
+      "effect": "stabilize"
+    },
+    "monitor": {
+      "grade": "helpful",
+      "response": "דופק מהיר על המוניטור."
+    },
+    "oxygen": {
+      "grade": "unneeded",
+      "response": "ניתן חמצן.",
+      "why": "הריווי תקין. הבעיה היא מעט מדי המוגלובין."
+    },
+    "aspirin": {
+      "grade": "harmful",
+      "response": "הוא מקיא דם.",
+      "vitals": {
+        "bp": "80/50",
+        "hr": 134
+      },
+      "why": "אספירין מעכב טסיות ופוגע בדופן הקיבה.",
+      "recoverWith": "blood_transfusion"
+    },
+    "nsaid": {
+      "grade": "harmful",
+      "response": "הוא מקיא דם.",
+      "vitals": {
+        "bp": "82/52",
+        "hr": 132
+      },
+      "why": "זו בדיוק התרופה שגרמה לדימום.",
+      "recoverWith": "blood_transfusion"
+    },
+    "heparin": {
+      "grade": "harmful",
+      "response": "הדימום מתגבר.",
+      "vitals": {
+        "bp": "78/48",
+        "hr": 136
+      },
+      "why": "נוגד קרישה אצל אדם מדמם.",
+      "recoverWith": "blood_transfusion"
+    },
+    "p2y12": {
+      "grade": "harmful",
+      "response": "הדימום מתגבר.",
+      "vitals": {
+        "bp": "84/52",
+        "hr": 130
+      },
+      "why": "נוגד טסיות אצל אדם מדמם.",
+      "recoverWith": "blood_transfusion"
+    },
+    "thrombolysis": {
+      "grade": "harmful",
+      "response": "הרוקח עוצר אתכם: \"יש לו דימום פעיל!\"",
+      "why": "ממיס קרישים אצל אדם מדמם עלול להרוג."
+    },
+    "sweet_drink": {
+      "grade": "harmful",
+      "response": "\"תודה.\" אחרי דקה הוא מקיא.",
+      "why": "לפני גסטרוסקופיה לא אוכלים ולא שותים."
+    },
+    "food": {
+      "grade": "harmful",
+      "response": "הוא אוכל חצי ומקיא.",
+      "why": "לפני גסטרוסקופיה צריך קיבה ריקה."
+    },
+    "bp_lower": {
+      "grade": "harmful",
+      "response": "לחץ הדם צונח ל-72/44.",
+      "vitals": {
+        "bp": "72/44"
+      },
+      "why": "לחץ הדם כבר נמוך מאיבוד דם.",
+      "recoverWith": "fluids"
+    },
+    "beta_blocker": {
+      "grade": "harmful",
+      "response": "לחץ הדם צונח.",
+      "vitals": {
+        "bp": "76/46",
+        "hr": 90
+      },
+      "why": "הדופק המהיר הוא מה שמחזיק אותו.",
+      "recoverWith": "fluids"
+    },
+    "nitro": {
+      "grade": "harmful",
+      "response": "הוא כמעט מתעלף.",
+      "vitals": {
+        "bp": "70/42"
+      },
+      "why": "מרחיב ורידים כשחסר דם.",
+      "recoverWith": "fluids"
+    },
+    "paracetamol": {
+      "grade": "unneeded",
+      "response": "\"הגב קצת יותר טוב.\"",
+      "why": "בטוח יותר לגב, אבל לא מטפל בבעיה."
+    }
+  },
+  "timeline": [
+    {
+      "id": "vomit",
+      "afterMinutes": 9,
+      "unlessDone": [
+        "fluids",
+        "blood_transfusion"
+      ],
+      "message": "סמיר מקיא דם.",
+      "vitals": {
+        "bp": "84/52",
+        "hr": 132
+      }
+    },
+    {
+      "id": "collapse",
+      "afterMinutes": 16,
+      "unlessDone": [
+        "blood_transfusion",
+        "fluids"
+      ],
+      "message": "סמיר איבד הכרה. לחץ הדם כמעט לא נמדד!",
+      "emergency": {
+        "needs": "fluids",
+        "withinSeconds": 60,
+        "success": "הנוזלים רצים. הוא פוקח עיניים. עכשיו דם וגסטרוסקופיה!",
+        "fail": "צוות טיפול נמרץ לוקח אותו במצב קשה."
+      }
+    },
+    {
+      "id": "stable",
+      "afterTreatment": "gastroscopy",
+      "afterMinutes": 7,
+      "message": "הגסטרואנטרולוג: \"כיב עם כלי דם מדמם. סגרנו אותו.\""
+    }
+  ],
+  "diagnosis": {
+    "correct": "gi_bleed",
+    "options": [
+      "דימום ממערכת העיכול",
+      "ירידת סוכר מחוסר אוכל",
+      "אוטם בשריר הלב",
+      "התייבשות",
+      "התקף חרדה"
+    ],
+    "disposition": "icu"
+  },
+  "debrief": {
+    "mustDo": [
+      {
+        "action": "ask:otc_drugs",
+        "why": "אנשים לא מחשיבים כדורים בלי מרשם כתרופה. צריך לשאול במפורש."
+      },
+      {
+        "action": "ask:stool",
+        "why": "צואה שחורה היא דם מעוכל."
+      },
+      {
+        "action": "test:cbc",
+        "withinMinutes": 8,
+        "why": "המוגלובין נמוך מסביר את החולשה, הדופק והסחרחורת."
+      },
+      {
+        "action": "treat:fluids",
+        "withinMinutes": 8,
+        "why": "מחזיר נפח עד שמגיע דם."
+      },
+      {
+        "action": "treat:blood_transfusion",
+        "why": "רק דם מחזיר המוגלובין."
+      },
+      {
+        "action": "treat:gastroscopy",
+        "why": "שם עוצרים את הדימום."
+      }
+    ],
+    "mustAvoid": [
+      "aspirin",
+      "nsaid",
+      "heparin"
+    ],
+    "teachingPoints": [
+      "איבופרופן מעכב פרוסטגלנדינים שמגינים על דופן הקיבה.",
+      "פחות דם: הלב מפצה בדופק מהיר, וכשקמים לחץ הדם נופל.",
+      "אוריאה גבוהה עם קריאטינין תקין: החלבון של הדם התעכל במעי.",
+      "המוגלובין נושא חמצן. הריווי יכול להיות תקין גם כשחסר חמצן לרקמות."
+    ],
+    "curriculumLinks": [
+      "המוגלובין ואנמיה",
+      "סוגי דם ועירוי",
+      "לחץ דם ופיצוי",
+      "מערכת העיכול",
+      "קרישת דם"
+    ]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a 47 year old man, short black hair with grey, neat beard, polo shirt, very pale face, lying on an emergency room bed, polite apologetic expression. Soft hospital light. No text.",
+    "imageStates": {
+      "worse": "same man, ashen, eyes closed, sweating",
+      "better": "same man, color back in face, small smile"
+    },
+    "voice": "גבר בן 47, קול שקט ומנומס, מבטא ערבי קל. מתעייף באמצע משפט.",
+    "voiceLines": [
+      "סליחה על הבלגן.",
+      "זה לא באמת תרופה, נכון?",
+      "הכול... משחיר לי."
+    ]
+  }
+}

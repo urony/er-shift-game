@@ -1,0 +1,429 @@
+{
+  "id": "maya",
+  "name": "מאיה פרידמן",
+  "age": 17,
+  "sex": "female",
+  "headline": "\"זה סתם פריחה\"",
+  "hiddenDiagnosis": "אנפילקסיס (תגובה אלרגית מסכנת חיים) אחרי עוגה עם אגוזים, אצל נערה עם אסתמה",
+  "arrivalMinute": 28,
+  "trueUrgency": 1,
+  "triage": {
+    "complaint": "פריחה מגרדת",
+    "nurseNote": "נערה ממסיבת יום הולדת, פריחה. נראית בסדר, מתעסקת בטלפון. הושבתי אותה."
+  },
+  "vitals": {
+    "hr": 124,
+    "bp": "96/58",
+    "rr": 26,
+    "spo2": 94,
+    "temp": 36.9
+  },
+  "weightKg": 56,
+  "persona": {
+    "character": "תלמידת י\"ב, צינית וחדה, לא רוצה שיתקשרו להורים. \"אתם עושים מזה סיפור.\"",
+    "speech": "סלנג, חצאי משפטים, עיניים בטלפון. ככל שעובר הזמן הקול נהיה צרוד והמשפטים קצרים מאוד.",
+    "secret": "יש לה אלרגיה לאגוזים והמזרק האוטומטי נשאר בבית כי \"לא נכנס לתיק הקטן\". ההורים הזהירו אותה.",
+    "arc": "מציניות לפחד אמיתי תוך דקות. אחרי אדרנלין: \"אוקיי. אני אקנה תיק יותר גדול.\""
+  },
+  "companion": {
+    "name": "עדן",
+    "role": "חברה",
+    "character": "נאמנה ומבוהלת. תספר על האלרגיה ברגע ששואלים על אלרגיה או על מה אכלה."
+  },
+  "openingLine": "זה סתם פריחה, אוקיי? תביאו לי איזה כדור ותעשו לי טובה, אל תתקשרו לאמא שלי.",
+  "history": {
+    "what_happened": {
+      "answer": "התחיל לגרד לי בכל מקום. ויצאו לי כתמים."
+    },
+    "onset": {
+      "answer": "לפני עשרים דקות. אולי פחות.",
+      "key": true
+    },
+    "last_normal": {
+      "answer": "לפני חצי שעה רקדתי."
+    },
+    "activity": {
+      "answer": "אכלתי עוגה.",
+      "companionAdds": "עוגת יום הולדת. אמרו שאין בה אגוזים.",
+      "key": true
+    },
+    "pain_location": {
+      "answer": "הבטן קצת. והגרון מרגיש מוזר.",
+      "key": true
+    },
+    "pain_character": {
+      "answer": "לחוץ. כאילו משהו תקוע בגרון.",
+      "key": true
+    },
+    "pain_radiation": {
+      "answer": "לא."
+    },
+    "pain_severity": {
+      "answer": "כאב? ארבע. גירוד? מאה."
+    },
+    "pain_modifiers": {
+      "answer": "לא. זה רק נהיה גרוע יותר."
+    },
+    "time_course": {
+      "answer": "מחמיר. כל דקה.",
+      "key": true
+    },
+    "associated": {
+      "answer": "גירוד, הגרון, והבטן מתהפכת.",
+      "key": true
+    },
+    "breath": {
+      "answer": "קצת... יש לי כזה צפצוף.",
+      "key": true
+    },
+    "nausea": {
+      "answer": "כן. רוצה להקיא."
+    },
+    "sweating": {
+      "answer": "חם לי."
+    },
+    "palpitations": {
+      "answer": "הלב טס."
+    },
+    "dizziness": {
+      "answer": "קצת מסתובב לי.",
+      "key": true
+    },
+    "weakness": {
+      "answer": "הרגליים רועדות."
+    },
+    "tingling": {
+      "answer": "השפתיים מעקצצות. הן נפוחות? תנו מראה.",
+      "key": true
+    },
+    "speech_vision": {
+      "answer": "הקול שלי נשמע מוזר, לא?",
+      "key": true
+    },
+    "headache": {
+      "answer": "לא."
+    },
+    "fever": {
+      "answer": "לא."
+    },
+    "previous": {
+      "answer": "פעם בכיתה ו'.",
+      "companionAdds": "היא הייתה בבית חולים!",
+      "key": true
+    },
+    "diseases": {
+      "answer": "אסתמה. קלה.",
+      "key": true
+    },
+    "medications": {
+      "answer": "משאף. לפעמים.",
+      "companionAdds": "ויש לה את המזרק הזה, לא?"
+    },
+    "adherence": {
+      "answer": "המשאף? כשאני זוכרת."
+    },
+    "otc_drugs": {
+      "answer": "לא."
+    },
+    "allergies": {
+      "answer": "...אגוזים. אבל בדקתי, אמרו שאין.",
+      "companionAdds": "יש לה מזרק אדרנלין והיא לא הביאה אותו!",
+      "key": true,
+      "critical": true
+    },
+    "smoking": {
+      "answer": "לא."
+    },
+    "alcohol": {
+      "answer": "לא. טוב, לגימה."
+    },
+    "drugs": {
+      "answer": "מה? לא."
+    },
+    "caffeine": {
+      "answer": "קולה."
+    },
+    "food": {
+      "answer": "עוגה. לפני חצי שעה.",
+      "companionAdds": "בדקנו עכשיו עם אמא של יובל. היה בקרם קשיו.",
+      "key": true
+    },
+    "exposure": {
+      "answer": "עוגה. זהו. לא עקץ אותי כלום.",
+      "companionAdds": "בקרם היה קשיו.",
+      "key": true
+    },
+    "skin_itch": {
+      "answer": "בכל הגוף!",
+      "key": true
+    },
+    "stool": {
+      "answer": "איכס. רגיל."
+    },
+    "urine": {
+      "answer": "רגיל."
+    },
+    "dialysis": {
+      "answer": "מה זה בכלל?"
+    },
+    "insulin_dose": {
+      "answer": "אין לי סוכרת."
+    },
+    "exercise": {
+      "answer": "רקדתי."
+    },
+    "family": {
+      "answer": "אח שלי אלרגי לביצים."
+    },
+    "stress": {
+      "answer": "בגרות בביולוגיה ביום ראשון. תודה ששאלתם."
+    },
+    "legs_travel": {
+      "answer": "לא."
+    },
+    "surgery_bleeding": {
+      "answer": "הוציאו לי שקדים בגיל חמש."
+    },
+    "weight": {
+      "answer": "חמישים ושש. אל תכתבו את זה."
+    },
+    "orientation": {
+      "answer": "מאיה. מיון. לצערי."
+    },
+    "worry": {
+      "answer": "(שקט) קשה לי לבלוע.",
+      "key": true
+    },
+    "reassure": {
+      "answer": "אל תלכו, בסדר?",
+      "effect": "calm"
+    },
+    "private_talk": {
+      "answer": "לא, עדן נשארת."
+    }
+  },
+  "exam": {
+    "general": "מגרדת את עצמה בלי הפסקה, נושמת מהר.",
+    "head": "שפתיים ועפעפיים נפוחים.",
+    "eyes": "עפעפיים נפוחים, עיניים אדומות ודומעות.",
+    "mouth": "לשון נפוחה. הענבל נפוח.",
+    "neck": "נשמע צפצוף גבוה בשאיפה מעל הגרון.",
+    "chest": "דופק מהיר. צפצופים בשתי הריאות.",
+    "abdomen": "רכה, רגישות קלה מפוזרת.",
+    "back": "כתמי אורטיקריה.",
+    "arms": "אורטיקריה על שתי הזרועות.",
+    "legs": "אורטיקריה על הירכיים.",
+    "skin": "כתמים אדומים ובולטים בכל הגוף (אורטיקריה). חם.",
+    "neuro": "בהכרה, מעט מבוהלת. הקול צרוד.",
+    "rectal": "צואה בצבע תקין, בלי דם.",
+    "belongings": "תיק קטן, טלפון, משאף. אין מזרק אדרנלין."
+  },
+  "tests": {
+    "ecg": {
+      "result": "טכיקרדיית סינוס."
+    },
+    "glucose": {
+      "result": "108 mg/dL (תקין)"
+    },
+    "cxr": {
+      "result": "תקין.",
+      "note": "אנפילקסיס מאבחנים קלינית. כל דקה של בדיקות היא דקה בלי אדרנלין."
+    }
+  },
+  "panels": {
+    "cbc": {
+      "hct": "46",
+      "wbc": "9.8"
+    },
+    "chem": {},
+    "coag": {},
+    "blood_gas": {
+      "po2": "74",
+      "pco2": "34",
+      "ph": "7.44"
+    }
+  },
+  "treatments": {
+    "adrenaline": {
+      "grade": "critical",
+      "response": "זריקה לירך. תוך שתי דקות הצפצוף נחלש: \"אני... נושמת.\"",
+      "vitals": {
+        "bp": "112/70",
+        "hr": 112,
+        "spo2": 97,
+        "rr": 20
+      },
+      "effect": "stabilize",
+      "repeatable": true
+    },
+    "oxygen": {
+      "grade": "helpful",
+      "response": "הריווי עולה.",
+      "vitals": {
+        "spo2": 96
+      }
+    },
+    "fluids": {
+      "grade": "helpful",
+      "response": "לחץ הדם משתפר מעט.",
+      "vitals": {
+        "bp": "104/64"
+      }
+    },
+    "iv_line": {
+      "grade": "helpful",
+      "response": "נפתח עירוי."
+    },
+    "monitor": {
+      "grade": "helpful",
+      "response": "דופק מהיר, ריווי 94%."
+    },
+    "inhaler": {
+      "grade": "helpful",
+      "response": "הצפצופים בריאות פוחתים מעט. הגרון עדיין נפוח."
+    },
+    "antihistamine": {
+      "grade": "helpful",
+      "response": "הגירוד נרגע קצת. הנשימה לא.",
+      "why": "עוזר לעור, לא פותח דרכי אוויר ולא מעלה לחץ דם. לא מחליף אדרנלין."
+    },
+    "steroids": {
+      "grade": "helpful",
+      "response": "ניתן. ישפיע רק בעוד שעות.",
+      "why": "לא עוזר ברגע החירום."
+    },
+    "calm_breathing": {
+      "grade": "unneeded",
+      "response": "\"אני לא בחרדה, אני לא יכולה לנשום!\"",
+      "why": "הבעיה היא נפיחות בדרכי האוויר."
+    },
+    "benzo": {
+      "grade": "harmful",
+      "response": "היא מנומנמת והנשימה נחלשת.",
+      "why": "מדכא נשימה אצל מי שכבר מתקשה לנשום."
+    },
+    "morphine": {
+      "grade": "harmful",
+      "response": "לחץ הדם והנשימה יורדים.",
+      "why": "מדכא נשימה ומשחרר עוד היסטמין."
+    },
+    "beta_blocker": {
+      "grade": "harmful",
+      "response": "הצפצופים מחמירים.",
+      "why": "מכווץ סימפונות ומחליש את פעולת האדרנלין."
+    },
+    "sweet_drink": {
+      "grade": "harmful",
+      "response": "היא משתנקת.",
+      "why": "הגרון נפוח."
+    },
+    "food": {
+      "grade": "harmful",
+      "response": "היא לא מצליחה לבלוע.",
+      "why": "הגרון נפוח."
+    },
+    "bp_lower": {
+      "grade": "harmful",
+      "response": "לחץ הדם קורס.",
+      "vitals": {
+        "bp": "68/38"
+      },
+      "why": "לחץ הדם כבר נמוך.",
+      "recoverWith": "adrenaline"
+    },
+    "nsaid": {
+      "grade": "harmful",
+      "response": "הנפיחות מתגברת.",
+      "why": "אצל חלק מהאנשים עם אסתמה ואלרגיה זה מחמיר את התגובה."
+    }
+  },
+  "timeline": [
+    {
+      "id": "hoarse",
+      "afterMinutes": 3,
+      "unlessDone": [
+        "adrenaline"
+      ],
+      "message": "עדן צועקת: \"הקול שלה נעלם!\"",
+      "vitals": {
+        "spo2": 90,
+        "bp": "88/52",
+        "rr": 32
+      }
+    },
+    {
+      "id": "airway",
+      "afterMinutes": 7,
+      "unlessDone": [
+        "adrenaline"
+      ],
+      "message": "מאיה כחולה. דרכי האוויר נסגרות!",
+      "emergency": {
+        "needs": "adrenaline",
+        "withinSeconds": 60,
+        "success": "אדרנלין! אחרי רגעים ארוכים נשמעת שאיפה.",
+        "fail": "צוות החייאה מנשים אותה ולוקח לטיפול נמרץ."
+      }
+    },
+    {
+      "id": "wants_home",
+      "afterTreatment": "adrenaline",
+      "afterMinutes": 5,
+      "message": "מאיה: \"אני לגמרי בסדר. אפשר ללכת עכשיו?\" (התגובה עלולה לחזור בשעות הקרובות.)"
+    }
+  ],
+  "diagnosis": {
+    "correct": "anaphylaxis",
+    "options": [
+      "אנפילקסיס",
+      "אורטיקריה קלה",
+      "התקף אסתמה",
+      "התקף חרדה",
+      "הרעלת מזון"
+    ],
+    "disposition": "observation"
+  },
+  "debrief": {
+    "mustDo": [
+      {
+        "action": "ask:allergies",
+        "why": "השאלה שפותרת את המקרה."
+      },
+      {
+        "action": "treat:adrenaline",
+        "withinMinutes": 5,
+        "why": "מכווץ כלי דם, פותח סימפונות ומקטין נפיחות. שום תרופה אחרת לא עושה את זה בזמן."
+      }
+    ],
+    "mustAvoid": [
+      "benzo",
+      "beta_blocker",
+      "food"
+    ],
+    "teachingPoints": [
+      "אלרגיה שמערבת יותר ממערכת אחת (עור, נשימה, לחץ דם, בטן) היא אנפילקסיס.",
+      "היסטמין מרחיב כלי דם (לחץ דם יורד) ומגדיל חדירות (נפיחות).",
+      "אדרנלין לשריר הירך, מיד. לא מחכים לבדיקות.",
+      "גם אחרי שיפור נשארים להשגחה, כי התגובה יכולה לחזור."
+    ],
+    "curriculumLinks": [
+      "מערכת החיסון ואלרגיה",
+      "אדרנלין ומערכת סימפתטית",
+      "דרכי הנשימה",
+      "לחץ דם"
+    ]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a 17 year old girl, party outfit, long brown hair, swollen lips and red hives on neck and arms, sitting on an emergency room chair holding a phone, annoyed expression turning worried. Soft hospital light. No text.",
+    "imageStates": {
+      "worse": "same girl, lips very swollen, hand on throat, frightened",
+      "better": "same girl, swelling reduced, relieved, wrapped in a blanket"
+    },
+    "voice": "נערה בת 17, קול צעיר וציני. נהיה צרוד וחלש ככל שהזמן עובר.",
+    "voiceLines": [
+      "זה סתם פריחה, אוקיי?",
+      "אל תתקשרו לאמא שלי.",
+      "אני... לא... יכולה לנשום."
+    ]
+  }
+}

@@ -1,0 +1,470 @@
+{
+  "id": "victor",
+  "name": "ויקטור לוין",
+  "age": 66,
+  "sex": "male",
+  "headline": "\"רקדתי יותר מדי\"",
+  "hiddenDiagnosis": "היפרקלמיה (אשלגן גבוה מאוד) אצל מטופל דיאליזה שהחמיץ שני טיפולים",
+  "arrivalMinute": 4,
+  "trueUrgency": 1,
+  "triage": {
+    "complaint": "חולשה ורגליים כבדות",
+    "nurseNote": "אומר שרקד כל הלילה בחתונה של הנכד. נראה לי פשוט עייף. אפשר שיחכה."
+  },
+  "vitals": {
+    "hr": 46,
+    "bp": "158/94",
+    "rr": 22,
+    "spo2": 93,
+    "temp": 36.5
+  },
+  "weightKg": 82,
+  "persona": {
+    "character": "נהג אוטובוס בפנסיה, אופטימי עד להכעיס, גאה בנכד, מראה תמונות מהחתונה לכל מי שנכנס. לא אוהב להיות \"חולה\".",
+    "speech": "איטי ונינוח, עם סיפורים צדדיים. \"תראו איזה חתן!\"",
+    "secret": "החמיץ שני טיפולי דיאליזה בגלל החתונה, ואכל בלי חשבון: תמרים, בננות, סלט עגבניות. אמר לאשתו שהיה בדיאליזה ביום חמישי.",
+    "arc": "ככל שהאשלגן משפיע הוא נחלש ומשתתק. אחרי הדיאליזה: \"בסדר, בפעם הבאה אקבע דיאליזה באילת.\""
+  },
+  "companion": {
+    "name": "לריסה",
+    "role": "אשתו",
+    "character": "חשדנית ומדויקת. יודעת את כל התרופות. כשמתברר שדילג על דיאליזה היא רותחת."
+  },
+  "openingLine": "ערב טוב לצוות! אל תתרגשו, רקדתי עד שלוש בבוקר והרגליים הגישו התפטרות.",
+  "history": {
+    "what_happened": {
+      "answer": "הרגליים כבדות. קמתי מהכיסא ובקושי עמדתי."
+    },
+    "onset": {
+      "answer": "מהבוקר. אתמול עוד רקדתי.",
+      "key": true
+    },
+    "last_normal": {
+      "answer": "אתמול בלילה, על הרחבה."
+    },
+    "activity": {
+      "answer": "ישבתי ואכלתי תמרים. באתי לקום ולא הלך.",
+      "key": true
+    },
+    "pain_location": {
+      "answer": "לא ממש כואב. כבד."
+    },
+    "pain_character": {
+      "answer": "כמו שקשרו לי משקולות לרגליים."
+    },
+    "pain_radiation": {
+      "answer": "לא."
+    },
+    "pain_severity": {
+      "answer": "כאב? שתיים. חולשה? תשע."
+    },
+    "pain_modifiers": {
+      "answer": "מנוחה לא עוזרת. זה רק הולך ומתגבר."
+    },
+    "time_course": {
+      "answer": "כל שעה יותר חלש.",
+      "key": true
+    },
+    "associated": {
+      "answer": "קצת בחילה, והלב עושה כזה... דילוגים.",
+      "key": true
+    },
+    "breath": {
+      "answer": "כששוכב, כן. ישנתי על שלוש כריות.",
+      "key": true
+    },
+    "nausea": {
+      "answer": "קצת. אולי מהקינוח."
+    },
+    "sweating": {
+      "answer": "לא."
+    },
+    "palpitations": {
+      "answer": "הלב איטי כזה, ומדלג.",
+      "key": true
+    },
+    "dizziness": {
+      "answer": "כשקמתי, קצת."
+    },
+    "weakness": {
+      "answer": "שתי הרגליים. גם הידיים מתחילות.",
+      "key": true
+    },
+    "tingling": {
+      "answer": "כן, עקצוצים סביב הפה.",
+      "key": true
+    },
+    "speech_vision": {
+      "answer": "רואה מצוין. מדבר יותר מדי, ככה אשתי אומרת."
+    },
+    "headache": {
+      "answer": "קצת, מהמוזיקה."
+    },
+    "fever": {
+      "answer": "לא."
+    },
+    "previous": {
+      "answer": "פעם, לפני שנתיים. אמרו משהו על אשלגן.",
+      "companionAdds": "אשפזו אותו שלושה ימים!",
+      "key": true
+    },
+    "diseases": {
+      "answer": "הכליות לא משהו. סוכרת, לחץ דם. הרגיל.",
+      "companionAdds": "אי ספיקת כליות. הוא בדיאליזה שלוש פעמים בשבוע.",
+      "key": true,
+      "critical": true
+    },
+    "dialysis": {
+      "answer": "ראשון, שלישי, חמישי. הייתי... בערך.",
+      "companionAdds": "היית ביום חמישי, נכון? ...ויקטור?",
+      "privateAnswer": "טוב. לא הייתי ביום חמישי, וגם לא ביום שלישי. היו הכנות לחתונה.",
+      "afterCalmAnswer": "לא הייתי. פעמיים. אל תצעקי, לריסה.",
+      "key": true,
+      "critical": true
+    },
+    "adherence": {
+      "answer": "כמעט תמיד.",
+      "companionAdds": "תשאלו אותו על הדיאליזה.",
+      "key": true
+    },
+    "medications": {
+      "answer": "יש לה רשימה.",
+      "companionAdds": "כדורים ללחץ דם, קושר זרחן, ואינסולין בערב.",
+      "key": true
+    },
+    "otc_drugs": {
+      "answer": "לקחתי משהו לכאבי ברכיים אתמול. איבופרופן."
+    },
+    "allergies": {
+      "answer": "לבדיחות גרועות. לתרופות, לא."
+    },
+    "smoking": {
+      "answer": "הפסקתי לפני עשר שנים."
+    },
+    "alcohol": {
+      "answer": "לחיים אחד. שניים. זו חתונה."
+    },
+    "drugs": {
+      "answer": "בגילי? קושר זרחן."
+    },
+    "caffeine": {
+      "answer": "קפה בבוקר."
+    },
+    "food": {
+      "answer": "איזה בופה היה! תמרים, בננות, סלט עגבניות, תפוחי אדמה.",
+      "companionAdds": "כל מה שאסור לו.",
+      "key": true
+    },
+    "urine": {
+      "answer": "כמעט שלא יוצא. כבר שנים.",
+      "key": true
+    },
+    "stool": {
+      "answer": "רגיל."
+    },
+    "exposure": {
+      "answer": "רק לדי-ג'יי."
+    },
+    "skin_itch": {
+      "answer": "העור מגרד לי תמיד, מהכליות."
+    },
+    "insulin_dose": {
+      "answer": "בערב, כמו תמיד."
+    },
+    "exercise": {
+      "answer": "שלוש שעות ריקודים!"
+    },
+    "family": {
+      "answer": "אמא שלי הייתה סוכרתית."
+    },
+    "stress": {
+      "answer": "איזה לחץ? הנכד התחתן!"
+    },
+    "legs_travel": {
+      "answer": "נסענו לאילת באוטו. הרגליים קצת נפוחות."
+    },
+    "surgery_bleeding": {
+      "answer": "עשו לי את הפיסטולה ביד לפני שלוש שנים, בשביל הדיאליזה.",
+      "key": true
+    },
+    "weight": {
+      "answer": "שמונים ושתיים. בדרך כלל שבעים ושמונה.",
+      "companionAdds": "ארבעה קילו של נוזלים."
+    },
+    "orientation": {
+      "answer": "ויקטור לוין, סבא של חתן."
+    },
+    "worry": {
+      "answer": "שיגידו לי להישאר ולא אהיה בשבע ברכות."
+    },
+    "reassure": {
+      "answer": "אתם חמודים. אוקיי, אני מקשיב.",
+      "effect": "calm"
+    },
+    "private_talk": {
+      "answer": "לריסה, תביאי לי את המשקפיים מהאוטו... נו, מה?"
+    }
+  },
+  "exam": {
+    "general": "עייף, מחייך, זז לאט.",
+    "head": "הפנים סימטריות, מעט נפוחות סביב העיניים.",
+    "eyes": "אישונים שווים ומגיבים לאור. לחמיות חיוורות מעט.",
+    "mouth": "ריח של אמוניה מהפה.",
+    "neck": "ורידי הצוואר גדושים.",
+    "chest": "קצב לב איטי ולא אחיד. חרחורים בבסיסי הריאות.",
+    "abdomen": "רכה, בלי רגישות.",
+    "back": "בלי רגישות.",
+    "arms": "בזרוע שמאל פיסטולה לדיאליזה, מרגישים בה רטט. כוח מוחלש.",
+    "legs": "חולשה בשתי הרגליים באותה מידה. בצקת בקרסוליים.",
+    "skin": "יבש, בגוון אפרפר, סימני גירוד.",
+    "neuro": "בהכרה, עונה לאט ולעניין. החזרים מוחלשים.",
+    "rectal": "תקין.",
+    "belongings": "כרטיס של מכון דיאליזה. הביקור האחרון החתום: יום ראשון שעבר. שקית תמרים."
+  },
+  "tests": {
+    "ecg": {
+      "result": "קצב איטי, 46. גלי T גבוהים ומחודדים, גל P כמעט נעלם, קומפלקס QRS רחב.",
+      "key": true
+    },
+    "glucose": {
+      "result": "164 mg/dL"
+    },
+    "troponin": {
+      "result": "גבוה מעט, כמו שקורה באי ספיקת כליות."
+    },
+    "cxr": {
+      "result": "גודש נוזלים בריאות."
+    },
+    "echo": {
+      "result": "דופן חדר שמאל מעובה. אין נוזל סביב הלב."
+    },
+    "urine": {
+      "result": "לא הצליח לתת דגימה."
+    }
+  },
+  "panels": {
+    "cbc": {
+      "hb": "10.2",
+      "hct": "31"
+    },
+    "chem": {
+      "k": "7.4",
+      "creat": "9.8",
+      "urea": "168",
+      "na": "133",
+      "glu": "164",
+      "ca": "8.2"
+    },
+    "coag": {},
+    "blood_gas": {
+      "ph": "7.27",
+      "pco2": "33",
+      "po2": "72",
+      "hco3": "16"
+    }
+  },
+  "treatments": {
+    "calcium": {
+      "grade": "critical",
+      "response": "תוך כמה דקות קומפלקס ה-QRS במוניטור נהיה צר יותר.",
+      "vitals": {
+        "hr": 56
+      }
+    },
+    "insulin": {
+      "grade": "critical",
+      "requires": [
+        "treat:glucose_iv"
+      ],
+      "response": "אינסולין בפנים. האשלגן מתחיל להיכנס לתאים.",
+      "ifMissing": {
+        "treat:glucose_iv": {
+          "blocked": true,
+          "response": "האחות: \"אינסולין בלי גלוקוז? נעשה לו היפוגליקמיה.\""
+        }
+      }
+    },
+    "glucose_iv": {
+      "grade": "helpful",
+      "response": "הגלוקוז זורם."
+    },
+    "inhaler": {
+      "grade": "helpful",
+      "response": "משאף במינון גבוה. גם זה מכניס אשלגן לתאים. \"הלב קפץ קצת.\""
+    },
+    "dialysis": {
+      "grade": "critical",
+      "response": "הנפרולוג: \"אשלגן כזה ובלי שתן? מעבירים לדיאליזה עכשיו.\"",
+      "effect": "stabilize"
+    },
+    "k_binder": {
+      "grade": "helpful",
+      "response": "ניתן. יפעל רק בעוד כמה שעות."
+    },
+    "monitor": {
+      "grade": "helpful",
+      "response": "על המוניטור: גלים רחבים ומשונים."
+    },
+    "iv_line": {
+      "grade": "helpful",
+      "response": "נפתח עירוי ביד ימין. טוב שלא ביד עם הפיסטולה."
+    },
+    "oxygen": {
+      "grade": "helpful",
+      "response": "הריווי עלה ל-97%.",
+      "vitals": {
+        "spo2": 97
+      }
+    },
+    "fluids": {
+      "grade": "harmful",
+      "response": "הוא מתחיל להשתנק. הריווי יורד ל-86%.",
+      "vitals": {
+        "spo2": 86,
+        "rr": 30
+      },
+      "why": "הוא לא מייצר שתן. כל נוזל נשאר בגוף ומציף את הריאות."
+    },
+    "nsaid": {
+      "grade": "harmful",
+      "response": "הנפרולוג: \"מי נתן לו את זה?\"",
+      "why": "פוגע בכליה ומעלה אשלגן."
+    },
+    "beta_blocker": {
+      "grade": "harmful",
+      "response": "הדופק צנח ל-32.",
+      "vitals": {
+        "hr": 32
+      },
+      "why": "הקצב כבר איטי, וחוסמי בטא גם מעלים אשלגן."
+    },
+    "bp_lower": {
+      "grade": "unneeded",
+      "response": "לחץ הדם ירד מעט.",
+      "why": "לחץ הדם יתאזן אחרי הדיאליזה."
+    },
+    "morphine": {
+      "grade": "harmful",
+      "response": "הוא נרדם והנשימה מאטה.",
+      "why": "מורפין מצטבר כשהכליות לא עובדות."
+    },
+    "cath_lab": {
+      "grade": "harmful",
+      "response": "הקרדיולוג: \"זה לא אוטם. תבדקו אשלגן.\"",
+      "why": "השינויים באק\"ג נובעים מאשלגן, לא מחסימה בעורק."
+    },
+    "defib": {
+      "grade": "context",
+      "response": "אין צורך: יש לו דופק."
+    },
+    "food": {
+      "grade": "harmful",
+      "response": "מישהו הביא לו בננה.",
+      "why": "עוד אשלגן."
+    }
+  },
+  "timeline": [
+    {
+      "id": "weaker",
+      "afterMinutes": 7,
+      "unlessDone": [
+        "calcium",
+        "dialysis"
+      ],
+      "message": "לריסה: \"הוא הפסיק לדבר על החתונה. זה לא הוא.\"",
+      "vitals": {
+        "hr": 40
+      }
+    },
+    {
+      "id": "arrest",
+      "afterMinutes": 15,
+      "unlessDone": [
+        "calcium",
+        "dialysis"
+      ],
+      "message": "אזעקה במוניטור: הפרעת קצב מסכנת חיים!",
+      "emergency": {
+        "needs": "calcium",
+        "withinSeconds": 60,
+        "success": "הסידן נכנס. הקצב חזר. עכשיו צריך להוציא את האשלגן!",
+        "fail": "החייאה. צוות טיפול נמרץ לוקח אותו."
+      }
+    },
+    {
+      "id": "stable",
+      "afterTreatment": "dialysis",
+      "afterMinutes": 6,
+      "message": "יחידת הדיאליזה: \"אשלגן 5.1. ביקש שנביא לו תמרים.\""
+    }
+  ],
+  "diagnosis": {
+    "correct": "hyperkalemia",
+    "options": [
+      "אשלגן גבוה בדם (היפרקלמיה)",
+      "עייפות ומאמץ יתר",
+      "אירוע מוחי",
+      "אוטם בשריר הלב",
+      "היפוגליקמיה"
+    ],
+    "disposition": "icu"
+  },
+  "debrief": {
+    "mustDo": [
+      {
+        "action": "ask:diseases",
+        "why": "מחלת כליות משנה לגמרי את המשמעות של חולשה."
+      },
+      {
+        "action": "test:ecg",
+        "withinMinutes": 8,
+        "why": "אשלגן גבוה נראה באק\"ג עוד לפני שמגיעות בדיקות הדם."
+      },
+      {
+        "action": "treat:calcium",
+        "withinMinutes": 12,
+        "why": "מגן על שריר הלב תוך דקות."
+      },
+      {
+        "action": "treat:insulin",
+        "why": "מכניס אשלגן לתאים. תמיד יחד עם גלוקוז."
+      },
+      {
+        "action": "treat:dialysis",
+        "why": "רק זה מוציא את האשלגן מהגוף כשאין כליות."
+      }
+    ],
+    "mustAvoid": [
+      "fluids",
+      "nsaid",
+      "beta_blocker",
+      "food"
+    ],
+    "teachingPoints": [
+      "הכליה מפרישה אשלגן. בלי כליה ובלי דיאליזה הוא מצטבר.",
+      "אשלגן גבוה משנה את הפוטנציאל של קרום התא, ולכן שריר ולב מפסיקים לעבוד כמו שצריך.",
+      "אינסולין מפעיל את משאבת הנתרן-אשלגן ומכניס אשלגן לתאים. זה פתרון זמני.",
+      "מי שנראה רק עייף יכול להיות הכי דחוף במיון."
+    ],
+    "curriculumLinks": [
+      "תפקודי הכליה",
+      "מאזן יונים",
+      "דיאליזה",
+      "משאבת נתרן-אשלגן",
+      "אינסולין"
+    ]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a 66 year old man, round friendly face, grey moustache, wrinkled white dress shirt from a wedding with a flower on it, sitting on an emergency room bed, tired but smiling, showing a phone photo. Soft hospital light. No text.",
+    "imageStates": {
+      "worse": "same man slumped, grey, eyes half closed",
+      "better": "same man, cheerful, giving thumbs up"
+    },
+    "voice": "גבר בן 66, קול חם ואיטי, מבטא רוסי קל, צוחק בקלות. נחלש כשהמצב מחמיר.",
+    "voiceLines": [
+      "ערב טוב לצוות! הרגליים הגישו התפטרות.",
+      "תראו איזה חתן!",
+      "משהו... לא בסדר עם הלב."
+    ]
+  }
+}

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חדר מיון: דף ניסיון</title>
+<style>
+  :root { --ink:#17191c; --line:#c9ced6; --bg:#f6f7f8; --card:#fff; --accent:#0b5cad; --warn:#b45309; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:"Segoe UI",Arial,sans-serif; background:var(--bg); color:var(--ink); }
+  header { padding:12px 20px; background:var(--card); border-bottom:3px solid var(--accent); }
+  h1 { font-size:20px; margin:0 0 4px; }
+  header p { margin:0; font-size:14px; }
+  .patients { display:flex; flex-wrap:wrap; gap:8px; padding:12px 20px 0; }
+  button { font:inherit; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:8px; padding:7px 12px; cursor:pointer; }
+  button:hover { border-color:var(--accent); }
+  button[aria-pressed="true"] { border:2px solid var(--accent); font-weight:700; }
+  main { display:grid; grid-template-columns:minmax(0,1fr) 330px; gap:16px; padding:16px 20px; }
+  @media (max-width:820px) { main { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px; }
+  #log { height:52vh; overflow:auto; display:flex; flex-direction:column; gap:8px; }
+  .msg { border:1px solid var(--line); border-radius:10px; padding:8px 12px; max-width:92%; }
+  .me { align-self:flex-start; border-right:4px solid var(--accent); }
+  .them { align-self:flex-end; border-left:4px solid var(--ink); }
+  .sys { align-self:center; border-style:dashed; font-size:14px; }
+  .understood { font-size:12px; display:block; margin-bottom:3px; }
+  .modes { display:flex; gap:6px; margin:10px 0 6px; flex-wrap:wrap; }
+  form { display:flex; gap:8px; }
+  input { flex:1; font:inherit; color:var(--ink); padding:10px; border:1px solid var(--line); border-radius:8px; }
+  svg { width:100%; max-width:240px; display:block; margin:0 auto; }
+  .part { fill:#fff; stroke:var(--ink); stroke-width:2; cursor:pointer; }
+  .part:hover, .part:focus { fill:#d9e8f7; outline:none; }
+  .part.done { stroke:var(--accent); stroke-width:4; }
+  svg text { font-size:13px; fill:var(--ink); pointer-events:none; }
+  .extra { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:8px; }
+  table { border-collapse:collapse; width:100%; margin-top:6px; font-size:14px; }
+  td, th { border:1px solid var(--line); padding:3px 8px; text-align:right; }
+  .abn { font-weight:700; border-right:4px solid var(--warn); }
+</style>
+</head>
+<body>
+<header>
+  <h1>חדר מיון: דף ניסיון להקלדה חופשית</h1>
+  <p>זה לא המשחק: אין שעון ואין הידרדרות. בוחרים מטופל, כותבים בחופשיות (גם עם שגיאות) ובודקים מה המערכת מבינה.</p>
+</header>
+<div class="patients" id="patients"></div>
+<main>
+  <section class="card">
+    <div id="log" aria-live="polite"></div>
+    <div class="modes" id="modes"></div>
+    <form id="form"><input id="text" autocomplete="off"><button>שליחה</button></form>
+    <div class="modes"><button id="copy" type="button">העתקת מה שלא הובן (<span id="missCount">0</span>)</button></div>
+  </section>
+  <aside class="card">
+    <strong>בדיקה גופנית: לוחצים על אזור</strong>
+    <svg viewBox="0 0 240 420" id="body" role="group" aria-label="ציור גוף">
+      <ellipse class="part" data-r="head" cx="120" cy="42" rx="34" ry="38"/>
+      <rect class="part" data-r="eyes" x="98" y="26" width="44" height="14" rx="7"/>
+      <rect class="part" data-r="mouth" x="104" y="55" width="32" height="12" rx="6"/>
+      <rect class="part" data-r="neck" x="106" y="80" width="28" height="20"/>
+      <path class="part" data-r="chest" d="M70 100 H170 L164 180 H76 Z"/>
+      <path class="part" data-r="abdomen" d="M76 180 H164 L160 250 H80 Z"/>
+      <path class="part" data-r="arms" d="M70 102 L40 118 L22 240 L44 244 L72 150 Z"/>
+      <path class="part" data-r="arms" d="M170 102 L200 118 L218 240 L196 244 L168 150 Z"/>
+      <path class="part" data-r="legs" d="M80 250 H117 L112 405 H86 Z"/>
+      <path class="part" data-r="legs" d="M123 250 H160 L154 405 H128 Z"/>
+      <text x="120" y="22" text-anchor="middle">ראש</text>
+      <text x="120" y="37" text-anchor="middle">עיניים</text>
+      <text x="120" y="65" text-anchor="middle">פה</text>
+      <text x="120" y="95" text-anchor="middle">צוואר</text>
+      <text x="120" y="142" text-anchor="middle">חזה</text>
+      <text x="120" y="220" text-anchor="middle">בטן</text>
+      <text x="33" y="262" text-anchor="middle">ידיים</text>
+      <text x="120" y="418" text-anchor="middle">רגליים</text>
+    </svg>
+    <div class="extra" id="extra"></div>
+  </aside>
+</main>
+<script>/*DATA*/</script>
+<script>/*MATCHER*/</script>
+<script>
+const { catalog, intents, aliases, patients } = DATA;
+const $ = id => document.getElementById(id);
+const MODES = { ask: "לשאול", test: "להזמין בדיקה", treat: "לתת טיפול" };
+const HINTS = { ask: "למשל: ממתי זה כואב לך?", test: "למשל: אקג, ספירת דם, סוכר", treat: "למשל: אספירין, חמצן" };
+const SOURCES = {
+  ask: Object.entries(intents).map(([id, v]) => ({ id, label: v.label, phrases: [v.label, ...v.phrasings, ...(aliases.ask[id] || [])] })),
+  test: Object.entries(catalog.tests).map(([id, v]) => ({ id, label: v.name, phrases: [v.name, ...(aliases.test[id] || [])] })),
+  treat: Object.entries(catalog.treatments).map(([id, v]) => ({ id, label: v.name, phrases: [v.name, ...(aliases.treat[id] || [])] }))
+};
+let patient, mode = "ask", misses = [];
+
+function add(cls, text, understood) {
+  const d = document.createElement("div");
+  d.className = "msg " + cls;
+  if (understood) { const s = document.createElement("span"); s.className = "understood"; s.textContent = "הבנתי: " + understood; d.append(s); }
+  d.append(document.createTextNode(text));
+  $("log").append(d);
+  $("log").scrollTop = $("log").scrollHeight;
+  return d;
+}
+const label = (kind, id) => SOURCES[kind].find(x => x.id === id).label;
+
+function answer(kind, id) {
+  if (kind === "ask") {
+    const a = patient.history[id];
+    add("them", a.answer, label(kind, id));
+    if (a.companionAdds) add("them", patient.companion.name + ": " + a.companionAdds);
+    if (a.privateAnswer) add("sys", "ביחידות היה עונה: " + a.privateAnswer);
+    if (a.afterCalmAnswer) add("sys", "אחרי הרגעה: " + a.afterCalmAnswer);
+  } else if (kind === "test") {
+    if (catalog.panels[id]) panel(id);
+    else add("them", patient.tests[id]?.result || catalog.tests[id].default, `${label(kind, id)} (במשחק: ${catalog.tests[id].duration} דקות המתנה)`);
+  } else {
+    const t = patient.treatments[id];
+    add("them", t ? (t.response || t.beforeRecovery.response) : catalog.treatments[id].default, label(kind, id));
+  }
+}
+
+function panel(id) {
+  const d = add("them", "", label("test", id));
+  const table = document.createElement("table");
+  table.innerHTML = "<tr><th>מדד</th><th>תוצאה</th><th>תקין</th></tr>";
+  for (const [key, name, unit, range, normal] of catalog.panels[id]) {
+    const value = patient.panels[id]?.[key] ?? normal;
+    const [lo, hi] = range.split("-").map(Number);
+    const out = +value < lo || +value > hi;
+    const tr = table.insertRow();
+    tr.insertCell().textContent = name;
+    const cell = tr.insertCell();
+    cell.innerHTML = `<bdi dir="ltr">${value} ${unit}</bdi>${out ? (+value > hi ? " ▲" : " ▼") : ""}`;
+    if (out) cell.className = "abn";
+    tr.insertCell().innerHTML = `<bdi dir="ltr">${range}</bdi>`;
+  }
+  d.append(table);
+  $("log").scrollTop = $("log").scrollHeight;
+}
+
+function send(text) {
+  add("me", text);
+  const r = Matcher.match(text, SOURCES[mode]);
+  const kind = mode;
+  if (r.status === "ok") return answer(kind, r.id);
+  if (r.status === "unsure") {
+    const d = add("sys", "התכוונתם ל... ");
+    for (const id of r.options) {
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = label(kind, id);
+      b.onclick = () => answer(kind, id);
+      d.append(b, " ");
+    }
+    return;
+  }
+  misses.push(`${MODES[kind]}: ${text}`);
+  $("missCount").textContent = misses.length;
+  add("sys", "לא הבנתי. נסו לכתוב אחרת, במילה או שתיים.");
+}
+
+function pick(p) {
+  patient = p;
+  $("log").textContent = "";
+  document.querySelectorAll(".part").forEach(x => x.classList.remove("done"));
+  document.querySelectorAll("#patients button").forEach(b => b.setAttribute("aria-pressed", b.dataset.id === p.id));
+  const v = p.vitals;
+  add("sys", `${p.name}, ${p.age}. אחות הטריאז': ${p.triage.nurseNote}`);
+  add("sys", `דופק ${v.hr} | לחץ דם ${v.bp} | נשימות ${v.rr} | ריווי ${v.spo2}% | חום ${v.temp}`);
+  add("them", p.openingLine);
+}
+
+function examine(r) {
+  add("them", patient.exam[r], "בדיקה: " + catalog.exams[r].name);
+  document.querySelectorAll(`.part[data-r="${r}"]`).forEach(x => x.classList.add("done"));
+}
+
+for (const p of patients) {
+  const b = document.createElement("button");
+  b.textContent = `${p.name}, ${p.age}`; b.dataset.id = p.id; b.onclick = () => pick(p);
+  $("patients").append(b);
+}
+for (const [id, name] of Object.entries(MODES)) {
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = name; b.dataset.mode = id;
+  b.onclick = () => {
+    mode = id; $("text").placeholder = HINTS[id];
+    document.querySelectorAll("[data-mode]").forEach(x => x.setAttribute("aria-pressed", x === b));
+    $("text").focus();
+  };
+  $("modes").append(b);
+}
+const onBody = new Set([...document.querySelectorAll(".part")].map(x => x.dataset.r));
+document.querySelectorAll(".part").forEach(x => {
+  x.setAttribute("tabindex", "0"); x.setAttribute("role", "button");
+  x.setAttribute("aria-label", catalog.exams[x.dataset.r].name);
+  x.onclick = () => examine(x.dataset.r);
+  x.onkeydown = e => { if (e.key === "Enter") examine(x.dataset.r); };
+});
+for (const [id, e] of Object.entries(catalog.exams)) {
+  if (onBody.has(id)) continue;
+  const b = document.createElement("button");
+  b.type = "button"; b.textContent = e.name; b.onclick = () => examine(id);
+  $("extra").append(b);
+}
+$("form").onsubmit = e => { e.preventDefault(); const t = $("text").value.trim(); if (t) send(t); $("text").value = ""; };
+$("copy").onclick = () => navigator.clipboard.writeText(misses.join("\n"));
+document.querySelector("[data-mode=ask]").click();
+pick(patients[0]);
+</script>
+</body>
+</html>

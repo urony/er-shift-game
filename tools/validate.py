@@ -27,7 +27,7 @@ for p in patients:
     check(p["debrief"]["mustAvoid"], p["treatments"], f"{n}.mustAvoid")
     for m in p["debrief"]["mustDo"]:
         kind, i = m["action"].split(":")
-        table = {"test": p["tests"], "treat": p["treatments"], "ask": p["history"]}[kind]
+        table = {"test": {**p["tests"], **p.get("panels", {})}, "treat": p["treatments"], "ask": p["history"]}[kind]
         check([i], table, f"{n}.mustDo")
     for t, v in p["treatments"].items():
         for req in v.get("requires", []):
@@ -44,6 +44,16 @@ for p in patients:
             check([step["afterTreatment"]], catalog["treatments"], f"{n}.timeline.{step['id']}")
         if "emergency" in step:
             check([step["emergency"]["needs"]], catalog["treatments"], f"{n}.timeline.{step['id']}")
+
+for p in patients:
+    n = p["id"]
+    for label, have, need in [("שאלות", p["history"], intents), ("אזורי בדיקה", p["exam"], catalog["exams"])]:
+        missing = [i for i in need if i not in have]
+        if missing:
+            errors.append(f"{n}: חסרות {label}: {missing}")
+    for panel, values in p["panels"].items():
+        check([panel], catalog["panels"], f"{n}.panels")
+        check(values, [row[0] for row in catalog["panels"].get(panel, [])], f"{n}.panels.{panel}")
 
 ids = {p["id"] for p in patients}
 for e in events:

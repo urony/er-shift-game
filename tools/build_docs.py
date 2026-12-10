@@ -198,12 +198,24 @@ def patients_doc(out):
             head(d, "אחרי ההתאוששות", 2)
             para(d, f"\"{r['openingLine']}\"")
             table(d, [["שאלה", "תשובה"]] + [[intents[k]["label"], a["answer"]] for k, a in r["history"].items()], [4.6, 12.0])
-        head(d, "בדיקה גופנית (מה שלא מופיע כאן תקין)", 2)
+        head(d, "בדיקה גופנית לפי אזורי גוף", 2)
         table(d, [["בדיקה", "ממצא"]] + [[cat["exams"][k]["name"], t] for k, t in p["exam"].items()], [4.6, 12.0])
         head(d, "בדיקות עזר", 2)
         table(d, [["בדיקה", "דקות", "תוצאה"]] +
               [[("★ " if t.get("key") else "") + cat["tests"][k]["name"], cat["tests"][k]["duration"], t["result"]]
                for k, t in p["tests"].items()], [4.6, 1.5, 10.5])
+        head(d, "בדיקות דם: ערכים חריגים (כל השאר תקין)", 2)
+        rows = [["מדד", "תוצאה", "טווח תקין"]]
+        for panel, values in p["panels"].items():
+            for key, name, unit, rng, normal in cat["panels"][panel]:
+                if key in values:
+                    lo, hi = map(float, rng.split("-"))
+                    if not lo <= float(values[key]) <= hi:
+                        rows.append([name, f"{values[key]} {unit}", rng])
+        if len(rows) > 1:
+            table(d, rows, [7.0, 5.0, 4.6])
+        else:
+            para(d, "כל הערכים תקינים.")
         head(d, "טיפולים", 2)
         rows = [["טיפול", "דירוג", "מה קורה ולמה"]]
         for k, t in p["treatments"].items():
