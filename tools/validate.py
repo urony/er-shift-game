@@ -78,6 +78,24 @@ for e in events:
     if "patient" in e:
         check([e["patient"]], ids, f"event.{e['id']}")
 
+# תמונות ונקודות לחיצה: כל מטופל מוכן צריך את כל התמונות שהוא מפנה אליהן, ושמונה נקודות על הגוף
+regions = ["head", "eyes", "mouth", "neck", "chest", "abdomen", "arms", "legs"]
+for p in patients:
+    m = p.get("media", {})
+    if not m.get("images", {}).get("start"):
+        continue
+    names = list(m["images"].values()) + ([m["companionImage"]] if m.get("companionImage") else [])
+    for n in names:
+        if not (root / "assets" / "img" / f"{n}.webp").exists():
+            errors.append(f"{p['id']}: חסרה תמונה {n}.webp")
+    hs = m.get("hotspots", {})
+    if set(hs) != set(regions):
+        errors.append(f"{p['id']}: נקודות לחיצה לא מלאות {sorted(set(regions) ^ set(hs))}")
+    if any(not (0 <= v <= 100) for xy in hs.values() for v in xy):
+        errors.append(f"{p['id']}: נקודת לחיצה מחוץ לתמונה")
+    if any(e.get("emergency") for e in p["timeline"]) and "arrest" not in m["images"] and p["id"] != "shimon":
+        errors.append(f"{p['id']}: יש מצב חירום בלי תמונת arrest")
+
 for p in patients:
     print(f"{p['name']}: {len(p['history'])} תשובות, {len(p['exam'])} ממצאים בבדיקה, "
           f"{len(p['tests'])} בדיקות מותאמות, {len(p['treatments'])} טיפולים עם תגובה")

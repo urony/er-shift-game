@@ -460,6 +460,11 @@
         "withinSeconds": 60,
         "success": "אינהלציה וחמצן. האוויר חוזר להיכנס.",
         "fail": "צוות החייאה מנשים אותו ולוקח לטיפול נמרץ."
+      },
+      "vitals": {
+        "hr": 142,
+        "rr": 10,
+        "spo2": 78
       }
     },
     {
@@ -547,6 +552,40 @@
       "אין לי... אוויר.",
       "זה... יעבור.",
       "אל תגידו לאבא."
-    ]
+    ],
+    "images": {
+      "start": "itay-start",
+      "worse": "itay-worse",
+      "arrest": "itay-arrest",
+      "better": "itay-better",
+      "crash": "itay-worse",
+      "postArrest": "itay-worse"
+    },
+    "face": [52.5, 25],
+    "companionImage": "david",
+    "hotspots": {
+      "head": [54.0, 19],
+      "eyes": [52.5, 24],
+      "mouth": [52, 29],
+      "neck": [53, 33.5],
+      "chest": [56, 40],
+      "abdomen": [56, 50],
+      "arms": [51, 60],
+      "legs": [22.5, 68]
+    }
+  },
+  "statusLines": {
+    "start": "אין... לי... אוויר.",
+    "worse": "(לוחש) ...לא... יכול...",
+    "crash": "(כמעט לא מגיב. השפתיים מכחילות)",
+    "postArrest": "(נושם עמוק, מבוהל) ...זה היה... מפחיד.",
+    "better": "אפשר לנשום. וואו. אפשר כבר ללכת? יש משחק בשבת."
+  },
+  "betterVitals": {
+    "hr": 108,
+    "bp": "120/74",
+    "rr": 20,
+    "spo2": 96,
+    "temp": 36.8
   }
 }

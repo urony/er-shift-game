@@ -43,6 +43,9 @@ const Engine = (() => {
   const log = (p, entry) => { entry.t = S.elapsed; p.log.push(entry); emit("log", { pid: p.id, entry }); return entry; };
   const done = (p, tid) => p.given.some(g => g.id === tid && !g.blocked);
   const doneAt = (p, tid) => (p.given.find(g => g.id === tid && !g.blocked) || {}).t;
+  const lastDoneAt = (p, tid) => { const g = p.given.filter(x => x.id === tid && !x.blocked).pop(); return g ? g.t : null; };
+  // טיפול שנספר רק אחרי שהמטופל התאושש (למשל אוכל ליואב)
+  const doneAfterRecovery = (p, tid) => (p.given.find(g => g.id === tid && !g.blocked && g.rec) || {}).t;
 
   function setState(p, st, vitals) {
     p.state = st;
@@ -68,6 +71,8 @@ const Engine = (() => {
       }
       // חזרה מחדר הצנתורים
       if (p.away && S.elapsed >= p.away.until) { p.away = null; emit("state", { pid: id }); }
+      // התאוששות מאוחרת (יואב: שתי דקות אחרי הגלוקוז)
+      if (p.recoverAt != null && S.elapsed >= p.recoverAt) { p.recoverAt = null; recoverNow(p, d); }
       if (S.emergency && S.emergency.pid === id) continue;
       runTimeline(p, d);
     }
@@ -75,6 +80,8 @@ const Engine = (() => {
   }
 
   function runTimeline(p, d) {
+    // "unlessDone" של טיפול שנספר רק אחרי התאוששות (אוכל ליואב) לא חל על אוכל שניתן כשהיה מבולבל
+    const done = (p, t) => (d.treatments[t] || {}).countsOnlyAfterRecovery ? doneAfterRecovery(p, t) != null : doneAt(p, t) != null;
     for (const step of d.timeline) {
       if (p.fired[step.id] || p.skipped[step.id]) continue;
       if (step.afterTreatment) {
@@ -84,7 +91,9 @@ const Engine = (() => {
         if (S.elapsed >= at + step.afterMinutes * MIN) fire(p, d, step);
       } else {
         if ((step.unlessDone || []).some(t => done(p, t))) { p.skipped[step.id] = true; continue; }
-        if (sinceArrival(p) >= step.afterMinutes) fire(p, d, step);
+        // טיפול חלקי דוחה את ההידרדרות (יואב: גלוקגון)
+        const delay = Object.entries(step.delayedByMinutes || {}).reduce((a, [t, m]) => a + (done(p, t) ? m : 0), 0);
+        if (sinceArrival(p) >= step.afterMinutes + delay) fire(p, d, step);
       }
     }
   }
@@ -94,7 +103,7 @@ const Engine = (() => {
     const fromCompanion = d.companion && step.message.startsWith(d.companion.name);
     if (step.emergency) {
       const pre = { state: p.state, vitals: { ...p.vitals } };
-      setState(p, "arrest");
+      setState(p, "arrest", step.vitals);
       p.vitals.rhythm = step.emergency.needs === "defib" ? "vf" : null;
       S.emergency = { pid: p.id, step: step.id, needs: step.emergency.needs, start: S.elapsed,
         deadline: S.elapsed + step.emergency.withinSeconds * 1000, actions: [], pre };
@@ -103,15 +112,20 @@ const Engine = (() => {
       return;
     }
     let level = "warn";
-    if (step.afterTreatment) {
+    if (step.fixWith) {
+      // הידרדרות חוזרת שצריך לתקן שוב (איתי: הצפצופים חוזרים; יואב: הסוכר יורד שוב)
+      p.needFix = { step: step.id, with: step.fixWith, t: S.elapsed };
+      if (p.state !== "crash") setState(p, "worse", step.vitals);
+    } else if (step.afterTreatment) {
       const tr = d.treatments[step.afterTreatment] || {};
-      if (tr.effect === "stabilize" || tr.effect === "improve") {
+      if (step.info) { /* הודעה בלבד */ }
+      else if (tr.effect === "stabilize" || tr.effect === "improve") {
         level = "good";
         setState(p, "better", step.vitals || d.betterVitals);
       } else if (step.vitals) Object.assign(p.vitals, toVitals(step.vitals));
-    } else if (step.vitals) {
-      if (p.state === "crash" && p.crash) Object.assign(p.crash.vitals, toVitals(step.vitals));
-      else if (p.state !== "better") setState(p, "worse", step.vitals);
+    } else if (step.vitals || step.state) {
+      if (p.state === "crash" && p.crash) Object.assign(p.crash.vitals, toVitals(step.vitals || {}));
+      else if (p.state !== "better") setState(p, step.state || "worse", step.vitals);
     }
     log(p, { type: "event", level, text: step.message, companion: fromCompanion });
     emit("event", { pid: p.id, level, text: step.message, companion: fromCompanion });
@@ -143,7 +157,8 @@ const Engine = (() => {
   function exam(pid, region) {
     const p = P(pid), d = data(pid);
     p.examined[region] = p.examined[region] || S.elapsed;
-    const text = (d.exam[region]) || D.catalog.exams[region].default;
+    const rex = p.recovered && d.recovery && d.recovery.exam || {};
+    const text = rex[region] || d.exam[region] || D.catalog.exams[region].default;
     log(p, { type: "exam", region, label: D.catalog.exams[region].name, text });
   }
 
@@ -167,7 +182,12 @@ const Engine = (() => {
 
   function resultFor(p, d, tid) {
     if (D.catalog.panels[tid]) {
-      const vals = Object.assign({}, d.panels[tid] || {}, p.recovered && d.panelsAfterTreatment ? (d.panelsAfterTreatment[tid] || {}) : {});
+      const after = {};
+      for (const [k, v] of Object.entries(d.panelsAfterTreatment || {})) {
+        if (D.catalog.treatments[k]) { if (done(p, k)) Object.assign(after, v[tid] || {}); }   // לפי טיפול שניתן
+        else if (k === tid && p.recovered) Object.assign(after, v);                                // מבנה ישן: לפי בדיקה
+      }
+      const vals = Object.assign({}, d.panels[tid] || {}, after);
       const rows = D.catalog.panels[tid].map(([key, name, unit, range, normal]) => {
         const shown = (d.sex === "female" && D.catalog.femaleRanges[key]) || range;
         const value = vals[key] ?? normal;
@@ -177,7 +197,12 @@ const Engine = (() => {
       });
       return { rows };
     }
-    return { text: (d.tests[tid] && d.tests[tid].result) || D.catalog.tests[tid].default };
+    const spec = d.tests[tid] || {};
+    // התוצאה משתנה אחרי טיפול או אירוע: לוקחים את המאוחר ביותר שכבר קרה
+    let best = null;
+    for (const [t, txt] of Object.entries(spec.afterTreatment || {})) { const at = lastDoneAt(p, t); if (at != null && (!best || at >= best.at)) best = { at, txt }; }
+    for (const [e, txt] of Object.entries(spec.afterEvent || {})) { const at = p.fired[e]; if (at != null && (!best || at >= best.at)) best = { at, txt }; }
+    return { text: best ? best.txt : (spec.result || D.catalog.tests[tid].default) };
   }
 
   function deliverResult(p, tid) {
@@ -227,19 +252,31 @@ const Engine = (() => {
         }
       }
     }
-    if (done(p, tid) && tid !== "monitor" && !(tr && tr.repeatable) && !(p.state === "crash" && p.crash && p.crash.recoverWith === tid)) {
+    const phased = tr && (tr.beforeRecovery || tr.afterRecovery);
+    const givenSame = phased ? p.given.some(g => g.id === tid && !g.blocked && !!g.rec === !!p.recovered) : done(p, tid);
+    const fixing = p.needFix && p.needFix.with.includes(tid);
+    if (givenSame && tid !== "monitor" && !(tr && tr.repeatable) && !fixing && !(p.state === "crash" && p.crash && p.crash.recoverWith === tid)) {
       log(p, { type: "sys", text: `${label}: כבר ניתן.` });
       return;
     }
     let text = tr ? (tr.response || (p.recovered ? tr.afterRecovery : tr.beforeRecovery || {}).response) : c.default;
     if (tr && (tr.beforeRecovery || tr.afterRecovery)) text = (p.recovered ? tr.afterRecovery : tr.beforeRecovery).response;
-    const grade = tr ? tr.grade : "unlisted";
-    p.given.push({ id: tid, t: S.elapsed, grade, state: p.state });
+    const phase = phased ? (p.recovered ? tr.afterRecovery : tr.beforeRecovery) || {} : {};
+    const grade = phase.grade || (tr ? tr.grade : "unlisted");
+    p.given.push({ id: tid, t: S.elapsed, grade, state: p.state, rec: !!p.recovered });
     log(p, { type: "treat", id: tid, label, text });
+
+    // תיקון הידרדרות חוזרת
+    if (fixing && p.state !== "crash" && !(tr && tr.effect === "recover" && !p.recovered)) {
+      p.needFix = null;
+      setState(p, "better", (tr && tr.vitals) || d.betterVitals);
+      log(p, { type: "event", level: "good", text: "המצב מתייצב שוב." });
+      if (tr && tr.effect === "recover" && p.recovered) return;
+    }
 
     // יציאה מחדר (צנתור)
     const away = D.game.awayTreatments[tid];
-    if (tr && tr.effect === "stabilize" && away) {
+    if (tr && (tr.effect === "stabilize" || tr.effect === "improve") && away) {
       const step = d.timeline.find(s => s.afterTreatment === tid);
       p.away = { label: away, until: S.elapsed + (step ? step.afterMinutes : 3) * MIN };
       if (p.state === "crash") p.crash = null;
@@ -251,6 +288,7 @@ const Engine = (() => {
       Object.assign(p.vitals, back.vitals, tr && tr.vitals ? toVitals(tr.vitals) : {});
       setState(p, back.state === "crash" ? "worse" : back.state);
       log(p, { type: "event", level: "good", text: "לחץ הדם מתייצב." });
+      applyEffect(p, d, tid, tr, false);
       return;
     }
     if (tr && tr.vitals && !(p.state === "crash")) {
@@ -267,10 +305,27 @@ const Engine = (() => {
       Object.assign(p.vitals, toVitals(tr.vitals));
       emit("state", { pid });
     }
-    if (tr && tr.effect === "calm") p.calmed = true;
-    if (tr && tr.effect === "recover") p.recovered = true;
-    if (tr && tr.effect === "improve" && !d.timeline.some(s => s.afterTreatment === tid)) setState(p, "better", d.betterVitals);
-    if (tr && tr.effect === "stabilize" && !d.timeline.some(s => s.afterTreatment === tid) && !away) setState(p, "better", d.betterVitals);
+    applyEffect(p, d, tid, tr, !!away);
+  }
+
+  // מה טיפול עושה למצב: הרגעה, התאוששות, שיפור או ייצוב. משמש גם כשהטיפול ניתן בחירום.
+  function applyEffect(p, d, tid, tr, away) {
+    if (!tr || p.state === "crash") return;
+    // שלב בציר הזמן שמגיע אחרי הטיפול ומשפר (צנתור: "פתחנו") דוחה את השיפור עד אליו. info: הודעה בלבד.
+    const later = d.timeline.some(s => s.afterTreatment === tid && !s.fixWith && !s.info);
+    if (tr.effect === "calm") { p.calmed = true; if (p.state !== "better") setState(p, "better", tr.vitals || d.betterVitals); }
+    if (tr.effect === "recover" && !p.recovered && p.recoverAt == null) {
+      const delay = d.recovery && d.recovery.delayMinutes;
+      if (delay) p.recoverAt = S.elapsed + delay * MIN; else recoverNow(p, d);
+    }
+    if ((tr.effect === "improve" || tr.effect === "stabilize") && !later && !away) setState(p, "better", tr.vitals || d.betterVitals);
+  }
+  function recoverNow(p, d) {
+    p.recovered = true;
+    const R = d.recovery || {};
+    setState(p, "better", R.vitals || d.betterVitals);
+    if (R.openingLine) log(p, { type: "a", who: "patient", text: R.openingLine });
+    emit("event", { pid: p.id, level: "good", text: `${d.name.split(" ")[0]} מתעורר/ת` });
   }
 
   const hasDrop = v => { const b = v.bp ? parseBp(v.bp) : null; return (b && b.sys < 90) || (v.hr && v.hr < 45) || (v.spo2 && v.spo2 < 90); };
@@ -296,7 +351,10 @@ const Engine = (() => {
       setState(p, "postArrest");
       Object.assign(p.vitals, E.pre.vitals);
       delete p.vitals.rhythm;
-      p.given.push({ id: action, t: S.elapsed, grade: "critical", emergency: true });
+      p.given.push({ id: action, t: S.elapsed, grade: "critical", emergency: true, rec: !!p.recovered });
+      // כשהפעולה בחירום היא גם הטיפול (גלוקוז, משאף, אדרנלין), היא משפיעה כמו טיפול רגיל
+      const tr = d.treatments[action];
+      if (tr && tr.effect) { if (tr.vitals) Object.assign(p.vitals, toVitals(tr.vitals)); applyEffect(p, d, action, tr, false); }
       p.rescued = { step: E.step, actions: E.actions.map(a => a.id), seconds: Math.round((S.elapsed - E.start) / 1000) };
       log(p, { type: "event", level: "good", text: step.emergency.success });
       emit("emergencyEnd", { pid: p.id, ok: true, text: step.emergency.success });
@@ -330,12 +388,19 @@ const Engine = (() => {
     const p = P(pid), d = data(pid);
     const arrive = p.arriveAt;
     const mins = t => t == null ? null : Math.max(0, (t - arrive) / MIN);
+    // מתי בוצעה פעולה (בדיקה, טיפול, שאלה או בדיקה גופנית), ובאיזה שם להציג אותה
+    const when = action => {
+      const [kind, id] = action.split(":");
+      if (kind === "test") return [p.tests[id] && p.tests[id].orderedAt, D.catalog.tests[id].name];
+      if (kind === "treat") return [(d.treatments[id] || {}).countsOnlyAfterRecovery ? doneAfterRecovery(p, id) : doneAt(p, id), D.catalog.treatments[id].name];
+      if (kind === "ask") return [p.asked[id] || null, D.intents[id].label];
+      if (kind === "exam") return [p.examined[id] || null, (D.catalog.exams[id] || {}).name || id];
+      return [null, action];
+    };
     const mustDo = d.debrief.mustDo.map(m => {
-      const [kind, id] = m.action.split(":");
-      let t = null, name = "";
-      if (kind === "test") { t = p.tests[id] && p.tests[id].orderedAt; name = D.catalog.tests[id].name; }
-      if (kind === "treat") { t = doneAt(p, id); name = D.catalog.treatments[id].name; }
-      if (kind === "ask") { t = p.asked[id] || null; name = D.intents[id].label; }
+      let [t, name] = when(m.action);
+      // פעולה חלופית שווה ערך (למשל לבדוק את התיק במקום לשאול על תרופות)
+      if (t == null && m.alternative) { const [t2] = when(m.alternative); if (t2 != null) t = t2; }
       const m2 = mins(t);
       const ok = t != null && (!m.withinMinutes || m2 <= m.withinMinutes);
       return { name, done: t != null, minute: m2, within: m.withinMinutes, ok, why: m.why, alternative: m.alternative };
@@ -347,7 +412,14 @@ const Engine = (() => {
     const accept = [d.diagnosis.disposition, ...(d.diagnosis.alsoAccept || [])];
     const destOk = p.closed && accept.includes(p.closed.dest);
     const keyAsked = Object.entries(d.history).filter(([, h]) => h.key).map(([id]) => ({ id, label: D.intents[id].label, asked: !!p.asked[id] }));
-    return { mustDo, avoided, harmful, dxOk, destOk, keyAsked, teaching: d.debrief.teachingPoints, links: d.debrief.curriculumLinks,
+    // שחרור הביתה: האם נעשו הבדיקות והטיפול שצריך לפני ששולחים הביתה
+    const discharge = [];
+    const R = d.dischargeRequires;
+    if (R && p.closed && p.closed.dest === "discharge") {
+      if ((R.tests || []).some(t => !(p.tests[t] && p.tests[t].arrived))) discharge.push(R.ifMissingTests);
+      if (R.anyTreatment && !R.anyTreatment.some(t => done(p, t))) discharge.push(R.ifMissingTreatment);
+    }
+    return { mustDo, avoided, harmful, dxOk, destOk, keyAsked, discharge, teaching: d.debrief.teachingPoints, links: d.debrief.curriculumLinks,
       correctDx: d.diagnosis.options[0], correctDest: D.catalog.dispositions[d.diagnosis.disposition], hidden: d.hiddenDiagnosis };
   }
 

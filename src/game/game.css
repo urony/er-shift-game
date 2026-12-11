@@ -570,3 +570,8 @@ textarea.reason { width: 100%; min-height: 64px; border: 1px solid var(--rule); 
   .pcard { break-inside: auto; border: 0; padding: 0; margin-bottom: 24px; }
   .pcard + .pcard { break-before: page; }
 }
+
+/* הפרעות מבחוץ */
+.sheet .face.disturb-ic { display: grid; place-items: center; background: #FFF4DC; color: #5B3A00; font-size: 30px; }
+.sheet .foot.col { flex-direction: column; align-items: stretch; }
+.sheet .foot.col .btn { text-align: right; white-space: normal; }

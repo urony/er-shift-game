@@ -2,9 +2,7 @@
   "about": "הגדרות המשחק עצמו: תורנויות, האחות הבכירה, מסלול הטיפול, הסברי אזעקות, הסיור בחדר, פעולות החירום וטיפולים שלוקחים את המטופל מהחדר.",
   "shiftStart": "08:00",
   "shiftMinutes": 35,
-  "roster": [
-    "shimon"
-  ],
+  "roster": ["shimon", "tal", "yoav", "rivka", "itay", "shira", "maya", "neta", "alon"],
   "rooms": 6,
   "nurse": {
     "name": "מרים",
@@ -20,50 +18,37 @@
             "letter": "O",
             "en": "Onset",
             "he": "מתי התחיל?",
-            "intents": [
-              "onset"
-            ]
+            "intents": ["onset"]
           },
           {
             "letter": "P",
             "en": "Provocation",
             "he": "מה מחמיר ומה מקל?",
-            "intents": [
-              "pain_modifiers"
-            ]
+            "intents": ["pain_modifiers"]
           },
           {
             "letter": "Q",
             "en": "Quality",
             "he": "איך מרגיש?",
-            "intents": [
-              "pain_character"
-            ]
+            "intents": ["pain_character"]
           },
           {
             "letter": "R",
             "en": "Radiation",
             "he": "איפה, ולאן מקרין?",
-            "intents": [
-              "pain_location",
-              "pain_radiation"
-            ]
+            "intents": ["pain_location", "pain_radiation"]
           },
           {
             "letter": "S",
             "en": "Severity",
             "he": "כמה חזק, 1–10?",
-            "intents": [
-              "pain_severity"
-            ]
+            "intents": ["pain_severity"]
           },
           {
             "letter": "T",
             "en": "Time",
             "he": "קבוע או בא והולך?",
-            "intents": [
-              "time_course"
-            ]
+            "intents": ["time_course"]
           }
         ]
       },
@@ -75,55 +60,37 @@
             "letter": "S",
             "en": "Symptoms",
             "he": "מה עוד מרגישים?",
-            "intents": [
-              "associated",
-              "breath",
-              "nausea",
-              "sweating",
-              "dizziness"
-            ]
+            "intents": ["associated", "breath", "nausea", "sweating", "dizziness"]
           },
           {
             "letter": "A",
             "en": "Allergies",
             "he": "אלרגיות?",
-            "intents": [
-              "allergies"
-            ]
+            "intents": ["allergies"]
           },
           {
             "letter": "M",
             "en": "Medications",
             "he": "אילו תרופות?",
-            "intents": [
-              "medications",
-              "otc_drugs"
-            ]
+            "intents": ["medications", "otc_drugs"]
           },
           {
             "letter": "P",
             "en": "Past history",
             "he": "מחלות רקע?",
-            "intents": [
-              "diseases",
-              "previous"
-            ]
+            "intents": ["diseases", "previous"]
           },
           {
             "letter": "L",
             "en": "Last meal",
             "he": "מתי אכל ושתה?",
-            "intents": [
-              "food"
-            ]
+            "intents": ["food"]
           },
           {
             "letter": "E",
             "en": "Events",
             "he": "מה קרה לפני?",
-            "intents": [
-              "activity"
-            ]
+            "intents": ["activity"]
           }
         ]
       },
@@ -135,9 +102,7 @@
             "letter": "+",
             "en": "Family",
             "he": "מחלות במשפחה?",
-            "intents": [
-              "family"
-            ]
+            "intents": ["family"]
           }
         ]
       }
@@ -215,27 +180,40 @@
       "about": "מגיע מטופל אחד: שמעון, בן 58, שמתלונן על צרבת ובחילה. מטפלים בו מההתחלה ועד הסוף. מרים, האחות הבכירה, עוזרת ב-10 הדקות הראשונות.",
       "ready": true,
       "count": 1,
-      "patients": [
-        "shimon"
-      ],
-      "arrivals": [
-        0.08
-      ]
+      "patients": ["shimon"],
+      "arrivals": [0.08]
     },
     {
       "id": 2,
       "no": "2",
       "name": "תורנות שנייה: שלושה מטופלים",
-      "about": "שלושה מטופלים מגיעים בזה אחר זה. צריך להחליט את מי רואים קודם.",
-      "ready": false,
-      "count": 3
+      "about": "שלושה מטופלים מגיעים בזה אחר זה: אחד במצב מסכן חיים ושניים פחות דחופים. לא יודעים מראש מי ומתי. צריך להחליט את מי רואים קודם.",
+      "ready": true,
+      "count": 3,
+      "groups": [
+        ["yoav", "rivka", "maya", "itay"],
+        ["tal", "alon", "shira", "neta"],
+        ["tal", "alon", "shira", "neta"]
+      ],
+      "arrivals": [0.08, 3, 6]
     },
     {
       "id": 3,
       "no": "3",
       "name": "התורנות הגדולה",
-      "about": "כל המטופלים, הפרעות מבחוץ ומשמרת שלמה.",
-      "ready": false
+      "about": "שישה מטופלים מתוך תשעה, בזה אחר זה, ועוד הפרעות מבחוץ: משפחות, טלפונים, מאבטח. כל צוות מקבל הרכב אחר.",
+      "ready": true,
+      "count": 6,
+      "groups": [
+        ["shimon", "yoav", "rivka", "maya", "itay"],
+        ["shimon", "yoav", "rivka", "maya", "itay"],
+        ["shimon", "yoav", "rivka", "maya", "itay", "tal", "alon", "shira", "neta"],
+        ["shimon", "yoav", "rivka", "maya", "itay", "tal", "alon", "shira", "neta"],
+        ["tal", "alon", "shira", "neta"],
+        ["tal", "alon", "shira", "neta"]
+      ],
+      "arrivals": [0.08, 2.5, 5, 8, 11, 14],
+      "events": 3
     }
   ],
   "path": [
@@ -292,28 +270,19 @@
       "title": "לחץ דם נמוך מאוד",
       "normal": "לחץ סיסטולי (המספר העליון) 90–140",
       "means": "כשהלחץ נמוך, פחות דם מגיע למוח, לכליות וללב עצמו. לכן מטופל עם לחץ נמוך יכול להיות חיוור, מסוחרר ומבולבל.",
-      "think": [
-        "מתי הלחץ ירד: מיד אחרי טיפול שנתתם, או לאט?",
-        "מה יכול להעלות לחץ דם, ומה יכול היה להוריד אותו?"
-      ]
+      "think": ["מתי הלחץ ירד: מיד אחרי טיפול שנתתם, או לאט?", "מה יכול להעלות לחץ דם, ומה יכול היה להוריד אותו?"]
     },
     "lowHr": {
       "title": "דופק איטי מאוד",
       "normal": "60–100 פעימות בדקה",
       "means": "כשהלב פועם לאט מדי, יוצא פחות דם לגוף בכל דקה.",
-      "think": [
-        "הדופק איטי מאז שהגיע, או שהאט עכשיו?",
-        "יש משהו בבדיקות או בתרופות שלו שמסביר דופק איטי?"
-      ]
+      "think": ["הדופק איטי מאז שהגיע, או שהאט עכשיו?", "יש משהו בבדיקות או בתרופות שלו שמסביר דופק איטי?"]
     },
     "lowSpo2": {
       "title": "ריווי חמצן נמוך",
       "normal": "95%–100%",
       "means": "פחות חמצן מגיע ברקמות. הגוף מנסה לפצות: נושם מהר יותר, והלב פועם מהר יותר.",
-      "think": [
-        "איך הוא נושם? מה שומעים בריאות?",
-        "מה הגוף שלו צריך עכשיו?"
-      ]
+      "think": ["איך הוא נושם? מה שומעים בריאות?", "מה הגוף שלו צריך עכשיו?"]
     },
     "highHr": {
       "title": "דופק מהיר מאוד",
@@ -411,25 +380,11 @@
     "groups": [
       {
         "name": "מה קרה ומתי",
-        "intents": [
-          "what_happened",
-          "onset",
-          "last_normal",
-          "activity",
-          "time_course",
-          "previous",
-          "how_now"
-        ]
+        "intents": ["what_happened", "onset", "last_normal", "activity", "time_course", "previous", "how_now"]
       },
       {
         "name": "הכאב",
-        "intents": [
-          "pain_location",
-          "pain_character",
-          "pain_radiation",
-          "pain_severity",
-          "pain_modifiers"
-        ]
+        "intents": ["pain_location", "pain_character", "pain_radiation", "pain_severity", "pain_modifiers"]
       },
       {
         "name": "תסמינים נלווים",
@@ -470,26 +425,11 @@
       },
       {
         "name": "הרגלים ואורח חיים",
-        "intents": [
-          "smoking",
-          "alcohol",
-          "drugs",
-          "caffeine",
-          "food",
-          "diet",
-          "exercise",
-          "exposure",
-          "stress"
-        ]
+        "intents": ["smoking", "alcohol", "drugs", "caffeine", "food", "diet", "exercise", "exposure", "stress"]
       },
       {
         "name": "שיחה עם המטופל",
-        "intents": [
-          "orientation",
-          "worry",
-          "reassure",
-          "private_talk"
-        ]
+        "intents": ["orientation", "worry", "reassure", "private_talk"]
       }
     ]
   }

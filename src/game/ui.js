@@ -58,7 +58,8 @@
     const p = P(pid), m = Dt(pid).media || {}, imgs = m.images || {};
     return IMG(imgs[p.state] || imgs.start || "");
   }
-  const faceStyle = pid => ({ backgroundImage: `url("${stateImage(pid)}")` });
+  // media.face: מרכז הפנים באחוזים מהתמונה, לחיתוך תמונה עגולה קטנה
+  const faceStyle = pid => { const f = (Dt(pid).media || {}).face; return { backgroundImage: `url("${stateImage(pid)}")`, ...(f ? { backgroundPosition: `${f[0]}% ${f[1]}%` } : {}) }; };
 
   // ---------- שמירה ----------
   function save() { try { if (S()) localStorage.setItem(KEY, JSON.stringify(S())); } catch (e) { /* מצב פרטי */ } }
@@ -700,7 +701,7 @@
   function displayVitals(p) {
     const d = Dt(p.id), mon = d.monitor || {};
     const vf = p.vitals.rhythm === "vf";
-    return { on: p.monitor && !p.away && !p.closed, rhythm: vf ? "vf" : "sinus", hr: p.vitals.hr, spo2: p.vitals.spo2, rr: p.vitals.rr,
+    return { on: p.monitor && !p.away && !p.closed, rhythm: vf ? "vf" : (mon.rhythm || "sinus"), hr: p.vitals.hr, spo2: p.vitals.spo2, rr: p.vitals.rr,
       sys: p.nibp ? p.nibp.sys : p.vitals.sys, st: p.state === "better" ? (mon.stAfter || 0) : (mon.st || 0) };
   }
   function alarmLevel(p) { return Monitor.alarmLevel(displayVitals(p)); }
@@ -906,7 +907,7 @@
       const p = P(id), d = Dt(id), b = Engine.debrief(id);
       const tri = { red: "אדום", yellow: "צהוב", green: "ירוק" }[p.triage] || "לא נקבעה";
       return h("article", { class: "pcard" },
-        h("header", {}, h("div", { class: "face", style: { ...faceStyle(id), width: "60px", height: "60px", borderRadius: "12px", backgroundSize: "420%", backgroundPosition: "69% 20%" } }),
+        h("header", {}, h("div", { class: "face", style: { backgroundPosition: "69% 20%", ...faceStyle(id), width: "60px", height: "60px", borderRadius: "12px", backgroundSize: "420%" } }),
           h("div", {}, h("h2", {}, `${d.name}, ${d.age}`), h("div", { class: "note" }, `חדר ${p.room} · הגיע ב-${clockAt(p.arriveAt)} · תלונה: ${d.triage.complaint} · דחיפות שנתתם: ${tri}`))),
         h("h3", {}, "ההחלטה שלכם"),
         p.closed ? h("dl", {}, h("dt", {}, "אבחנה"), h("dd", {}, p.closed.dx || "לא נקבעה"), h("dt", {}, "יעד"), h("dd", {}, catalog.dispositions[p.closed.dest] || p.closed.dest),
@@ -917,6 +918,7 @@
         h("dl", {},
           h("dt", {}, "אבחנה"), h("dd", {}, p.closed && p.closed.dx ? verdict(b.dxOk, b.dxOk ? "נכונה" : `לא. האבחנה: ${b.correctDx}`) : `האבחנה: ${b.correctDx}`),
           h("dt", {}, "יעד"), h("dd", {}, p.closed && !p.closed.auto ? verdict(b.destOk, b.destOk ? "מתאים" : `המתאים: ${b.correctDest}`) : `המתאים: ${b.correctDest}`),
+          b.discharge.length ? [h("dt", {}, "בשחרור"), h("dd", {}, b.discharge.map(x => h("div", {}, verdict(false, x))))] : null,
           h("dt", {}, "מה היה בעצם"), h("dd", {}, b.hidden)),
         h("h3", {}, "מה היה חשוב לעשות"),
         h("ul", {}, b.mustDo.map(m => h("li", {}, verdict(m.ok, m.name, m.done && !m.ok), m.done ? ` · בדקה ${Math.round(m.minute)}${m.within ? ` (היעד: עד ${m.within} דק׳)` : ""}` : " · לא בוצע", h("div", { class: "note" }, m.why)))),
@@ -939,6 +941,7 @@
         h("button", { class: "btn noprint", onclick: () => { if (confirm("להתחיל משמרת חדשה? הדוח הזה יימחק מהמחשב.")) { localStorage.removeItem(KEY); location.reload(); } } }, s.shift ? "תורנות חדשה" : "משמרת חדשה")),
       h("p", { class: "disclaimer noprint" }, "כדי לשלוח בוואטסאפ: לוחצים \"שמירה כ-PDF\", ובחלון ההדפסה בוחרים \"שמירה כ-PDF\" במקום מדפסת."),
       pcs,
+      disturbReport(),
       h("p", { class: "disclaimer" }, `זו סימולציה ללמידה. הזמנים מקוצרים. ${missN ? `המשחק לא הבין ${missN} ניסוחים במשמרת הזו.` : ""}`)));
   }
 
@@ -998,10 +1001,86 @@
     })(performance.now());
   }
 
+  // ---------- הפרעות מבחוץ (התורנות הגדולה) ----------
+  // בוחרים 3 עד 4 הפרעות: קודם אלה שקשורות למטופלים שבמשמרת, ואחר כך כלליות. לכל בחירה יש מחיר בזמן.
+  function planDisturbances(opts) {
+    const sh = game.shifts.find(x => x.id === (opts || {}).shift) || {};
+    const s = S(); s.disturb = []; s.disturbLog = []; s.trust = 0;
+    if (!sh.events) return;
+    const shuffle = a => [...a].sort(() => Math.random() - 0.5);
+    const mine = shuffle(DATA.events.filter(e => e.patient && s.order.includes(e.patient)));
+    const general = shuffle(DATA.events.filter(e => !e.patient));
+    const n = sh.events + (Math.random() < 0.5 ? 1 : 0);
+    const chosen = [...mine.slice(0, Math.ceil(n / 2)), ...general].slice(0, n);
+    s.disturb = chosen.map(e => {
+      let at = e.minute * MIN;
+      if (e.patient) at = Math.max(at, P(e.patient).arriveAt + 3 * MIN);   // רק אחרי שהמטופל כבר במיון
+      return { id: e.id, at };
+    }).sort((a, b) => a.at - b.at);
+  }
+  function disturbTick() {
+    const s = S();
+    if (!s || !s.disturb || !s.disturb.length || s.ended || s.paused || s.emergency || modalOpen() || tourOn) return;
+    if (s.elapsed < s.disturb[0].at) return;
+    const { id } = s.disturb.shift();
+    const e = DATA.events.find(x => x.id === id);
+    if (!e || (e.patient && (!P(e.patient).arrived || P(e.patient).closed))) return;   // המטופל כבר יצא: מדלגים
+    if (e.onlyIfNotRecovered && e.patient && P(e.patient).recovered) return;          // כבר התעורר: ההפרעה לא רלוונטית
+    Sound.warn();
+    const icon = { family: "👪", phone: "☎", chaos: "⚠", request: "🩺" }[e.type] || "!";
+    modal([h("header", {}, h("div", { class: "face disturb-ic", "aria-hidden": "true" }, icon), h("div", { class: "grow" }, h("h2", {}, e.who), h("div", { class: "note" }, "הפרעה מבחוץ · הזמן ממשיך לרוץ"))),
+      h("div", { class: "body" }, h("p", { class: "quote" }, e.text)),
+      h("div", { class: "foot col" }, e.choices.map(c => h("button", { class: "btn", onclick: () => chooseDisturb(e, c) }, c.text)))], { onclose: false });
+  }
+  function dynamicOutcome(kind) {
+    const s = S();
+    const open = s.order.filter(id => P(id).arrived && !P(id).closed);
+    const rank = id => ({ arrest: 0, crash: 1, worse: 2, postArrest: 3, start: 4, better: 5 }[P(id).state] ?? 6);
+    const sick = [...open].sort((a, b) => rank(a) - rank(b));
+    if (kind === "critical_result") {
+      for (const id of sick) {
+        const d = Dt(id), k = Object.entries(d.tests).find(([, t]) => t.key && t.result);
+        if (k) return { pid: id, text: `"${first(d.name)}: ${catalog.tests[k[0]].name}: ${k[1].result}"` };
+      }
+      return { text: '"בסוף זה תקין. סליחה על הבהלה."' };
+    }
+    if (kind === "senior_feedback") {
+      for (const id of sick) {
+        const m = Engine.debrief(id).mustDo.find(x => !x.done);
+        if (m) return { pid: id, text: `ד"ר לוי: "הכי מדאיג אותי ${first(Dt(id).name)}. עוד לא עשיתם: ${m.name}."` };
+      }
+      return { text: "ד\"ר לוי: \"נראה שאתם שולטים במצב. יפה.\"" };
+    }
+    return { text: "" };
+  }
+  function chooseDisturb(e, c) {
+    closeModals();
+    const s = S();
+    // הזמן שהצוות היה תפוס עובר בבת אחת, והמטופלים ממשיכים להשתנות בינתיים
+    for (let i = 0; i < (c.blockSeconds || 0); i++) Engine.tick(1000);
+    const dyn = String(c.outcome).startsWith("dynamic:") ? dynamicOutcome(c.outcome.slice(8)) : { text: c.outcome, pid: e.patient };
+    s.trust = (s.trust || 0) + (c.trust || 0);
+    s.disturbLog.push({ id: e.id, who: e.who, choice: c.text, outcome: dyn.text, seconds: c.blockSeconds || 0, trust: c.trust || 0, t: s.elapsed });
+    if (dyn.pid) Engine.note(dyn.pid, { type: "event", level: "warn", text: `${e.who}: ${dyn.text}` });
+    toast({ title: e.who, text: dyn.text + (c.blockSeconds ? ` (${c.blockSeconds} שניות)` : ""), level: "", pid: dyn.pid });
+    if (dyn.pid && view === dyn.pid) refresh(dyn.pid);
+    save();
+  }
+  function disturbReport() {
+    const L = S().disturbLog || [];
+    if (!L.length) return null;
+    const secs = L.reduce((a, x) => a + x.seconds, 0);
+    return h("article", { class: "pcard" }, h("h2", {}, "הפרעות במשמרת"),
+      h("p", { class: "note" }, `${L.length} הפרעות. בסך הכול היו תפוסים בהן `, num(Math.round(secs)), " שניות. ",
+        `בחירות שבנו אמון: ${L.filter(x => x.trust > 0).length} מתוך ${L.length}.`),
+      h("ul", {}, L.map(x => h("li", {}, h("b", {}, x.who), ` (${clockAt(x.t)}): ${x.choice}`, h("div", { class: "note" }, x.outcome)))),
+      h("p", { class: "note" }, "לדיון: איזו הפרעה הייתה חשובה (היה בה מידע או סכנה), ואיזו אפשר היה לדחות?"));
+  }
+
   function begin(saved, opts) {
     Sound.unlock();
     if (saved) Engine.init(DATA, saved, onEvent);
-    else Engine.newShift($("teamName").value.trim(), opts);
+    else { Engine.newShift($("teamName").value.trim(), opts); planDisturbances(opts); }
     if (saved) S().paused = false;
     renderCredit();
     save();
@@ -1024,7 +1103,13 @@
     let pick;
     if (want && pool.includes(want)) pick = [want];
     else if (s.patients) pick = s.patients.filter(id => pool.includes(id)); // תורנות עם מטופלים קבועים
-    else {
+    else if (s.groups) {
+      // מטופל אחד מכל קבוצה (למשל: אחד דחוף מאוד ושניים פחות), בלי כפילויות, ובסדר הגעה מעורבב
+      const shuffle = a => [...a].sort(() => Math.random() - 0.5);
+      pick = [];
+      for (const g of s.groups) { const c = shuffle(g.filter(id => pool.includes(id) && !pick.includes(id))); if (c.length) pick.push(c[0]); }
+      pick = shuffle(pick);
+    } else {
       const choices = pool.length > s.count ? pool.filter(id => id !== last) : pool;
       pick = [...choices].sort(() => Math.random() - 0.5).slice(0, s.count);
     }
@@ -1103,6 +1188,7 @@
       if (view === "map" && now - mapAt > 5000) { renderMap(); mapAt = now; }
       alarmsTick();
       emergencyTick();
+      disturbTick();
       if (now - saveAt > 2000) { save(); saveAt = now; }
     }, 250);
     addEventListener("beforeunload", save);
