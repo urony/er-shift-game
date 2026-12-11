@@ -581,3 +581,12 @@ textarea.reason { width: 100%; min-height: 64px; border: 1px solid var(--rule); 
 #bar nav.many .tab .face { width: 26px; height: 26px; }
 #bar nav.many .map-tab .lbl { display: none; }
 @media (max-width: 1500px) { #bar nav.many .tab .nm { display: none; } }
+
+/* תפריט צלילים */
+#soundMenu { position: fixed; z-index: 60; width: 300px; background: var(--paper); color: var(--ink); border: 1px solid var(--rule); border-radius: 12px; box-shadow: 0 14px 36px rgba(0,0,0,.18); padding: 6px; display: grid; gap: 2px; }
+#soundMenu button { display: grid; gap: 2px; text-align: start; background: transparent; border: 1px solid transparent; border-radius: 9px; padding: 8px 10px 8px 30px; color: var(--ink); position: relative; cursor: pointer; font: inherit; }
+#soundMenu button:hover, #soundMenu button:focus-visible { background: var(--wall); }
+#soundMenu button[aria-checked="true"] { background: var(--scrub-tint); border-color: #B5D6D1; }
+#soundMenu button[aria-checked="true"]::after { content: "✓"; position: absolute; left: 10px; top: 9px; color: var(--scrub); font-weight: 700; }
+#soundMenu small { color: var(--ink-2); font-size: 12.5px; line-height: 1.35; }
+#soundBtn[data-mode="monitor"] #waves { opacity: .35; }

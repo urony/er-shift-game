@@ -76,7 +76,7 @@ await step('vf', async () => {
 });
 await step('treat', async () => {
   await page.click('.toast .x').catch(() => {});
-  await mode('טיפול'); await send('אספירין'); await send('צנתור'); await page.locator('#text').blur(); await shot('treat');
+  await mode('טיפול'); await send('אספירין'); await send('צנתור לב'); await page.locator('#text').blur(); await shot('treat');
 });
 await step('return', async () => {
   await page.waitForFunction(() => { const s = JSON.parse(localStorage.getItem('er-shift-v1')); const p = Object.values(s.patients)[0]; return !p.away && p.state === 'better'; }, null, { timeout: 60000 });

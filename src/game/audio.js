@@ -1,6 +1,6 @@
 // צלילים מסונתזים בדפדפן: בלי קבצים ובלי אינטרנט.
 const Sound = (() => {
-  let ctx = null, master = null, muted = false;
+  let ctx = null, master = null, muted = false, quietMonitor = false;
   const alarmTimers = {};
 
   function ensure() {
@@ -33,9 +33,12 @@ const Sound = (() => {
     unlock: ensure,
     setMuted(m) { muted = m; if (master) master.gain.value = m ? 0 : 0.9; },
     get muted() { return muted; },
+    // "all": הכול נשמע · "monitor": בלי צפצוף ואזעקות מוניטור, שאר ההתראות נשמעות · "none": שקט מלא
+    setMode(mode) { quietMonitor = mode === "monitor"; this.setMuted(mode === "none"); },
+    get mode() { return muted ? "none" : quietMonitor ? "monitor" : "all"; },
     // צפצוף של המוניטור בכל פעימה. הגובה יורד כשהריווי יורד, כמו במוניטור אמיתי.
     beat(spo2 = 98) {
-      if (muted) return;
+      if (muted || quietMonitor) return;
       const f = 520 + Math.max(0, Math.min(100, spo2) - 80) * 16;
       tone(f, 0, 0.07, { type: "sine", vol: 0.07 });
     },
@@ -52,7 +55,8 @@ const Sound = (() => {
       if (!on) { clearInterval(alarmTimers[key]); delete alarmTimers[key]; return; }
       if (alarmTimers[key]) return;
       const burst = () => {
-        if (muted) return;
+        // אזעקת חירום ("em") נשמעת גם כשהמוניטור מושתק: זו קריאה לצוות, לא צפצוף של מכשיר
+        if (muted || (quietMonitor && key !== "em")) return;
         [0, 0.15, 0.3, 0.7, 0.85].forEach((s, i) => tone(i < 3 ? 988 : 1175, s, 0.12, { type: "square", vol: 0.045 }));
       };
       burst();

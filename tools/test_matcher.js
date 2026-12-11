@@ -26,9 +26,9 @@ const cases = {
     ["כוח בידיים", "arms"], ["בדיקה נוירולוגית", "neuro"], ["עור", "skin"], ["רגליים", "legs"], ["צוואר", "neck"], ["צואר", "neck"], ["לחפש בתיק", "belongings"], ["פנים", "head"], ["ראש", "head"], ["גרון", "mouth"], ["גב", "back"]],
   test: [["אקג", "ecg"], ["אק\"ג", "ecg"], ["א.ק.ג", "ecg"], ["ecg", "ecg"], ["סוכר", "glucose"], ["בדיקת סוכר", "glucose"], ["טרופונין", "troponin"], ["טרופנין", "troponin"], ["תרופונין", "troponin"],
     ["ספירת דם", "cbc"], ["ספירה", "cbc"], ["כימיה", "chem"], ["אלקטרוליטים", "chem"], ["תפקודי קרישה", "coag"], ["גזים בדם", "blood_gas"], ["צילום חזה", "cxr"], ["רנטגן", "cxr"], ["רינטגן", "cxr"],
-    ["CT ראש", "ct_head"], ["סיטי ראש", "ct_head"], ["ct", "ct_head"], ["אקו לב", "echo"], ["די דימר", "d_dimer"], ["אנזימי לב", "troponin"]],
+    ["CT ראש", "ct_head"], ["סיטי ראש", "ct_head"], ["CT ראש", "ct_head"], ["אקו לב", "echo"], ["די דימר", "d_dimer"], ["אנזימי לב", "troponin"]],
   treat: [["אספירין", "aspirin"], ["אספרין", "aspirin"], ["אספירן", "aspirin"], ["עספירין", "aspirin"], ["חמצן", "oxygen"], ["חמצנ", "oxygen"], ["גלוקוז", "glucose_iv"], ["גלוקוז לוריד", "glucose_iv"],
-    ["גלוקגון", "glucagon"], ["אינסולין", "insulin"], ["אינסולן", "insulin"], ["ניטרוגליצרין", "nitro"], ["ניטרוגלצרין", "nitro"], ["מורפין", "morphine"], ["צנתור", "cath_lab"], ["צינטור לב", "cath_lab"], ["צנתור מוח", "thrombectomy"],
+    ["גלוקגון", "glucagon"], ["אינסולין", "insulin"], ["אינסולן", "insulin"], ["ניטרוגליצרין", "nitro"], ["ניטרוגלצרין", "nitro"], ["מורפין", "morphine"], ["צנתור לב", "cath_lab"], ["צינטור לב", "cath_lab"], ["צנתור מוח", "thrombectomy"],
     ["ממיס קרישים", "thrombolysis"], ["ממס קרשים", "thrombolysis"], ["עירוי", "iv_line"], ["נוזלים", "fluids"], ["להרגיע אותה", "calm_breathing"], ["אקמול", "paracetamol"], ["הפרין", "heparin"], ["מוניטור", "monitor"], ["אדרנלין", "adrenaline"], ["אדרנלן", "adrenaline"], ["אפיפן", "adrenaline"], ["סידן", "calcium"], ["דיאליזה", "dialysis"], ["דיאלזה", "dialysis"], ["עירוי דם", "blood_transfusion"], ["גסטרוסקופיה", "gastroscopy"], ["גסטרוסקופיא", "gastroscopy"], ["משאף", "inhaler"], ["איבופרופן", "nsaid"], ["סטרואידים", "steroids"], ["שוק חשמלי", "defib"], ["סנדוויץ", "food"], ["מיץ", "sweet_drink"]],
 };
 

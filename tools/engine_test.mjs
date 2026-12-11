@@ -87,6 +87,16 @@ T.rivka = () => {
     at(25); ok(p().fired.worse == null, "לא מחמירה אחרי טיפול");
   });
   run("rivka", ({ p, at }) => { at(23); ok(p().state === "worse", "בלי טיפול: worse בדקה 22"); });
+  // נוגד קרישה אחרי בדיקת קרישה: צריך בדיקה חדשה לפני ממיס קרישים
+  run("rivka", ({ p, at, E }) => {
+    E.ask("rivka", "last_normal"); E.ask("rivka", "adherence");
+    E.order("rivka", "glucose"); E.order("rivka", "ct_head"); E.order("rivka", "coag"); E.treat("rivka", "bp_lower");
+    at(8); E.treat("rivka", "heparin");
+    E.treat("rivka", "thrombolysis"); ok(p().given.at(-1).blocked, "אחרי נוגד קרישה: ממיס קרישים חסום");
+    ok(/בדיקת קרישה חדשה/.test(p().log.at(-1).text), "ההודעה מסבירה שצריך בדיקה חדשה");
+    E.order("rivka", "coag"); at(15); E.treat("rivka", "thrombolysis");
+    ok(!p().given.at(-1).blocked, "אחרי בדיקת קרישה חדשה: ממיס קרישים ניתן");
+  });
 };
 T.itay = () => {
   run("itay", ({ p, at, E }) => {

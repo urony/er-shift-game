@@ -223,7 +223,14 @@ const Engine = (() => {
   // ---------- טיפולים ----------
   function reqMet(p, req) {
     return req.split("|").some(opt => {
-      const [kind, id] = opt.split(":");
+      // "test:coag@after:heparin": אם ניתן הטיפול, צריך בדיקה חדשה שהוזמנה אחריו
+      const [base, after] = opt.split("@after:");
+      const [kind, id] = base.split(":");
+      if (after) {
+        const at = lastDoneAt(p, after);
+        if (at == null) return true;
+        return !!(p.tests[id] && p.tests[id].arrived && p.tests[id].orderedAt >= at);
+      }
       if (kind === "test") return p.tests[id] && p.tests[id].arrived;
       if (kind === "treat") return done(p, id);
       if (kind === "ask") return !!p.asked[id];

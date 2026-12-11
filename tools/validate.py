@@ -39,6 +39,9 @@ for p in patients:
     for t, v in p["treatments"].items():
         for req in v.get("requires", []):
             for option in req.split("|"):  # a|b = מספיק אחד מהם
+                option, _, after = option.partition("@after:")  # test:coag@after:heparin
+                if after:
+                    check([after], catalog["treatments"], f"{n}.{t}.requires@after")
                 kind, i = option.split(":")
                 table = {"test": catalog["tests"], "treat": catalog["treatments"],
                          "ask": p["history"], "exam": catalog["exams"]}[kind]

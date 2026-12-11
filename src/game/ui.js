@@ -556,7 +556,7 @@
     ["test", "בדיקות", '<path d="M7 2h6M8 2v6l-4 8a1.5 1.5 0 0 0 1.3 2h9.4A1.5 1.5 0 0 0 16 16l-4-8V2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>'],
     ["treat", "טיפול", '<rect x="3" y="7" width="14" height="6" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 7v6" stroke="currentColor" stroke-width="1.6"/>']
   ];
-  const PLACE = { ask: "כתבו שאלה, למשל: ממתי זה כואב?", test: "איזו בדיקה? למשל: ספירת דם", treat: "איזה טיפול? כתבו בחופשיות", exam: "לוחצים על אזור בתמונה" };
+  const PLACE = { ask: "אפשר כמה שאלות, עם פסיק: ממתי זה כואב, יש חום?", test: "איזו בדיקה? למשל: ספירת דם", treat: "איזה טיפול? כתבו בחופשיות", exam: "לוחצים על אזור בתמונה" };
   function setMode(m) {
     mode = m; document.body.dataset.mode = m;
     $("modes").replaceChildren(...MODES.map(([id, name, ic]) => h("button", { type: "button", "aria-pressed": String(id === m), onclick: () => { setMode(id); if (id !== "exam") $("text").focus(); } },
@@ -639,6 +639,10 @@
       }
     }
     const r = Matcher.match(text, SOURCES[mode]);
+    // מילה אחת שמתאימה לכמה בדיקות או טיפולים (למשל "קריש") לא מבצעת כלום: מציגים את כל האפשרויות
+    const amb = mode !== "ask" && ambiguous(text, r);
+    const offer = () => Engine.note(pid, { type: "unsure", text: amb.length > 1 ? `"${text}" מתאים לכמה ${mode === "test" ? "בדיקות" : "טיפולים"} שונים. בחרו את מה שהתכוונתם:` : "התכוונתם ל...?", options: amb.map(id => ({ kind: mode, id, label: labelOf(mode, id) })) });
+    if (amb && r.status !== "none") return offer();
     if (r.status === "ok") return act(mode, r.id);
     // אולי זה שייך למקום אחר (למשל צנתור: בדיקה או טיפול?)
     // משאלה לבדיקה או לטיפול עוברים רק כשההתאמה חזקה, כדי ש"משתנה" לא יהפוך ל"שתן"
@@ -650,6 +654,7 @@
         return;
       }
     }
+    if (amb) return offer();
     if (r.status === "unsure") {
       Engine.note(pid, { type: "unsure", text: "התכוונתם ל...", options: r.options.map(id => ({ kind: mode, id, label: labelOf(mode, id) })) });
       return;
@@ -657,6 +662,16 @@
     if (mode === "ask") return askMiss(pid, text, "לא הבנתי. נסו לכתוב אחרת, במילה או שתיים, או לבחור מהרשימה.");
     S().misses.push({ pid, mode, text, t: S().elapsed });
     Engine.note(pid, { type: "sys", text: "לא הבנתי. נסו לכתוב אחרת, במילה או שתיים." });
+  }
+
+  function ambiguous(text, r) {
+    if (r.status === "ok" && r.score >= 1.2) return null;           // שם מלא או כינוי מוכר במדויק
+    if (Matcher.clean(text).split(" ").filter(Boolean).length !== 1) return null;
+    const rk = Matcher.rank(text, SOURCES[mode], 6);
+    if (!rk.length) return null;
+    const ties = rk.filter(x => rk[0].score - x.score < 0.06).map(x => x.id);
+    const ids = [...new Set(ties.length >= 2 ? ties : [...(r.status === "none" ? [] : r.options), ...ties])].slice(0, 4);
+    return ids.length >= 2 || (r.status === "none" && ids.length) ? ids : null;   // גם הצעה אחת עדיפה על "לא הבנתי"
   }
 
   // ---------- בנק השאלות: רשימה כללית של כל מה שהמשחק מבין ----------
@@ -955,12 +970,37 @@
     if (on) { Sound.stopAll(); $("resumeShift").focus(); } else if (S().emergency) Sound.alarm("em", true);
     save();
   }
-  function setMuted(m) {
-    Sound.setMuted(m);
-    $("soundBtn").setAttribute("aria-pressed", String(!m));
-    $("soundBtn").querySelector("span").textContent = m ? "מושתק" : "צליל";
-    $("waves").style.display = m ? "none" : "";
-    try { localStorage.setItem("er-muted", m ? "1" : "0"); } catch (e) {}
+  const SOUND_MODES = [
+    { id: "all", label: "כל הצלילים", short: "צליל", note: "מוניטור, אזעקות והתראות" },
+    { id: "monitor", label: "בלי צפצוף מוניטור", short: "בלי מוניטור", note: "שומעים עדיין: מטופל חדש, תוצאה שהגיעה, הודעות וחירום" },
+    { id: "none", label: "בלי צלילים בכלל", short: "מושתק", note: "שקט מלא. ההתראות מופיעות רק על המסך" }
+  ];
+  function setSoundMode(m) {
+    if (!SOUND_MODES.some(x => x.id === m)) m = "all";
+    Sound.setMode(m);
+    const b = $("soundBtn");
+    b.dataset.mode = m;
+    b.setAttribute("aria-pressed", String(m === "all"));
+    b.querySelector("span").textContent = SOUND_MODES.find(x => x.id === m).short;
+    $("waves").style.display = m === "none" ? "none" : "";
+    try { localStorage.setItem("er-sound", m); } catch (e) {}
+  }
+  function soundMenu() {
+    const old = document.getElementById("soundMenu");
+    if (old) { old.remove(); return; }
+    const btn = $("soundBtn"), r = btn.getBoundingClientRect();
+    const menu = h("div", { id: "soundMenu", role: "menu", "aria-label": "צלילים" },
+      SOUND_MODES.map(x => h("button", { type: "button", role: "menuitemradio", "aria-checked": String(Sound.mode === x.id),
+        onclick: () => { Sound.unlock(); setSoundMode(x.id); menu.remove(); if (x.id !== "none") Sound.soft(); } },
+        h("b", {}, x.label), h("small", {}, x.note))));
+    menu.style.top = `${r.bottom + 6}px`;
+    menu.style.left = `${Math.max(8, Math.min(innerWidth - 300, r.left + r.width / 2 - 150))}px`;
+    document.body.append(menu);
+    setTimeout(() => {
+      const away = ev => { if (!menu.contains(ev.target) && ev.target !== btn && !btn.contains(ev.target)) { menu.remove(); document.removeEventListener("pointerdown", away); } };
+      document.addEventListener("pointerdown", away);
+    }, 0);
+    menu.querySelector('[aria-checked="true"]').focus();
   }
   function endShift() {
     modal([h("header", {}, h("h2", {}, "לסיים את המשמרת?")), h("div", { class: "body" }, h("p", {}, "השעון ייעצר ויופיע דוח המשמרת: לכל מטופל, מה נשאל, מה נבדק, מה ניתן, ומשוב לדיון.")),
@@ -1142,7 +1182,7 @@
     $("resumeBtn").onclick = () => begin(saved);
     $("pauseBtn").onclick = () => setPaused(true);
     $("resumeShift").onclick = () => setPaused(false);
-    $("soundBtn").onclick = () => { Sound.unlock(); setMuted(!Sound.muted); };
+    $("soundBtn").onclick = () => { Sound.unlock(); soundMenu(); };
     $("endBtn").onclick = endShift;
     $("fileBtn").onclick = fileModal;
     $("disposeBtn").onclick = disposeModal;
@@ -1166,8 +1206,11 @@
       }
       if (e.key === "Escape") hideSugg();
     });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && modalOpen()) closeModals(); });
-    try { setMuted(localStorage.getItem("er-muted") === "1"); } catch (e) {}
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && document.getElementById("soundMenu")) { document.getElementById("soundMenu").remove(); $("soundBtn").focus(); return; }
+      if (e.key === "Escape" && modalOpen()) closeModals();
+    });
+    try { setSoundMode(localStorage.getItem("er-sound") || (localStorage.getItem("er-muted") === "1" ? "none" : "all")); } catch (e) { setSoundMode("all"); }
     startEcg();
 
     // הלולאה הראשית
