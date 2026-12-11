@@ -747,16 +747,26 @@
 
   function disposeModal() {
     const pid = view, p = P(pid), d = Dt(pid);
-    const dxs = hashOrder(d.diagnosis.options, "dx:" + pid);
+    // האבחנות של המקרה + אבחנות הסחה שלא מגיעות למיון אף פעם, כדי שהרשימה לא תסגיר מי עוד יגיע
+    const dxs = hashOrder([...d.diagnosis.options, ...(d.diagnosis.decoys || [])], "dx:" + pid);
+    const OTHER = "__other";
     const form = h("form", { class: "body", onsubmit: ev => {
       ev.preventDefault();
       const fd = new FormData(form);
-      const dx = fd.get("dx"), dest = fd.get("dest"), reason = (fd.get("reason") || "").trim();
+      let dx = fd.get("dx"); const dest = fd.get("dest"), reason = (fd.get("reason") || "").trim();
+      if (dx === OTHER) {
+        const own = (fd.get("dxOther") || "").trim();
+        if (own.length < 2) { err.textContent = "בחרתם \"אחר\": כתבו מה האבחנה שלכם."; return; }
+        dx = `אחר: ${own}`;
+      }
       if (!dx || !dest || reason.length < 6) { err.textContent = "צריך לבחור אבחנה, יעד, ולכתוב משפט נימוק."; return; }
       Engine.dispose(pid, dx, dest, reason); closeModals(); refresh(pid); save();
       toast({ title: `${first(d.name)} הועבר`, text: catalog.dispositions[dest], level: "good", avatar: stateImage(pid) });
     } },
-      h("fieldset", {}, h("legend", {}, "מה האבחנה?"), h("div", { class: "choices" }, dxs.map(x => h("label", {}, h("input", { type: "radio", name: "dx", value: x }), x)))),
+      h("fieldset", {}, h("legend", {}, "מה האבחנה?"), h("div", { class: "choices" }, ...dxs.map(x => h("label", {}, h("input", { type: "radio", name: "dx", value: x }), x)),
+        h("label", { class: "other" }, h("input", { type: "radio", name: "dx", value: OTHER }), "אחר:",
+          h("input", { type: "text", name: "dxOther", class: "other-text", maxlength: "60", placeholder: "כתבו את האבחנה שלכם",
+            onfocus: ev => { ev.target.closest("label").querySelector("input[type=radio]").checked = true; } })))),
       h("fieldset", {}, h("legend", {}, "לאן הוא עובר?"), h("div", { class: "choices" }, Object.entries(catalog.dispositions).map(([k, x]) => h("label", {}, h("input", { type: "radio", name: "dest", value: k }), x)))),
       h("label", {}, h("b", {}, "משפט נימוק אחד: "), h("span", { class: "note" }, "על סמך מה החלטתם?"), h("textarea", { class: "reason", name: "reason", maxlength: "300" })),
       h("p", { class: "note", style: { color: "var(--red)" } }),

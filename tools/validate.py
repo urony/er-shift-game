@@ -16,6 +16,13 @@ def check(ids, allowed, where):
         if i not in allowed:
             errors.append(f"{where}: מזהה לא מוכר '{i}'")
 
+# אבחנות הסחה: אסור שתהיה אבחנה אמיתית של מטופל כלשהו, אחרת היא מסגירה מי עוד יגיע
+true_dx = {p["diagnosis"]["options"][0] for p in patients}
+for p in patients:
+    for x in p["diagnosis"].get("decoys", []):
+        if x in true_dx or x in p["diagnosis"]["options"]:
+            errors.append(f"{p['id']}.decoys: '{x}' היא אבחנה אמיתית במשחק או כפולה")
+
 for p in patients:
     n = p["id"]
     check(p["history"], intents, f"{n}.history")

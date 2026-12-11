@@ -449,6 +449,11 @@
       "פריצת דיסק",
       "אוטם שריר הלב"
     ],
+    "decoys": [
+      "כיב קיבה",
+      "דלקת קיבה ומעיים",
+      "אי ספיקת כליות"
+    ],
     "disposition": "discharge",
     "alsoAccept": [
       "observation"
