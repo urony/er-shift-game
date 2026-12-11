@@ -88,9 +88,57 @@
     })).sort((x, y) => y.score - x.score);
     const [a, b] = ranked;
     if (a.score >= 0.7 && (!b || a.score - b.score >= 0.04 || a.score >= 1.2))
-      return { status: "ok", id: a.id, options: [a.id] };
+      return { status: "ok", id: a.id, options: [a.id], score: a.score };
     const options = ranked.filter(r => r.score >= 0.5 && a.score - r.score < 0.15).slice(0, 3).map(r => r.id);
-    return options.length ? { status: "unsure", options } : { status: "none", options: [] };
+    return options.length ? { status: "unsure", options, score: a.score } : { status: "none", options: [], score: a.score };
+  }
+
+  // כמה שאלות בהודעה אחת: "כמה חזק? האם מקרין?" או "כמה חזק האם הוא קבוע או משתנה"
+  // חיתוך קשיח בסימני שאלה, קריאה, נקודה ושורה חדשה. בתוך כל קטע מנסים גם לחתוך לפני מילות שאלה ובפסיקים,
+  // ומקבלים את החיתוך רק אם יצאו ממנו לפחות שתי שאלות מוכרות ושונות.
+  const QWORDS = new Set(["האמ", "כמה", "איפה", "מאיפה", "לאן", "מתי", "ממתי", "מה", "איך", "למה", "איזה", "איזו", "יש"].map(clean));
+  const isQ = w => QWORDS.has(w) || w === "ואתה" || w === "ואת" || (w.length > 2 && w[0] === "ו" && QWORDS.has(w.slice(1)));
+
+  function softSplit(seg) {
+    const parts = [];
+    for (const chunk of seg.split(/[,،]+/)) {
+      const words = chunk.split(/\s+/).filter(w => clean(w));
+      let cur = [];
+      words.forEach((w, i) => {
+        // חותכים רק אם מה שנצבר עד כה הוא יותר ממילות שאלה ("כמה אתה שוקל" לא נחתך)
+        if (i > 0 && isQ(clean(w)) && cur.some(x => !isQ(clean(x)) && !STOP.has(clean(x)))) { parts.push(cur.join(" ")); cur = []; }
+        cur.push(w);
+      });
+      if (cur.length) parts.push(cur.join(" "));
+    }
+    return parts;
+  }
+
+  // מחזיר [{text, result}] לכל שאלה שנמצאה בהודעה
+  function matchMany(text, items) {
+    const segs = String(text).split(/[?!؟;\n]+|\.(?=\s|$)/).map(s => s.trim()).filter(s => tokens(s).length);
+    if (!segs.length) return [];
+    // ניסוח מוכר במדויק נשאר שאלה אחת
+    const all = match(text, items);
+    if (all.status === "ok" && all.score >= 1.2) return [{ text: String(text).trim(), result: all }];
+    const out = [];
+    for (const seg of segs) {
+      const whole = match(seg, items);
+      const subs = softSplit(seg);
+      if (subs.length > 1) {
+        const rs = subs.map(t => ({ text: t, result: match(t, items) }));
+        const ids = new Set(rs.filter(r => r.result.status === "ok").map(r => r.result.id));
+        if (ids.size >= 2) {
+          // חלקים קצרים שלא זוהו הם בדרך כלל שארית של השאלה הקודמת, לא שאלה בפני עצמה
+          out.push(...rs.filter(r => r.result.status !== "none" || content(tokens(r.text)).length >= 2));
+          continue;
+        }
+      }
+      out.push({ text: seg, result: whole });
+    }
+    // אותה שאלה פעמיים בהודעה אחת נענית פעם אחת
+    const seen = new Set();
+    return out.filter(r => r.result.status !== "ok" || (!seen.has(r.result.id) && seen.add(r.result.id)));
   }
 
   // הצעות תוך כדי הקלדה: עד n פריטים, גם לפי התחלת מילה
@@ -109,6 +157,6 @@
     }).filter(r => r.score >= 0.55).sort((a, b) => b.score - a.score).slice(0, n);
   }
 
-  const api = { match, rank, clean, sound };
+  const api = { match, matchMany, rank, clean, sound };
   if (typeof module !== "undefined") module.exports = api; else root.Matcher = api;
 })(this);

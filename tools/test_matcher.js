@@ -1,6 +1,6 @@
 // בדיקת זיהוי ההקלדה, כולל שגיאות כתיב.  הרצה: node tools/test_matcher.js
 const fs = require("fs"), path = require("path");
-const { match } = require("../src/matcher.js");
+const { match, matchMany } = require("../src/matcher.js");
 const root = path.join(__dirname, "..");
 const read = f => JSON.parse(fs.readFileSync(path.join(root, f), "utf8"));
 const aliases = read("data/aliases.json"), cat = read("data/catalog.json"), intents = read("data/intents.json").intents;
@@ -46,3 +46,26 @@ console.log(`זוהו ישר: ${ok}/${total} | הוצעה אפשרות נכונ�
 fails.forEach(f => console.log(f));
 // קלט לא קשור לא אמור להתאים לשום דבר
 for (const junk of ["בננה", "שלום", "אבגדה"]) console.log(junk, "->", match(junk, items.treat).status);
+
+// כמה שאלות בהודעה אחת (הערה 20 של אורי): כל שאלה נענית בנפרד
+const multi = [
+  ["עמה חזק? האם מקרין?", ["pain_severity", "pain_radiation"]],
+  ["כמה חזק האם הוא גבוע או משתנה?", ["pain_severity", "time_course"]],
+  ["האם הכאב קבוע? מה מקל?", ["time_course", "pain_modifiers"]],
+  ["איפה כואב ולאן זה מקרין", ["pain_location", "pain_radiation"]],
+  ["מתי זה התחיל, יש לך מחלות רקע", ["onset", "diseases"]],
+  ["יש לך מחלות רקע ואתה לוקח תרופות?", ["diseases", "medications"]],
+  ["אתה מעשן? שותה אלכוהול? יש אלרגיות?", ["smoking", "alcohol", "allergies"]],
+  ["מה מחמיר ומה מקל", ["pain_modifiers"]],
+  ["כמה אתה שוקל", ["weight"]],
+  ["כמה מים אתה שותה", ["diet"]],
+];
+let mOk = 0;
+for (const [text, want] of multi) {
+  const got = matchMany(text, items.ask).map(r => r.result.status === "ok" ? r.result.id : r.result.status);
+  if (JSON.stringify(got) === JSON.stringify(want)) mOk++; else console.log(`[כמה שאלות נכשל] ${text} -> ${got} (ציפינו ${want})`);
+}
+// כל ניסוח מוכר נשאר שאלה אחת
+let split = 0;
+for (const it of items.ask) for (const p of it.phrases) if (matchMany(p, items.ask).length !== 1) { split++; console.log(`[פוצל בטעות] ${p}`); }
+console.log(`כמה שאלות בהודעה: ${mOk}/${multi.length} | ניסוחים מוכרים שפוצלו בטעות: ${split}`);

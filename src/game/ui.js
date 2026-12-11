@@ -610,12 +610,25 @@
     P(pid).lastAct = S().elapsed;
     if (mode === "ask") Engine.note(pid, { type: "q", text });
     else Engine.note(pid, { type: "q", text: `${mode === "test" ? "בדיקה" : "טיפול"}: ${text}` });
+    // כמה שאלות בהודעה אחת: עונים על כל אחת בנפרד
+    if (mode === "ask") {
+      const many = Matcher.matchMany(text, SOURCES.ask);
+      if (many.length > 1) {
+        for (const { text: part, result: r } of many) {
+          if (r.status === "ok") act("ask", r.id);
+          else if (r.status === "unsure") Engine.note(pid, { type: "unsure", text: `על "${part}": התכוונתם ל...`, options: r.options.map(id => ({ kind: "ask", id, label: labelOf("ask", id) })) });
+          else { S().misses.push({ pid, mode, text: part, t: S().elapsed }); Engine.note(pid, { type: "sys", text: `את החלק "${part}" לא הבנתי. נסו לשאול אותו שוב במילים אחרות.` }); }
+        }
+        return;
+      }
+    }
     const r = Matcher.match(text, SOURCES[mode]);
     if (r.status === "ok") return act(mode, r.id);
     // אולי זה שייך למקום אחר (למשל צנתור: בדיקה או טיפול?)
+    // משאלה לבדיקה או לטיפול עוברים רק כשההתאמה חזקה, כדי ש"משתנה" לא יהפוך ל"שתן"
     for (const other of ["test", "treat", "ask"].filter(k => k !== mode)) {
       const o = Matcher.match(text, SOURCES[other]);
-      if (o.status === "ok" && (other !== "ask" || mode !== "exam")) {
+      if (o.status === "ok" && (other !== "ask" || mode !== "exam") && (mode !== "ask" || o.score >= 0.95)) {
         const where = { test: "בבדיקות", treat: "בטיפולים", ask: "בשאלות" }[other];
         Engine.note(pid, { type: "unsure", text: `זה נמצא ${where}:`, options: [{ kind: other, id: o.id, label: labelOf(other, o.id) }] });
         return;
