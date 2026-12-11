@@ -953,6 +953,7 @@
     let last = null; try { last = localStorage.getItem("er-last"); } catch (e) {}
     let pick;
     if (want && pool.includes(want)) pick = [want];
+    else if (s.patients) pick = s.patients.filter(id => pool.includes(id)); // תורנות עם מטופלים קבועים
     else {
       const choices = pool.length > s.count ? pool.filter(id => id !== last) : pool;
       pick = [...choices].sort(() => Math.random() - 0.5).slice(0, s.count);
