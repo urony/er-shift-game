@@ -437,12 +437,129 @@ textarea.reason { width: 100%; min-height: 64px; border: 1px solid var(--rule); 
   .monitor { width: min(60cqw, 440px); }
 }
 @media (max-width: 860px) {
-  body { overflow: auto; }
-  #room { grid-template-columns: 1fr; grid-template-rows: 56vh auto; position: static; min-height: calc(100vh - var(--bar)); margin-top: var(--bar); }
-  #map { grid-template-columns: 1fr; }
+  /* מסך צר: התמונה והמוניטור למעלה, התיק מתחת בגובה שנשאר. היומן גולל בתוך התיק, והשורה להקלדה תמיד למטה. */
+  #room { grid-template-columns: 1fr; grid-template-rows: minmax(200px, 38dvh) minmax(0, 1fr); }
+  .chart { border-inline-start: 0; border-top: 1px solid var(--rule); }
+  #map { grid-template-columns: 1fr; overflow-y: auto; }
+  #map .floor { overflow: visible; }
   #start { grid-template-columns: 1fr; }
   #start .hero { display: none; }
-  .plan { grid-template-columns: repeat(2, 1fr); }
+  .plan { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; }
+  .plan .station { order: -1; min-height: 44px; }
+  #toasts { left: 10px; right: 10px; width: auto; top: calc(var(--bar) + 8px); bottom: auto; flex-direction: column; }
+  .sheet { max-height: calc(100dvh - 24px); }
+  .veil { padding: 12px; }
+}
+@media (max-width: 560px) {
+  /* טלפון */
+  #bar { gap: 4px; padding: 0 6px; }
+  #bar .brand { display: none; }
+  #bar nav { gap: 2px; }
+  .tab { font-size: 0; gap: 3px; padding: 3px; }
+  .tab .face { width: 32px; height: 32px; }
+  .tab.map-tab { padding: 6px; }
+  .tab.map-tab svg { width: 22px; height: 22px; }
+  #bar .clock { padding: 0 6px; }
+  #bar .clock b { font-size: 20px; }
+  #bar .clock span { display: none; }
+  #bar .credit { padding: 0 2px; }
+  #bar .credit small { font-size: 10px; }
+  #bar .credit b { font-size: 18px; }
+  #bar .tools { gap: 0; }
+  #bar .tools .btn.ghost { font-size: 0; gap: 0; padding: 8px 6px; }
+  #bar .tools .btn.ghost span { display: none; }
+  #bar .tools svg { width: 20px; height: 20px; }
+  #endBtn { font-size: 12.5px; line-height: 1.15; padding: 5px 7px; max-width: 70px; }
+
+  #room { grid-template-rows: minmax(180px, 31dvh) minmax(0, 1fr); }
+  /* בבדיקה גופנית: המוניטור והצמיד מסתירים את הגוף, אז מורידים אותם ומראים את שמות האזורים */
+  body[data-mode="exam"] .monitor, body[data-mode="exam"] .band { display: none; }
+  body[data-mode="exam"] .hot span { opacity: 1; font-size: 11px; padding: 1px 5px; }
+  .monitor { top: 8px; left: 8px; width: min(66cqw, 300px); padding: 5px; border-radius: 10px; box-shadow: 0 0 0 3px #2A3133, 0 8px 20px rgba(0,0,0,.45); }
+  .monitor .scr { grid-template-columns: 1fr 74px; gap: 4px; height: min(56cqh, 118px); min-height: 96px; }
+  .monitor .num { padding: 0 4px; }
+  .monitor .num small { font-size: 8.5px; }
+  .monitor .num b { font-size: 18px; }
+  .monitor .num.hr b { font-size: 26px; }
+  .monitor .num.bp b { font-size: 15px; }
+  .monitor .num.rr b { font-size: 15px; }
+  .monitor .num.bp i { display: none; }
+  .monitor .heart { top: 3px; right: 3px; width: 7px; height: 7px; }
+  .monitor .foot { gap: 5px; padding-top: 4px; font-size: 10.5px; flex-wrap: wrap; }
+  .monitor .foot .btn { padding: 2px 7px; font-size: 11.5px; }
+  .monitor .alarmtxt { font-size: 11.5px; }
+  .monitor .offmsg { gap: 6px; font-size: 12px; }
+  .monitor .offmsg .tri-vitals { gap: 8px; font-size: 13px; }
+  .monitor .offmsg .btn { padding: 5px 12px; font-size: 13px; }
+  .band { bottom: 8px; right: 8px; border-radius: 14px; }
+  .band .clip { width: 30px; }
+  .band .clip::after { width: 9px; height: 9px; }
+  .band .txt { padding: 4px 10px; line-height: 1.25; }
+  .band .txt b { font-size: 13.5px; }
+  .band .txt span { font-size: 11px; }
+  .band .stripes { display: none; }
+  .closedbox { inset: auto 8px 54px 8px; max-width: none; padding: 10px 12px; font-size: 14px; }
+  .awaybox b { font-size: 20px; }
+  .hot { width: 26px; height: 26px; }
+
+  .chart-head { padding: 6px 10px; gap: 6px; }
+  .chart-head h2 { font-size: 14.5px; }
+  .chart-head .btn { padding: 4px 8px; font-size: 13px; }
+  .chart-head .lg { display: none; }
+  .path { padding: 5px 10px 6px; gap: 4px; }
+  .path .steps button { font-size: 10.5px; }
+  .path .steps i { width: 20px; height: 20px; font-size: 11px; }
+  .path .steps li + li::before { top: 10px; }
+  .path .next { font-size: 12.5px; padding: 4px 8px; }
+  /* האחות בטלפון: שורה אחת של אותיות. נגיעה באות מראה את הפירוש. */
+  .nurse { padding: 5px 10px 6px; }
+  .nurse header { font-size: 12px; }
+  .nurse header .av { width: 22px; height: 22px; font-size: 12px; }
+  .groups { display: flex; gap: 8px; margin-top: 4px; justify-content: center; }
+  .group { gap: 2px; flex: none; }
+  .group > i { display: none; }
+  .letter { flex: none; max-width: none; width: 24px; padding: 2px 0; }
+  .letter b { font-size: 13.5px; }
+  .letter small { display: none; }
+  .letter .tip { display: none; white-space: normal; width: max-content; max-width: 60vw; }
+  .letter:hover .tip, .letter:focus .tip { display: block; }
+  .group:first-child .letter .tip { left: auto; right: 0; translate: 0 0; }
+  .group:last-child .letter .tip { left: 0; translate: 0 0; }
+  .log { padding: 10px 10px 6px; }
+  .log li { max-width: 96%; }
+  .tools { padding: 6px 10px 0; }
+  .cmd { padding: 7px 10px 7px; gap: 6px; }
+  .modes button { padding: 6px 2px; font-size: 13px; gap: 4px; }
+  .inputrow input { padding: 9px 10px; }
+  .chart-foot { padding: 0 10px 8px; }
+  .chart-foot .btn { padding: 6px 8px; }
+
+  .sheet { border-radius: 14px; }
+  .sheet > header { padding: 12px 14px 8px; gap: 10px; }
+  .sheet > header h2 { font-size: 17px; }
+  .sheet .body { padding: 12px 14px 14px; gap: 12px; }
+  .sheet .foot { padding: 0 14px 14px; }
+  .sheet .face { width: 48px; height: 48px; }
+  .sheet .bank .chip { font-size: 14px; padding: 6px 11px; }
+  .tri-pick { gap: 6px; }
+  .tri-pick button { padding: 10px 4px; }
+  #pause h2 { font-size: 30px; }
+  #pause p { font-size: 16px; padding: 0 20px; }
+  .rep { padding: 18px 12px 40px; }
+  .rep > header h1 { font-size: 26px; }
+  .plan { gap: 8px; }
+  .rep > header { flex-direction: column; align-items: stretch; gap: 8px; }
+  .pcard dl, .doc dl { grid-template-columns: 1fr; gap: 0; }
+  .pcard dd, .doc dd { margin: 0 0 8px; }
+  .bay { min-height: 140px; padding: 10px; }
+  .bay .who { grid-template-columns: 48px 1fr; gap: 8px; }
+  .bay .face { width: 48px; height: 48px; }
+  #map .floor { padding: 16px 12px; }
+}
+/* טלפון בזמן הקלדה: המקלדת תופסת חצי מסך, אז מסתירים את התמונה ומשאירים את השיחה */
+@media (max-width: 560px) and (hover: none) {
+  #room:has(#text:focus) { grid-template-rows: 0 minmax(0, 1fr); }
+  #room:has(#text:focus) .scene { visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

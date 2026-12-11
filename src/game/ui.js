@@ -555,7 +555,7 @@
   ];
   const PLACE = { ask: "כתבו שאלה, למשל: ממתי זה כואב?", test: "איזו בדיקה? למשל: ספירת דם", treat: "איזה טיפול? כתבו בחופשיות", exam: "לוחצים על אזור בתמונה" };
   function setMode(m) {
-    mode = m;
+    mode = m; document.body.dataset.mode = m;
     $("modes").replaceChildren(...MODES.map(([id, name, ic]) => h("button", { type: "button", "aria-pressed": String(id === m), onclick: () => { setMode(id); if (id !== "exam") $("text").focus(); } },
       h("span", { html: `<svg viewBox="0 0 20 20" aria-hidden="true">${ic}</svg>` }), name)));
     $("text").placeholder = PLACE[m];
