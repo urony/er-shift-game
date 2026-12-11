@@ -1,0 +1,503 @@
+{
+  "id": "shira",
+  "name": "שירה ביטון",
+  "age": 22,
+  "sex": "female",
+  "headline": "\"אני פשוט עייפה\"",
+  "hiddenDiagnosis": "אנמיה מחוסר ברזל: וסת חזקה, תזונה צמחונית בלי תכנון ותה עם כל ארוחה",
+  "arrivalMinute": 15,
+  "trueUrgency": 4,
+  "triage": {
+    "complaint": "עייפות וסחרחורת",
+    "nurseNote": "סטודנטית, כמעט התעלפה בספרייה. חיוורת. מדברת ברור."
+  },
+  "vitals": {
+    "hr": 104,
+    "bp": "106/66",
+    "rr": 18,
+    "spo2": 99,
+    "temp": 36.6
+  },
+  "weightKg": 54,
+  "persona": {
+    "character": "סטודנטית לתואר ראשון, חרוצה ומתנצלת. בטוחה שזה רק מחסור בשינה.",
+    "speech": "מנומסת, \"סליחה שאני תופסת לכם מיטה\".",
+    "secret": "כבר חודשים לועסת קרח כל היום ומתביישת בזה.",
+    "arc": "מ\"זה כלום\" להקלה: \"אז יש לזה הסבר?\""
+  },
+  "companion": {
+    "name": "ליאור",
+    "role": "שותפה לדירה",
+    "character": "מבחינה בפרטים ששירה לא מספרת."
+  },
+  "openingLine": "סליחה, זה כנראה כלום. פשוט קמתי מהכיסא והכול השחיר.",
+  "history": {
+    "what_happened": {
+      "answer": "קמתי בספרייה והכול השחיר לי. לא נפלתי, הספקתי לשבת."
+    },
+    "onset": {
+      "answer": "הסחרחורת היום. העייפות כבר שלושה חודשים בערך.",
+      "key": true
+    },
+    "last_normal": {
+      "answer": "בקיץ עוד רצתי בלי בעיה."
+    },
+    "activity": {
+      "answer": "ישבתי ולמדתי, וקמתי מהר."
+    },
+    "pain_location": {
+      "answer": "לא כואב לי כלום."
+    },
+    "pain_character": {
+      "answer": "אין כאב."
+    },
+    "pain_radiation": {
+      "answer": "אין כאב."
+    },
+    "pain_severity": {
+      "answer": "אפס."
+    },
+    "pain_modifiers": {
+      "answer": "כשאני קמה מהר זה יותר גרוע.",
+      "key": true
+    },
+    "time_course": {
+      "answer": "לאט לאט, כל שבוע קצת יותר עייפה.",
+      "key": true
+    },
+    "associated": {
+      "answer": "עייפה, קר לי בידיים, והשיער נושר.",
+      "key": true
+    },
+    "breath": {
+      "answer": "במדרגות אני נגמרת. פעם עליתי בקלות.",
+      "key": true
+    },
+    "nausea": {
+      "answer": "לא."
+    },
+    "sweating": {
+      "answer": "לא."
+    },
+    "palpitations": {
+      "answer": "כן, במדרגות הלב דופק חזק.",
+      "key": true
+    },
+    "dizziness": {
+      "answer": "כן, בעיקר כשאני קמה.",
+      "key": true
+    },
+    "weakness": {
+      "answer": "חלשה בכל הגוף, לא בצד אחד."
+    },
+    "tingling": {
+      "answer": "לא."
+    },
+    "speech_vision": {
+      "answer": "רק כשהשחיר לי."
+    },
+    "headache": {
+      "answer": "לפעמים, בערב."
+    },
+    "fever": {
+      "answer": "לא."
+    },
+    "previous": {
+      "answer": "בתיכון פעם אמרו לי שהברזל קצת נמוך."
+    },
+    "diseases": {
+      "answer": "לא, אני בריאה."
+    },
+    "medications": {
+      "answer": "לא לוקחת כלום."
+    },
+    "adherence": {
+      "answer": "קיבלתי פעם כדורי ברזל והפסקתי, הם עשו לי כאב בטן."
+    },
+    "otc_drugs": {
+      "answer": "לפעמים משהו לכאבי וסת."
+    },
+    "allergies": {
+      "answer": "לא."
+    },
+    "smoking": {
+      "answer": "לא."
+    },
+    "alcohol": {
+      "answer": "מעט."
+    },
+    "drugs": {
+      "answer": "לא."
+    },
+    "caffeine": {
+      "answer": "תה. הרבה. עם כל ארוחה.",
+      "key": true,
+      "companionAdds": "שישה כוסות ביום, בלי הגזמה."
+    },
+    "food": {
+      "answer": "טוסט ותה בבוקר."
+    },
+    "exposure": {
+      "answer": "לא."
+    },
+    "skin_itch": {
+      "answer": "לא."
+    },
+    "stool": {
+      "answer": "רגילה. לא שחורה, בלי דם.",
+      "key": true
+    },
+    "urine": {
+      "answer": "רגיל."
+    },
+    "dialysis": {
+      "answer": "לא."
+    },
+    "insulin_dose": {
+      "answer": "אין לי סוכרת."
+    },
+    "exercise": {
+      "answer": "הפסקתי לרוץ, אין לי כוח."
+    },
+    "family": {
+      "answer": "אמא שלי תמיד הייתה אנמית."
+    },
+    "stress": {
+      "answer": "תקופת מבחנים."
+    },
+    "legs_travel": {
+      "answer": "לא."
+    },
+    "surgery_bleeding": {
+      "answer": "לא עברתי ניתוחים."
+    },
+    "weight": {
+      "answer": "יציב, חמישים וארבע."
+    },
+    "orientation": {
+      "answer": "שירה, מיון, יום שלישי. אני חושבת."
+    },
+    "worry": {
+      "answer": "שזה משהו בלב, או משהו גרוע."
+    },
+    "reassure": {
+      "answer": "תודה, זה עוזר.",
+      "effect": "calm"
+    },
+    "private_talk": {
+      "answer": "זה מוזר, אבל אני לועסת קרח כל היום. לא מצליחה להפסיק.",
+      "key": true
+    },
+    "periods": {
+      "answer": "חזקה מאוד, שבוע שלם. אני מחליפה כל שעתיים.",
+      "key": true
+    },
+    "pregnancy": {
+      "answer": "לא, אין סיכוי."
+    },
+    "diet": {
+      "answer": "הפכתי לצמחונית לפני חצי שנה. בעיקר פסטה וטוסטים.",
+      "key": true,
+      "companionAdds": "היא כמעט לא אוכלת קטניות או ירקות ירוקים."
+    }
+  },
+  "exam": {
+    "general": "חיוורת, עייפה, בהכרה מלאה.",
+    "head": "פנים חיוורות. שיער דליל.",
+    "eyes": "הלחמיות (בתוך העפעף התחתון) חיוורות מאוד. אין צהבת.",
+    "mouth": "לשון חלקה וחיוורת. סדקים בזוויות הפה.",
+    "neck": "בלוטת התריס לא מוגדלת. אין בלוטות לימפה נפוחות.",
+    "chest": "דופק מהיר וסדיר. אוושה חלשה בלב. ריאות נקיות.",
+    "abdomen": "רכה, לא רגישה. טחול לא מוגדל.",
+    "back": "ללא ממצא.",
+    "arms": "כפות ידיים קרות וחיוורות. ציפורניים שבירות ושקועות (בצורת כפית).",
+    "legs": "בלי נפיחות.",
+    "skin": "חיוור ויבש. אין שטפי דם.",
+    "neuro": "תקין. כוח שווה בשני הצדדים.",
+    "rectal": "צואה בצבע תקין, בלי דם.",
+    "belongings": "מחברות, כוס תרמית עם תה, חפיסת קרקרים."
+  },
+  "tests": {
+    "cbc": {
+      "result": "המוגלובין נמוך, כדוריות אדומות קטנות."
+    },
+    "ferritin": {
+      "result": "פריטין 4 ng/mL (נמוך מאוד). ברזל בדם נמוך. טרנספרין גבוה."
+    },
+    "ecg": {
+      "result": "טכיקרדיית סינוס. אחרת תקין."
+    },
+    "glucose": {
+      "result": "88 mg/dL (תקין)"
+    }
+  },
+  "panels": {
+    "cbc": {
+      "hb": "8.9",
+      "hct": "27",
+      "mcv": "68",
+      "rbc": "3.95",
+      "plt": "430",
+      "wbc": "6.4"
+    },
+    "chem": {
+      "glu": "88"
+    },
+    "coag": {},
+    "blood_gas": {}
+  },
+  "treatments": {
+    "aspirin": {
+      "grade": "harmful",
+      "response": "ניתן. הדימום בווסת עלול להתגבר.",
+      "why": "אספירין מגביר דימום, והיא כבר אנמית מאיבוד דם."
+    },
+    "p2y12": {
+      "grade": "harmful",
+      "response": "מופיעים שטפי דם קטנים.",
+      "why": "אין אוטם, וזה מגביר דימום."
+    },
+    "heparin": {
+      "grade": "harmful",
+      "response": "מופיע דימום מהאף.",
+      "why": "אין קריש, וזה מגביר דימום."
+    },
+    "thrombolysis": {
+      "grade": "harmful",
+      "response": "הרוקח עוצר אתכם.",
+      "why": "אין קריש, ויש סכנת דימום מסוכן."
+    },
+    "thrombectomy": {
+      "grade": "unneeded",
+      "response": "הנוירולוג: \"למה קראתם לי?\"",
+      "why": "אין אירוע מוחי."
+    },
+    "cath_lab": {
+      "grade": "unneeded",
+      "response": "הקרדיולוג: \"האק\"ג תקין. לא מצנתרים.\"",
+      "why": "אין אוטם."
+    },
+    "defib": {
+      "grade": "harmful",
+      "response": "האחות עוצרת אתכם בצעקה.",
+      "why": "יש דופק וקצב תקין. שוק חשמלי עלול לעצור את הלב."
+    },
+    "nitro": {
+      "grade": "harmful",
+      "response": "סחרחורת, ולחץ הדם יורד.",
+      "why": "אין בעיה בלב, וזה מוריד לחץ דם."
+    },
+    "bp_lower": {
+      "grade": "harmful",
+      "response": "לחץ הדם צונח וראייה מיטשטשת.",
+      "why": "אין סיבה להוריד לחץ דם עכשיו."
+    },
+    "insulin": {
+      "grade": "harmful",
+      "response": "הזעה ובלבול: הסוכר צונח.",
+      "why": "הסוכר תקין. אינסולין יגרום להיפוגליקמיה."
+    },
+    "glucagon": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "glucose_iv": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "adrenaline": {
+      "grade": "harmful",
+      "response": "דפיקות לב חזקות ורעד.",
+      "why": "אין אנפילקסיס. הדופק ולחץ הדם קופצים."
+    },
+    "calcium": {
+      "grade": "harmful",
+      "response": "תחושת חום ודפיקות לב.",
+      "why": "אין חוסר, וסידן לווריד עלול להפריע לקצב הלב."
+    },
+    "k_binder": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "האשלגן תקין."
+    },
+    "dialysis": {
+      "grade": "unneeded",
+      "response": "הנפרולוג: \"בשביל מה?\"",
+      "why": "הכליות עובדות."
+    },
+    "blood_transfusion": {
+      "grade": "harmful",
+      "response": "בנק הדם: \"בחורה יציבה? תתחילו בברזל.\"",
+      "why": "היא יציבה. אנמיה שהתפתחה לאט מתקנים בברזל, ולעירוי יש סיכונים."
+    },
+    "gastroscopy": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין בעיה בקיבה."
+    },
+    "paper_bag": {
+      "grade": "harmful",
+      "response": "\"אני מתעלפת.\"",
+      "why": "שקית מורידה חמצן."
+    },
+    "iron": {
+      "grade": "critical",
+      "response": "קיבלה מרשם והסבר: ברזל עם מיץ תפוזים, ולא עם תה.",
+      "effect": "stabilize"
+    },
+    "drink_water": {
+      "grade": "optional",
+      "response": "שתתה. מרגישה קצת פחות סחרחורת."
+    },
+    "fluids": {
+      "grade": "optional",
+      "response": "הסחרחורת משתפרת מעט.",
+      "why": "לא מוסיף המוגלובין."
+    },
+    "food": {
+      "grade": "optional",
+      "response": "\"תודה, באמת לא אכלתי.\""
+    },
+    "sweet_drink": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "monitor": {
+      "grade": "optional",
+      "response": "דופק מעט מהיר."
+    },
+    "iv_line": {
+      "grade": "optional",
+      "response": "נפתח עירוי."
+    },
+    "oxygen": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הריווי 99%. הבעיה היא שאין מספיק המוגלובין לשאת את החמצן."
+    },
+    "antibiotics": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין זיהום."
+    },
+    "nsaid": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "עלול להרגיז את הקיבה, ולא מטפל באנמיה."
+    },
+    "benzo": {
+      "grade": "harmful",
+      "response": "היא נרדמת.",
+      "why": "היא כבר סחרחורת ועלולה ליפול."
+    },
+    "beta_blocker": {
+      "grade": "harmful",
+      "response": "סחרחורת קשה.",
+      "why": "הדופק המהיר מפצה על חוסר ההמוגלובין. אסור לבלום אותו."
+    },
+    "morphine": {
+      "grade": "harmful",
+      "response": "היא מטושטשת, הסחרחורת מחמירה ולחץ הדם יורד.",
+      "why": "אין לה כאב, ומורפין מוריד לחץ דם ומגביר את הסכנה ליפול."
+    }
+  },
+  "dischargeRequires": {
+    "tests": [
+      "cbc"
+    ],
+    "recommended": [
+      "ferritin"
+    ],
+    "anyTreatment": [
+      "iron"
+    ],
+    "ifMissingTests": "שחררתם אותה בלי ספירת דם. האנמיה לא התגלתה.",
+    "ifMissingTreatment": "שחררתם אותה בלי טיפול. היא תחזור, חלשה יותר."
+  },
+  "timeline": [
+    {
+      "id": "stand",
+      "afterMinutes": 9,
+      "unlessDone": [
+        "fluids",
+        "drink_water",
+        "iron"
+      ],
+      "message": "שירה קמה לשירותים, מסתחררת ומתיישבת על הרצפה. לא נחבלה.",
+      "vitals": {
+        "hr": 116,
+        "bp": "98/60"
+      }
+    }
+  ],
+  "diagnosis": {
+    "correct": "iron_anemia",
+    "options": [
+      "אנמיה מחוסר ברזל",
+      "אנמיה מחוסר B12",
+      "היפוגליקמיה",
+      "תת-פעילות של בלוטת התריס",
+      "התקף חרדה"
+    ],
+    "disposition": "discharge",
+    "alsoAccept": [
+      "observation"
+    ]
+  },
+  "debrief": {
+    "mustDo": [
+      {
+        "action": "test:cbc",
+        "why": "המוגלובין נמוך ו-MCV נמוך."
+      },
+      {
+        "action": "test:ferritin",
+        "why": "מאגרי הברזל ריקים: זה מה שמבדיל מאנמיות אחרות."
+      },
+      {
+        "action": "ask:periods",
+        "why": "איבוד דם כל חודש הוא הסיבה השכיחה לחוסר ברזל בנשים צעירות."
+      },
+      {
+        "action": "ask:diet",
+        "why": "מעט ברזל באוכל, והתה מפריע לספיגה."
+      },
+      {
+        "action": "treat:iron",
+        "why": "ממלא את המאגרים."
+      }
+    ],
+    "mustAvoid": [
+      "blood_transfusion",
+      "beta_blocker"
+    ],
+    "teachingPoints": [
+      "המוגלובין נושא חמצן, ולכן באנמיה יש עייפות, קוצר נשימה במאמץ ודופק מהיר.",
+      "בחוסר ברזל הכדוריות קטנות וחיוורות (MCV נמוך). בחוסר B12 הן גדולות.",
+      "תה וקפה מעכבים ספיגת ברזל. ויטמין C משפר אותה.",
+      "לא מספיק לתת ברזל: מבררים למה חסר (וסת, תזונה, דימום מהמעי)."
+    ],
+    "curriculumLinks": [
+      "אנמיה",
+      "ספירת דם",
+      "תא הדם האדום והמוגלובין",
+      "תזונה ומניעה"
+    ]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a pale 22 year old female student, hoodie, sitting on an emergency room bed holding a thermos cup, tired apologetic smile. Soft hospital light. No text.",
+    "imageStates": {
+      "worse": "same woman, very pale, sitting on the floor",
+      "better": "same woman, relieved, holding a prescription"
+    },
+    "voice": "צעירה בת 22, קול חלש ומנומס.",
+    "voiceLines": [
+      "סליחה, זה כנראה כלום.",
+      "קמתי והכול השחיר.",
+      "אז יש לזה הסבר?"
+    ]
+  }
+}

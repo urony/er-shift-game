@@ -1,0 +1,480 @@
+{
+  "id": "neta",
+  "name": "נטע אברהם",
+  "age": 26,
+  "sex": "female",
+  "headline": "\"שורף לי בשירותים\"",
+  "hiddenDiagnosis": "דלקת בשלפוחית השתן (ציסטיטיס). אלרגית לפניצילין",
+  "arrivalMinute": 12,
+  "trueUrgency": 5,
+  "triage": {
+    "complaint": "צריבה במתן שתן",
+    "nurseNote": "בלי חום. הולכת לשירותים כל רבע שעה. שואלת כמה זמן ההמתנה."
+  },
+  "vitals": {
+    "hr": 82,
+    "bp": "116/72",
+    "rr": 16,
+    "spo2": 99,
+    "temp": 37.1
+  },
+  "weightKg": 62,
+  "persona": {
+    "character": "מורה ליוגה, ישירה ומעט חסרת סבלנות. יש לה שיעור בעוד שעה.",
+    "speech": "קצרה ועניינית. \"אפשר פשוט מרשם?\"",
+    "secret": "קנתה אנטיביוטיקה ישנה מחברה וחשבה לקחת אותה.",
+    "arc": "מקוצר רוח לתודה, אם שאלו על אלרגיה לפני שנתנו תרופה."
+  },
+  "openingLine": "שורף לי נורא בשירותים, כבר יומיים. אפשר פשוט מרשם? יש לי שיעור בעוד שעה.",
+  "history": {
+    "what_happened": {
+      "answer": "צריבה כשאני עושה פיפי, ואני רצה לשירותים כל רגע."
+    },
+    "onset": {
+      "answer": "לפני יומיים.",
+      "key": true
+    },
+    "last_normal": {
+      "answer": "שלשום."
+    },
+    "activity": {
+      "answer": "שום דבר מיוחד. התחיל בבוקר."
+    },
+    "pain_location": {
+      "answer": "למטה, בבטן התחתונה. וצורב כשאני משתינה.",
+      "key": true
+    },
+    "pain_character": {
+      "answer": "שורף ולוחץ."
+    },
+    "pain_radiation": {
+      "answer": "לא, לגב לא.",
+      "key": true
+    },
+    "pain_severity": {
+      "answer": "בשירותים שש. אחרת שתיים."
+    },
+    "pain_modifiers": {
+      "answer": "מחמיר כשאני משתינה."
+    },
+    "time_course": {
+      "answer": "היום יותר גרוע מאתמול."
+    },
+    "associated": {
+      "answer": "תכיפות, ודחיפות כזאת. והשתן עכור ומסריח.",
+      "key": true
+    },
+    "breath": {
+      "answer": "נושמת מצוין."
+    },
+    "nausea": {
+      "answer": "לא, בלי בחילה."
+    },
+    "sweating": {
+      "answer": "לא."
+    },
+    "palpitations": {
+      "answer": "לא."
+    },
+    "dizziness": {
+      "answer": "לא."
+    },
+    "weakness": {
+      "answer": "לא."
+    },
+    "tingling": {
+      "answer": "לא."
+    },
+    "speech_vision": {
+      "answer": "לא."
+    },
+    "headache": {
+      "answer": "לא."
+    },
+    "fever": {
+      "answer": "לא. מדדתי, אין חום ואין צמרמורות.",
+      "key": true
+    },
+    "previous": {
+      "answer": "כן, לפני שנה בערך. אותה תחושה.",
+      "key": true
+    },
+    "diseases": {
+      "answer": "בריאה."
+    },
+    "medications": {
+      "answer": "רק גלולות."
+    },
+    "adherence": {
+      "answer": "לוקחת כל יום."
+    },
+    "otc_drugs": {
+      "answer": "שתיתי מיץ חמוציות."
+    },
+    "allergies": {
+      "answer": "כן, פניצילין. יצאה לי פריחה בכל הגוף.",
+      "key": true
+    },
+    "smoking": {
+      "answer": "לא."
+    },
+    "alcohol": {
+      "answer": "כוס יין בסופ\"ש."
+    },
+    "drugs": {
+      "answer": "לא."
+    },
+    "caffeine": {
+      "answer": "קפה בבוקר."
+    },
+    "food": {
+      "answer": "אכלתי סלט."
+    },
+    "exposure": {
+      "answer": "לא."
+    },
+    "skin_itch": {
+      "answer": "לא."
+    },
+    "stool": {
+      "answer": "רגילה."
+    },
+    "urine": {
+      "answer": "צורב, תכוף, עכור. הבוקר היה קצת ורוד.",
+      "key": true
+    },
+    "dialysis": {
+      "answer": "לא."
+    },
+    "insulin_dose": {
+      "answer": "אין לי סוכרת."
+    },
+    "exercise": {
+      "answer": "אני מלמדת יוגה."
+    },
+    "family": {
+      "answer": "אין משהו מיוחד."
+    },
+    "stress": {
+      "answer": "יש לי שיעור בעוד שעה!"
+    },
+    "legs_travel": {
+      "answer": "לא."
+    },
+    "surgery_bleeding": {
+      "answer": "לא."
+    },
+    "weight": {
+      "answer": "יציב."
+    },
+    "orientation": {
+      "answer": "נטע, מיון, ועדיין מחכה."
+    },
+    "worry": {
+      "answer": "שזה יעלה לי לכליות."
+    },
+    "reassure": {
+      "answer": "טוב, תודה.",
+      "effect": "calm"
+    },
+    "private_talk": {
+      "answer": "חברה נתנה לי כמה כדורי אנטיביוטיקה שנשארו לה. עוד לא לקחתי.",
+      "key": true
+    },
+    "periods": {
+      "answer": "סדירה. הייתה לפני שבוע."
+    },
+    "pregnancy": {
+      "answer": "לא נראה לי."
+    },
+    "diet": {
+      "answer": "האמת? כמעט לא שותה מים בימים של שיעורים, ומתאפקת שעות.",
+      "key": true
+    }
+  },
+  "exam": {
+    "general": "נראית טוב, יושבת בחוסר נוחות.",
+    "head": "ללא ממצא.",
+    "eyes": "ללא ממצא.",
+    "mouth": "ריריות מעט יבשות.",
+    "neck": "ללא ממצא.",
+    "chest": "לב וריאות תקינים.",
+    "abdomen": "רכה. רגישות קלה מעל עצם החיק (אזור השלפוחית).",
+    "back": "אין רגישות בטפיחה על אזור הכליות.",
+    "arms": "ללא ממצא.",
+    "legs": "ללא ממצא.",
+    "skin": "ללא פריחה.",
+    "neuro": "תקין.",
+    "rectal": "ללא ממצא.",
+    "belongings": "מזרן יוגה, בקבוק מים מלא, ושקית עם ארבעה כדורי אנטיביוטיקה בלי קופסה."
+  },
+  "tests": {
+    "urine": {
+      "result": "תאים לבנים: הרבה. ניטריטים: חיובי. חיידקים: יש. מעט דם."
+    },
+    "urine_culture": {
+      "result": "נשלחה. תשובה בעוד יומיים; לפי השכיחות כנראה E. coli."
+    },
+    "pregnancy": {
+      "result": "שלילית."
+    },
+    "us_kidney": {
+      "result": "כליות תקינות, בלי חסימה."
+    }
+  },
+  "panels": {
+    "cbc": {
+      "wbc": "8.4"
+    },
+    "chem": {
+      "crp": "7"
+    },
+    "coag": {},
+    "blood_gas": {}
+  },
+  "treatments": {
+    "aspirin": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין בעיה בלב, ואספירין מגביר דימום."
+    },
+    "p2y12": {
+      "grade": "harmful",
+      "response": "מופיעים שטפי דם קטנים.",
+      "why": "אין אוטם, וזה מגביר דימום."
+    },
+    "heparin": {
+      "grade": "harmful",
+      "response": "מופיע דימום מהאף.",
+      "why": "אין קריש, וזה מגביר דימום."
+    },
+    "thrombolysis": {
+      "grade": "harmful",
+      "response": "הרוקח עוצר אתכם.",
+      "why": "אין קריש, ויש סכנת דימום מסוכן."
+    },
+    "thrombectomy": {
+      "grade": "unneeded",
+      "response": "הנוירולוג: \"למה קראתם לי?\"",
+      "why": "אין אירוע מוחי."
+    },
+    "cath_lab": {
+      "grade": "unneeded",
+      "response": "הקרדיולוג: \"האק\"ג תקין. לא מצנתרים.\"",
+      "why": "אין אוטם."
+    },
+    "defib": {
+      "grade": "harmful",
+      "response": "האחות עוצרת אתכם בצעקה.",
+      "why": "יש דופק וקצב תקין. שוק חשמלי עלול לעצור את הלב."
+    },
+    "nitro": {
+      "grade": "harmful",
+      "response": "סחרחורת, ולחץ הדם יורד.",
+      "why": "אין בעיה בלב, וזה מוריד לחץ דם."
+    },
+    "bp_lower": {
+      "grade": "harmful",
+      "response": "לחץ הדם צונח וראייה מיטשטשת.",
+      "why": "אין סיבה להוריד לחץ דם עכשיו."
+    },
+    "insulin": {
+      "grade": "harmful",
+      "response": "הזעה ובלבול: הסוכר צונח.",
+      "why": "הסוכר תקין. אינסולין יגרום להיפוגליקמיה."
+    },
+    "glucagon": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "glucose_iv": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "adrenaline": {
+      "grade": "harmful",
+      "response": "דפיקות לב חזקות ורעד.",
+      "why": "אין אנפילקסיס. הדופק ולחץ הדם קופצים."
+    },
+    "calcium": {
+      "grade": "harmful",
+      "response": "תחושת חום ודפיקות לב.",
+      "why": "אין חוסר, וסידן לווריד עלול להפריע לקצב הלב."
+    },
+    "k_binder": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "האשלגן תקין."
+    },
+    "dialysis": {
+      "grade": "unneeded",
+      "response": "הנפרולוג: \"בשביל מה?\"",
+      "why": "הכליות עובדות."
+    },
+    "blood_transfusion": {
+      "grade": "harmful",
+      "response": "בנק הדם מסרב להנפיק בלי סיבה.",
+      "why": "אין צורך בדם, ולעירוי יש סיכונים."
+    },
+    "gastroscopy": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין בעיה בקיבה."
+    },
+    "paper_bag": {
+      "grade": "harmful",
+      "response": "\"אני לא מצליחה לנשום ככה.\"",
+      "why": "שקית מורידה חמצן ולא מטפלת בכלום."
+    },
+    "antibiotics": {
+      "grade": "critical",
+      "response": "האחות בוחרת אנטיביוטיקה שאינה ממשפחת הפניצילין. \"תסיימי את כל הטיפול.\"",
+      "effect": "stabilize",
+      "requires": [
+        "ask:allergies"
+      ],
+      "ifMissing": {
+        "ask:allergies": {
+          "blocked": true,
+          "response": "הרוקח: \"לא רשום לי כלום על אלרגיות. שאלתם אותה?\""
+        }
+      }
+    },
+    "drink_water": {
+      "grade": "helpful",
+      "response": "\"בסדר, אשתה.\""
+    },
+    "paracetamol": {
+      "grade": "helpful",
+      "response": "הצריבה והלחץ נרגעים קצת."
+    },
+    "nsaid": {
+      "grade": "optional",
+      "response": "הכאב נרגע."
+    },
+    "fluids": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "היא יכולה לשתות."
+    },
+    "iv_line": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין צורך."
+    },
+    "monitor": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "היא יציבה."
+    },
+    "food": {
+      "grade": "optional",
+      "response": "\"לא, תודה.\""
+    },
+    "morphine": {
+      "grade": "harmful",
+      "response": "היא מטושטשת ומקיאה.",
+      "why": "כאב קל. אין שום הצדקה לתרופה כזאת."
+    },
+    "benzo": {
+      "grade": "harmful",
+      "response": "היא נרדמת.",
+      "why": "אין צורך, והיא צריכה לנהוג."
+    },
+    "oxygen": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הריווי 99%."
+    },
+    "steroids": {
+      "grade": "harmful",
+      "response": "המצב מחמיר.",
+      "why": "מדכאים את מערכת החיסון באמצע זיהום."
+    }
+  },
+  "dischargeRequires": {
+    "tests": [
+      "urine"
+    ],
+    "recommended": [
+      "pregnancy",
+      "urine_culture"
+    ],
+    "anyTreatment": [
+      "antibiotics"
+    ],
+    "ifMissingTests": "שחררתם אותה בלי בדיקת שתן.",
+    "ifMissingTreatment": "שחררתם אותה בלי אנטיביוטיקה. אחרי יומיים היא חוזרת עם חום וכאב בגב: הזיהום עלה לכליה."
+  },
+  "timeline": [
+    {
+      "id": "leaving",
+      "afterMinutes": 12,
+      "unlessDone": [
+        "antibiotics"
+      ],
+      "message": "נטע: \"אני חייבת ללכת. יש לי כדורים מחברה, אקח אותם.\""
+    }
+  ],
+  "diagnosis": {
+    "correct": "cystitis",
+    "options": [
+      "דלקת בשלפוחית השתן",
+      "דלקת בכליה (פיילונפריטיס)",
+      "אבן בכליה",
+      "זיהום במגע מיני",
+      "דלקת התוספתן"
+    ],
+    "disposition": "discharge"
+  },
+  "debrief": {
+    "mustDo": [
+      {
+        "action": "test:urine",
+        "why": "תאים לבנים וניטריטים מעידים על זיהום חיידקי."
+      },
+      {
+        "action": "ask:allergies",
+        "why": "היא אלרגית לפניצילין."
+      },
+      {
+        "action": "ask:fever",
+        "why": "בלי חום ובלי כאב בגב: הזיהום כנראה רק בשלפוחית."
+      },
+      {
+        "action": "treat:antibiotics",
+        "why": "זיהום חיידקי."
+      }
+    ],
+    "mustAvoid": [
+      "steroids",
+      "morphine"
+    ],
+    "teachingPoints": [
+      "החיידק השכיח הוא E. coli שמגיע מהמעי ועולה דרך השופכה. אצל נשים השופכה קצרה.",
+      "צריבה ותכיפות בלי חום: דלקת בשלפוחית. חום וכאב בגב: חשד לדלקת בכליה.",
+      "לפני כל אנטיביוטיקה שואלים על אלרגיה.",
+      "לא לוקחים אנטיביוטיקה של מישהו אחר.",
+      "מניעה: לשתות הרבה ולא להתאפק."
+    ],
+    "curriculumLinks": [
+      "זיהומים בדרכי השתן",
+      "מבנה מערכת השתן",
+      "בדיקת שתן ותרבית"
+    ]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a 26 year old female yoga instructor, sporty clothes, yoga mat beside her, sitting in an emergency room looking at her watch impatiently. Soft hospital light. No text.",
+    "imageStates": {
+      "worse": "same woman standing up with her bag, about to leave",
+      "better": "same woman smiling, holding a prescription"
+    },
+    "voice": "אישה בת 26, מהירה וחסרת סבלנות.",
+    "voiceLines": [
+      "אפשר פשוט מרשם?",
+      "יש לי שיעור בעוד שעה."
+    ]
+  }
+}

@@ -202,6 +202,15 @@
     },
     "dialysis": {
       "answer": "מה זה."
+    },
+    "periods": {
+      "answer": "מה... אני בן."
+    },
+    "pregnancy": {
+      "answer": "(צוחק) לא..."
+    },
+    "diet": {
+      "answer": "ספרתי פחמימות... היום שכחתי לאכול."
     }
   },
   "recovery": {
@@ -401,6 +410,11 @@
       "grade": "unneeded",
       "response": "ניתן. אין תועלת.",
       "why": "האשלגן תקין."
+    },
+    "drink_water": {
+      "grade": "harmful",
+      "response": "משתנקים ומשתעלים.",
+      "why": "כשהוא מבולבל הוא עלול להשתנק. ומים לא מעלים סוכר."
     }
   },
   "timeline": [

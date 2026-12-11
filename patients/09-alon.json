@@ -1,0 +1,507 @@
+{
+  "id": "alon",
+  "name": "אלון מזרחי",
+  "age": 41,
+  "sex": "male",
+  "headline": "\"תעשו משהו, זה הורג אותי!\"",
+  "hiddenDiagnosis": "אבן של 4 מ\"מ בשופכן הימני",
+  "arrivalMinute": 24,
+  "trueUrgency": 3,
+  "triage": {
+    "complaint": "כאב חזק בגב",
+    "nurseNote": "צועק מכאב, לא מסוגל לשבת. אשתו אומרת שהוא אף פעם לא ככה."
+  },
+  "vitals": {
+    "hr": 108,
+    "bp": "148/90",
+    "rr": 22,
+    "spo2": 98,
+    "temp": 36.8
+  },
+  "weightKg": 88,
+  "persona": {
+    "character": "נהג משאית גדול וקשוח שכרגע בוכה מכאב. דרמטי, ואחרי משכך כאבים מתבדח.",
+    "speech": "צעקות וקללות מרוככות. \"אמאל'ה!\"",
+    "secret": "כמעט לא שותה בנסיעות כדי לא לעצור לשירותים.",
+    "arc": "מצעקות לבדיחות: \"ילדתי אבן. תנו לה שם.\""
+  },
+  "companion": {
+    "name": "מירב",
+    "role": "אשתו",
+    "character": "רגועה ומעשית, עונה במקומו כשהוא צועק."
+  },
+  "openingLine": "אמאל'ה, הגב! תעשו משהו, זה הורג אותי!",
+  "history": {
+    "what_happened": {
+      "answer": "נהגתי ופתאום סכין בגב. עצרתי בצד הכביש."
+    },
+    "onset": {
+      "answer": "לפני שעה. בום, בבת אחת.",
+      "key": true
+    },
+    "last_normal": {
+      "answer": "בבוקר הייתי מלך."
+    },
+    "activity": {
+      "answer": "נהגתי. ישבתי."
+    },
+    "pain_location": {
+      "answer": "בגב, בצד ימין, מתחת לצלעות.",
+      "key": true
+    },
+    "pain_character": {
+      "answer": "בא בגלים! עולה, עולה, קצת נרגע, ושוב.",
+      "key": true
+    },
+    "pain_radiation": {
+      "answer": "יורד קדימה, עד המפשעה.",
+      "key": true
+    },
+    "pain_severity": {
+      "answer": "עשרים! טוב, עשר.",
+      "key": true
+    },
+    "pain_modifiers": {
+      "answer": "שום תנוחה לא עוזרת. אני לא מסוגל לשבת.",
+      "key": true
+    },
+    "time_course": {
+      "answer": "גלים. כל כמה דקות."
+    },
+    "associated": {
+      "answer": "בחילה, והשתן יצא בצבע מוזר."
+    },
+    "breath": {
+      "answer": "נושם. צועק, אז נושם."
+    },
+    "nausea": {
+      "answer": "כן, הקאתי פעם אחת בדרך.",
+      "key": true
+    },
+    "sweating": {
+      "answer": "נוטף."
+    },
+    "palpitations": {
+      "answer": "הלב רץ מהכאב."
+    },
+    "dizziness": {
+      "answer": "לא."
+    },
+    "weakness": {
+      "answer": "לא, הרגליים עובדות."
+    },
+    "tingling": {
+      "answer": "לא."
+    },
+    "speech_vision": {
+      "answer": "לא."
+    },
+    "headache": {
+      "answer": "לא, רק הגב."
+    },
+    "fever": {
+      "answer": "לא, אין חום.",
+      "key": true
+    },
+    "previous": {
+      "answer": "לא, פעם ראשונה, ושתהיה אחרונה.",
+      "key": true
+    },
+    "diseases": {
+      "answer": "קצת לחץ דם גבוה."
+    },
+    "medications": {
+      "answer": "כדור ללחץ דם."
+    },
+    "adherence": {
+      "answer": "רוב הימים."
+    },
+    "otc_drugs": {
+      "answer": "לקחתי אקמול בדרך. כלום."
+    },
+    "allergies": {
+      "answer": "לא."
+    },
+    "smoking": {
+      "answer": "חצי קופסה."
+    },
+    "alcohol": {
+      "answer": "בירה בשבת."
+    },
+    "drugs": {
+      "answer": "לא."
+    },
+    "caffeine": {
+      "answer": "קפה שחור, הרבה."
+    },
+    "food": {
+      "answer": "בורקס מתחנת דלק."
+    },
+    "exposure": {
+      "answer": "לא."
+    },
+    "skin_itch": {
+      "answer": "לא."
+    },
+    "stool": {
+      "answer": "רגילה."
+    },
+    "urine": {
+      "answer": "הבוקר היה אדמדם. ויש לי דחף ללכת.",
+      "key": true
+    },
+    "dialysis": {
+      "answer": "לא, חס וחלילה."
+    },
+    "insulin_dose": {
+      "answer": "אין לי סוכרת."
+    },
+    "exercise": {
+      "answer": "מהמשאית לכיסא."
+    },
+    "family": {
+      "answer": "לאבא שלי היו אבנים בכליות.",
+      "key": true,
+      "companionAdds": "אבא שלו עבר את זה פעמיים."
+    },
+    "stress": {
+      "answer": "יש לי משאית חונה בשוליים."
+    },
+    "legs_travel": {
+      "answer": "נוהג כל היום, אבל הרגליים בסדר."
+    },
+    "surgery_bleeding": {
+      "answer": "לא."
+    },
+    "weight": {
+      "answer": "שמונים ושמונה, בערך."
+    },
+    "orientation": {
+      "answer": "אלון! מיון! תנו משהו!"
+    },
+    "worry": {
+      "answer": "שזה משהו שמתפוצץ בפנים."
+    },
+    "reassure": {
+      "answer": "לדבר יפה. עם משהו לכאב.",
+      "effect": "calm"
+    },
+    "private_talk": {
+      "answer": "תגידו, זה קשור לזה שאני כמעט לא שותה בדרך?"
+    },
+    "periods": {
+      "answer": "נראה לך?"
+    },
+    "pregnancy": {
+      "answer": "אם זה לידה, אני מבין עכשיו את אשתי."
+    },
+    "diet": {
+      "answer": "כמעט לא שותה מים, שלא אצטרך לעצור. והרבה אוכל מלוח.",
+      "key": true,
+      "companionAdds": "ליטר ביום הוא לא שותה. באוגוסט."
+    }
+  },
+  "exam": {
+    "general": "מתפתל, הולך הלוך וחזור, לא מוצא תנוחה. מיוזע.",
+    "head": "ללא ממצא.",
+    "eyes": "ללא ממצא.",
+    "mouth": "ריריות יבשות.",
+    "neck": "ללא ממצא.",
+    "chest": "דופק מהיר וסדיר. ריאות נקיות.",
+    "abdomen": "רכה. אין רגישות בצד ימין תחתון, אין סימני תוספתן.",
+    "back": "רגישות חזקה בטפיחה על אזור הכליה הימנית.",
+    "arms": "ללא ממצא.",
+    "legs": "דופק טוב בשתי כפות הרגליים.",
+    "skin": "חיוור ומיוזע. אין פריחה.",
+    "neuro": "תקין, צלול (ורועש).",
+    "rectal": "ללא ממצא.",
+    "belongings": "שלוש פחיות קפה, שקית בורקס, כדורים ללחץ דם. אין בקבוק מים."
+  },
+  "tests": {
+    "urine": {
+      "result": "הרבה כדוריות דם אדומות. גבישי סידן-אוקסלט. אין תאים לבנים ואין ניטריטים."
+    },
+    "ct_abdomen": {
+      "result": "אבן של 4 מ\"מ בשופכן הימני. הכליה הימנית מעט מורחבת."
+    },
+    "us_kidney": {
+      "result": "הרחבה קלה של אגן הכליה מימין (הידרונפרוזיס): משהו חוסם את הניקוז."
+    },
+    "ecg": {
+      "result": "טכיקרדיית סינוס."
+    }
+  },
+  "panels": {
+    "cbc": {
+      "wbc": "10.4",
+      "hb": "15.6",
+      "hct": "46"
+    },
+    "chem": {
+      "creat": "1.1",
+      "ca": "10.1"
+    },
+    "coag": {},
+    "blood_gas": {}
+  },
+  "treatments": {
+    "aspirin": {
+      "grade": "harmful",
+      "response": "השתן נעשה אדום יותר.",
+      "why": "לא מטפל בכאב הזה ומגביר דימום בדרכי השתן."
+    },
+    "p2y12": {
+      "grade": "harmful",
+      "response": "מופיעים שטפי דם קטנים.",
+      "why": "אין אוטם, וזה מגביר דימום."
+    },
+    "heparin": {
+      "grade": "harmful",
+      "response": "מופיע דימום מהאף.",
+      "why": "אין קריש, וזה מגביר דימום."
+    },
+    "thrombolysis": {
+      "grade": "harmful",
+      "response": "הרוקח עוצר אתכם.",
+      "why": "אין קריש, ויש סכנת דימום מסוכן."
+    },
+    "thrombectomy": {
+      "grade": "unneeded",
+      "response": "הנוירולוג: \"למה קראתם לי?\"",
+      "why": "אין אירוע מוחי."
+    },
+    "cath_lab": {
+      "grade": "unneeded",
+      "response": "הקרדיולוג: \"האק\"ג תקין. לא מצנתרים.\"",
+      "why": "אין אוטם."
+    },
+    "defib": {
+      "grade": "harmful",
+      "response": "האחות עוצרת אתכם בצעקה.",
+      "why": "יש דופק וקצב תקין. שוק חשמלי עלול לעצור את הלב."
+    },
+    "nitro": {
+      "grade": "harmful",
+      "response": "סחרחורת, ולחץ הדם יורד.",
+      "why": "אין בעיה בלב, וזה מוריד לחץ דם."
+    },
+    "bp_lower": {
+      "grade": "harmful",
+      "response": "לחץ הדם צונח כשהכאב חולף.",
+      "why": "לחץ הדם גבוה בגלל הכאב. מטפלים בכאב."
+    },
+    "insulin": {
+      "grade": "harmful",
+      "response": "הזעה ובלבול: הסוכר צונח.",
+      "why": "הסוכר תקין. אינסולין יגרום להיפוגליקמיה."
+    },
+    "glucagon": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "glucose_iv": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "הסוכר תקין."
+    },
+    "adrenaline": {
+      "grade": "harmful",
+      "response": "דפיקות לב חזקות ורעד.",
+      "why": "אין אנפילקסיס. הדופק ולחץ הדם קופצים."
+    },
+    "calcium": {
+      "grade": "harmful",
+      "response": "תחושת חום ודפיקות לב.",
+      "why": "אין חוסר בסידן. רוב האבנים עשויות סידן, ועודף סידן לא יעזור. סידן לווריד גם עלול להפריע לקצב הלב."
+    },
+    "k_binder": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "האשלגן תקין."
+    },
+    "dialysis": {
+      "grade": "unneeded",
+      "response": "הנפרולוג: \"בשביל מה?\"",
+      "why": "הכליות עובדות."
+    },
+    "blood_transfusion": {
+      "grade": "harmful",
+      "response": "בנק הדם מסרב להנפיק בלי סיבה.",
+      "why": "אין צורך בדם, ולעירוי יש סיכונים."
+    },
+    "gastroscopy": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין בעיה בקיבה."
+    },
+    "paper_bag": {
+      "grade": "harmful",
+      "response": "\"אני לא מצליח לנשום ככה.\"",
+      "why": "שקית מורידה חמצן ולא מטפלת בכלום."
+    },
+    "nsaid": {
+      "grade": "critical",
+      "response": "אחרי רבע שעה: \"וואו. אתה מלאך. מה זה היה?\"",
+      "vitals": {
+        "hr": 86,
+        "bp": "134/82",
+        "rr": 16
+      },
+      "effect": "stabilize"
+    },
+    "morphine": {
+      "grade": "helpful",
+      "response": "הכאב נרגע והוא ישנוני.",
+      "vitals": {
+        "hr": 88,
+        "bp": "130/80"
+      },
+      "effect": "stabilize"
+    },
+    "paracetamol": {
+      "grade": "optional",
+      "response": "עוזר רק קצת."
+    },
+    "iv_line": {
+      "grade": "helpful",
+      "response": "נפתח עירוי."
+    },
+    "fluids": {
+      "grade": "optional",
+      "response": "ניתנו נוזלים. הוא מיובש פחות."
+    },
+    "drink_water": {
+      "grade": "helpful",
+      "response": "\"טוב, טוב. אשתה.\""
+    },
+    "monitor": {
+      "grade": "optional",
+      "response": "דופק מהיר מהכאב."
+    },
+    "antibiotics": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "אין חום ואין סימני זיהום."
+    },
+    "food": {
+      "grade": "unneeded",
+      "response": "הוא מקיא.",
+      "why": "הוא בבחילה."
+    },
+    "benzo": {
+      "grade": "unneeded",
+      "response": "ניתן. אין תועלת.",
+      "why": "לא משכך כאב."
+    },
+    "calm_breathing": {
+      "grade": "unneeded",
+      "response": "\"אל תגיד לי לנשום!\"",
+      "why": "זה לא חרדה. כואב לו באמת."
+    }
+  },
+  "dischargeRequires": {
+    "tests": [
+      "urine"
+    ],
+    "recommended": [
+      "chem"
+    ],
+    "anyTreatment": [
+      "nsaid",
+      "morphine"
+    ],
+    "ifMissingTests": "שחררתם אותו בלי בדיקת שתן.",
+    "ifMissingTreatment": "שחררתם אותו עם הכאב. הוא חוזר אחרי עשר דקות, צועק."
+  },
+  "timeline": [
+    {
+      "id": "wave",
+      "afterMinutes": 4,
+      "unlessDone": [
+        "nsaid",
+        "morphine"
+      ],
+      "message": "גל נוסף: אלון צועק כל כך חזק שמטופלים מחדרים אחרים באים לראות.",
+      "vitals": {
+        "hr": 122,
+        "bp": "162/96"
+      }
+    },
+    {
+      "id": "vomit",
+      "afterMinutes": 9,
+      "unlessDone": [
+        "nsaid",
+        "morphine"
+      ],
+      "message": "אלון מקיא מכאב. מירב: \"אתם מתכוונים לתת לו משהו?\""
+    }
+  ],
+  "diagnosis": {
+    "correct": "kidney_stone",
+    "options": [
+      "אבן בכליה",
+      "דלקת התוספתן",
+      "דלקת בכליה (פיילונפריטיס)",
+      "פריצת דיסק",
+      "אוטם שריר הלב"
+    ],
+    "disposition": "discharge",
+    "alsoAccept": [
+      "observation"
+    ]
+  },
+  "debrief": {
+    "mustDo": [
+      {
+        "action": "treat:nsaid",
+        "alternative": "treat:morphine",
+        "withinMinutes": 6,
+        "why": "קודם כול מטפלים בכאב."
+      },
+      {
+        "action": "test:urine",
+        "why": "דם וגבישים בשתן."
+      },
+      {
+        "action": "test:ct_abdomen",
+        "alternative": "test:us_kidney",
+        "why": "רואים את האבן או את החסימה."
+      },
+      {
+        "action": "ask:diet",
+        "why": "מעט שתייה מרכזת את השתן ויוצרת גבישים."
+      }
+    ],
+    "mustAvoid": [
+      "bp_lower",
+      "aspirin"
+    ],
+    "teachingPoints": [
+      "כשהשתן מרוכז, מלחים כמו סידן-אוקסלט שוקעים ונוצרת אבן.",
+      "כאב בגלים מהגב למפשעה ודם בשתן: אופייני לאבן.",
+      "אבן קטנה (עד כ-5 מ\"מ) לרוב יוצאת לבד: משככי כאבים, שתייה ומעקב.",
+      "אבן עם חום היא מצב חירום.",
+      "CT בלי חומר ניגוד הוא הבדיקה המדויקת לאבנים."
+    ],
+    "curriculumLinks": [
+      "אבני כליה",
+      "יצירת השתן",
+      "הדמיה: CT ואולטרסאונד"
+    ]
+  },
+  "media": {
+    "imagePrompt": "Photorealistic portrait of a large 41 year old male truck driver, stubble, bent over in pain holding his right lower back in an emergency room. Soft hospital light. No text.",
+    "imageStates": {
+      "worse": "same man, grimacing, kneeling by the bed",
+      "better": "same man lying relaxed, grinning"
+    },
+    "voice": "גבר בן 41, קול עמוק וצועק, נרגע אחרי משכך כאבים.",
+    "voiceLines": [
+      "אמאל'ה, הגב!",
+      "תעשו משהו!",
+      "ילדתי אבן. תנו לה שם."
+    ]
+  }
+}
