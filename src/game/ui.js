@@ -493,7 +493,7 @@
     const time = h("span", { class: "t" }, clockAt(e.t));
     let li;
     switch (e.type) {
-      case "q": li = h("li", { class: "q" }, e.text, time); break;
+      case "q": li = h("li", { class: `q${e.via === "bank" ? " via-bank" : ""}` }, e.via === "bank" ? h("span", { class: "from" }, "מהרשימה") : null, e.text, time); break;
       case "a":
         if (e.who === "companion") {
           const img = d.media.companionImage ? IMG(d.media.companionImage) : "";
@@ -527,7 +527,9 @@
       case "nurse": li = h("li", { class: "nurse-say" }, h("span", { class: "av" }, game.nurse.name[0]), h("div", {}, h("b", {}, `${game.nurse.name}: `), e.text)); break;
       case "unsure": {
         const opts = h("div", { class: "opts" });
-        for (const o of e.options) opts.append(h("button", { class: "btn", type: "button", disabled: e.resolved ? true : null, onclick: () => { e.resolved = true; [...opts.children].forEach(b => b.disabled = true); act(o.kind, o.id); } }, o.label));
+        for (const o of e.options) opts.append(o.kind === "bank"
+          ? h("button", { class: "btn bankopt", type: "button", onclick: bankModal }, o.label)
+          : h("button", { class: "btn", type: "button", disabled: e.resolved ? true : null, onclick: () => { e.resolved = true; [...opts.children].forEach(b => b.disabled = true); act(o.kind, o.id); } }, o.label));
         li = h("li", { class: "unsure" }, e.text, opts);
         break;
       }
@@ -565,7 +567,11 @@
   function renderTools() {
     const pid = view, p = P(pid), tools = $("tools");
     tools.textContent = "";
-    if (mode === "exam") {
+    if (mode === "ask") {
+      tools.append(h("div", { class: "hint inline" }, "לא בטוחים איך לנסח?"),
+        h("button", { type: "button", id: "bankBtn", class: `chip bank${S().bankNudge ? " nudge" : ""}`, onclick: bankModal, disabled: p.closed || p.away ? true : null },
+          h("span", { html: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12M4 8h12M4 12h8M4 16h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' }), game.questionBank.title));
+    } else if (mode === "exam") {
       tools.append(h("div", { class: "hint" }, "לוחצים על אזור בגוף שבתמונה. בדיקות נוספות:"));
       const onBody = new Set(Object.keys((Dt(pid).media || {}).hotspots || {}));
       for (const [id, e] of Object.entries(catalog.exams)) {
@@ -591,10 +597,16 @@
   }
 
   // ---------- פעולות ----------
-  function act(kind, id) {
+  // via: "bank" כשהשאלה נבחרה מבנק השאלות, אחרת נכתבה לבד. נרשם רק בפעם הראשונה שהשאלה נשאלת.
+  function act(kind, id, via) {
     const pid = view, p = P(pid);
     if (!pid || !(pid in S().patients) || p.closed || p.away) return;
-    if (kind === "ask") Engine.ask(pid, id);
+    if (kind === "ask") {
+      p.via = p.via || {};
+      if (!p.asked[id]) p.via[id] = via === "bank" ? "bank" : "typed";
+      S().missStreak = 0; S().bankNudge = false;
+      Engine.ask(pid, id);
+    }
     if (kind === "exam") Engine.exam(pid, id);
     if (kind === "test") Engine.order(pid, id);
     if (kind === "treat") Engine.treat(pid, id);
@@ -617,8 +629,9 @@
         for (const { text: part, result: r } of many) {
           if (r.status === "ok") act("ask", r.id);
           else if (r.status === "unsure") Engine.note(pid, { type: "unsure", text: `על "${part}": התכוונתם ל...`, options: r.options.map(id => ({ kind: "ask", id, label: labelOf("ask", id) })) });
-          else { S().misses.push({ pid, mode, text: part, t: S().elapsed }); Engine.note(pid, { type: "sys", text: `את החלק "${part}" לא הבנתי. נסו לשאול אותו שוב במילים אחרות.` }); }
+          else askMiss(pid, part, `את החלק "${part}" לא הבנתי. נסו לשאול אותו שוב במילים אחרות, או לבחור מהרשימה.`);
         }
+        renderTools();
         return;
       }
     }
@@ -638,8 +651,32 @@
       Engine.note(pid, { type: "unsure", text: "התכוונתם ל...", options: r.options.map(id => ({ kind: mode, id, label: labelOf(mode, id) })) });
       return;
     }
+    if (mode === "ask") return askMiss(pid, text, "לא הבנתי. נסו לכתוב אחרת, במילה או שתיים, או לבחור מהרשימה.");
     S().misses.push({ pid, mode, text, t: S().elapsed });
     Engine.note(pid, { type: "sys", text: "לא הבנתי. נסו לכתוב אחרת, במילה או שתיים." });
+  }
+
+  // ---------- בנק השאלות: רשימה כללית של כל מה שהמשחק מבין ----------
+  // אחרי "לא הבנתי" מציעים את הבנק; אחרי שתי החמצות ברצף הוא נפתח מעצמו.
+  function askMiss(pid, text, msg) {
+    const s = S();
+    s.misses.push({ pid, mode: "ask", text, t: s.elapsed });
+    s.missStreak = (s.missStreak || 0) + 1; s.bankNudge = true;
+    Engine.note(pid, { type: "unsure", text: msg, bank: true, options: [{ kind: "bank", label: game.questionBank.title }] });
+    renderTools();
+    if (s.missStreak >= 2 && !modalOpen()) setTimeout(() => { if (!modalOpen() && view === pid) bankModal(); }, 700);
+  }
+  function bankModal() {
+    const pid = view; if (!S() || !(pid in S().patients)) return;
+    const p = P(pid), Q = game.questionBank, locked = p.closed || p.away;
+    S().bankNudge = false; renderTools();
+    modal([h("header", {}, h("div", { class: "grow" }, h("h2", {}, Q.title), h("div", { class: "note" }, Q.intro)), h("button", { class: "btn", onclick: closeModals }, "סגירה")),
+      h("div", { class: "body bank" },
+        Q.groups.map(g => h("section", {}, h("h3", {}, g.name),
+          h("div", { class: "bq" }, g.intents.map(id => h("button", { type: "button", class: `chip${p.asked[id] ? " done" : ""}`, disabled: locked ? true : null, title: p.asked[id] ? "כבר נשאל. לחיצה שואלת שוב" : null,
+            onclick: () => { closeModals(); Engine.note(pid, { type: "q", text: intents[id].label, via: "bank" }); act("ask", id, "bank"); } },
+            p.asked[id] ? h("span", { class: "tick", "aria-hidden": "true" }, "✓") : null, intents[id].label))))),
+        h("p", { class: "note" }, Q.note))], { wide: true });
   }
 
   // הצעות תוך כדי הקלדה (בדיקות וטיפולים)
@@ -818,17 +855,27 @@
   }
 
   // ---------- תיק ודוח ----------
+  // כמה שאלות (שונות) נכתבו לבד וכמה נבחרו מבנק השאלות
+  function viaCount(pids) {
+    const c = { typed: 0, bank: 0 };
+    for (const id of pids) { const p = P(id); for (const q of Object.keys(p.asked)) c[(p.via || {})[q] === "bank" ? "bank" : "typed"]++; }
+    return c;
+  }
+  const qn = n => n === 1 ? "שאלה אחת" : `${n} שאלות`;
+  const viaText = c => `${qn(c.typed)} ${c.typed === 1 ? "נכתבה" : "נכתבו"} לבד · ${qn(c.bank)} ${c.bank === 1 ? "נבחרה" : "נבחרו"} מהרשימה של המחשב`;
   function chartSections(pid) {
     const p = P(pid), d = Dt(pid);
     const out = [];
     const qa = p.log.filter(e => e.type === "a" && e.who === "patient" && e.intent);
     const seen = new Set();
     out.push(h("h3", {}, "אנמנזה"));
+    const vc = viaCount([pid]);
+    if (vc.typed + vc.bank) out.push(h("p", { class: "note via-line" }, viaText(vc)));
     const qaRows = qa.filter(e => !seen.has(e.intent) && seen.add(e.intent));
     out.push(qaRows.length ? h("dl", {}, qaRows.flatMap(e => {
       const comp = p.log[p.log.indexOf(e) + 1];
       const extra = comp && comp.type === "a" && comp.who === "companion" ? ` (${d.companion.name}: ${comp.text})` : "";
-      return [h("dt", {}, intents[e.intent].label), h("dd", {}, rt(e.text + extra))];
+      return [h("dt", {}, intents[e.intent].label, (p.via || {})[e.intent] === "bank" ? h("span", { class: "from" }, "מהרשימה") : null), h("dd", {}, rt(e.text + extra))];
     })) : h("p", { class: "note" }, "לא נשאלו שאלות."));
     out.push(h("h3", {}, "בדיקה גופנית"));
     const ex = Object.keys(p.examined);
@@ -878,7 +925,7 @@
           b.harmful.map(a => h("li", {}, verdict(false, a.name), " · ניתן, ועלול להזיק", a.why ? h("div", { class: "note" }, a.why) : null))),
         p.rescued ? [h("h3", {}, "החייאה"), h("p", { class: "note" }, `הסדר שלכם: ${p.rescued.actions.map(x => (game.emergencyActions.find(a => a.id === x) || { name: x }).name).join(" ← ")}. ${p.rescued.failed ? "" : `תוך ${p.rescued.seconds} שניות.`} הסדר הנכון: מוודאים שאין דופק, קוראים לצוות, מתחילים עיסויים, ושוק חשמלי ברגע שהמכשיר מוכן.`)] : null,
         h("h3", {}, "שאלות מפתח"),
-        h("ul", {}, b.keyAsked.map(k => h("li", {}, verdict(k.asked, k.label, false), k.asked ? "" : " · לא נשאל"))),
+        h("ul", {}, b.keyAsked.map(k => h("li", {}, verdict(k.asked, k.label, false), k.asked ? ((p.via || {})[k.id] === "bank" ? " · מהרשימה" : "") : " · לא נשאל"))),
         h("h3", {}, "נקודות ללמידה"),
         h("ul", {}, b.teaching.map(t => h("li", {}, t))),
         h("p", { class: "note" }, "קשור בתוכנית הלימודים: " + b.links.join(", ")));
@@ -886,7 +933,8 @@
     const missN = s.misses.length;
     rep.replaceChildren(h("div", { class: "rep" },
       h("header", {}, h("div", { class: "grow" }, h("h1", {}, s.shift ? "דוח התורנות" : "דוח משמרת"), h("p", {}, `${s.team ? s.team + " · " : ""}${shiftName(s)}${new Date().toLocaleDateString("he-IL")} · ${Math.round(s.elapsed / MIN)} דקות, `, num(`${game.shiftStart}–${clockAt(s.elapsed)}`)),
-          h("p", { class: "credit-line" }, `קרדיט בסוף: ${credit()} מתוך ${game.director.start} · ${s.consults ? `${s.consults} שאלות למנהל המיון` : "בלי שאלות למנהל המיון"}`)),
+          h("p", { class: "credit-line" }, `קרדיט בסוף: ${credit()} מתוך ${game.director.start} · ${s.consults ? `${s.consults} שאלות למנהל המיון` : "בלי שאלות למנהל המיון"}`),
+          h("p", { class: "credit-line" }, `שאלות למטופלים: ${viaText(viaCount(s.order.filter(id => P(id).arrived)))}`)),
         h("button", { class: "btn primary noprint", onclick: () => window.print() }, "שמירה כ-PDF / הדפסה"),
         h("button", { class: "btn noprint", onclick: () => { if (confirm("להתחיל משמרת חדשה? הדוח הזה יימחק מהמחשב.")) { localStorage.removeItem(KEY); location.reload(); } } }, s.shift ? "תורנות חדשה" : "משמרת חדשה")),
       h("p", { class: "disclaimer noprint" }, "כדי לשלוח בוואטסאפ: לוחצים \"שמירה כ-PDF\", ובחלון ההדפסה בוחרים \"שמירה כ-PDF\" במקום מדפסת."),

@@ -65,6 +65,14 @@ for p in patients:
         check([panel], catalog["panels"], f"{n}.panels")
         check(values, [row[0] for row in catalog["panels"].get(panel, [])], f"{n}.panels.{panel}")
 
+# בנק השאלות לתלמיד: כל שאלה מוכרת מופיעה בדיוק בקבוצה אחת
+game = load(root / "data" / "game.json")
+bank = [i for g in game["questionBank"]["groups"] for i in g["intents"]]
+check(bank, intents, "questionBank")
+dups = {i for i in bank if bank.count(i) > 1}
+if dups: errors.append(f"questionBank: שאלות כפולות {sorted(dups)}")
+if set(intents) - set(bank): errors.append(f"questionBank: חסרות {sorted(set(intents) - set(bank))}")
+
 ids = {p["id"] for p in patients}
 for e in events:
     if "patient" in e:

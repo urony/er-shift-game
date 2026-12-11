@@ -255,6 +255,24 @@ table.panel .arrow { font-family: var(--num); }
 .tools .chip .ring { width: 14px; height: 14px; border-radius: 50%; background: conic-gradient(var(--scrub) var(--p, 0%), #D6E2E0 0); }
 .tools .chip.ready .ring { background: var(--scrub); }
 .tools .chip.new { background: var(--scrub); color: #fff; border-color: var(--scrub); }
+/* בנק השאלות */
+.tools .hint.inline { width: auto; }
+.tools .chip.bank { gap: 6px; font-weight: 600; color: var(--scrub-deep); background: var(--paper); border-color: #9CC7C1; padding: 4px 12px; }
+.tools .chip.bank svg { width: 15px; height: 15px; }
+.tools .chip.bank.nudge { background: var(--amber-tint); border-color: #D9A92A; color: #4A3500; animation: nudge 1.6s ease-in-out 3; }
+@keyframes nudge { 50% { box-shadow: 0 0 0 5px rgba(243,193,58,.35); } }
+.log .q .from, .chart .from { display: inline-block; font-size: 11.5px; font-weight: 600; border-radius: 999px; padding: 0 7px; margin-inline-end: 6px; vertical-align: 1px; }
+.log .q .from { background: #DCEDEA; color: #0D3B3F; }
+.from { background: var(--wall); color: var(--ink-2); font-size: 11.5px; border-radius: 999px; padding: 0 7px; margin-inline-start: 6px; font-weight: 600; }
+.log .unsure .bankopt { background: var(--amber-tint); border-color: #D9A92A; color: #4A3500; font-weight: 600; }
+.sheet .bank { gap: 16px; }
+.sheet .bank section h3 { margin: 0 0 8px; font-size: 15px; color: var(--scrub-deep); }
+.sheet .bank .bq { display: flex; flex-wrap: wrap; gap: 7px; }
+.sheet .bank .chip { cursor: pointer; font-size: 15px; padding: 7px 13px; background: var(--paper); border-color: #B9CFCC; }
+.sheet .bank .chip:hover { border-color: var(--scrub); background: var(--scrub-tint); }
+.sheet .bank .chip.done { background: var(--scrub-tint); border-color: #B5D6D1; color: var(--ink-2); }
+.sheet .bank .chip .tick { color: var(--green); font-weight: 700; }
+.sheet .bank .chip:disabled { opacity: .55; cursor: default; }
 
 .cmd { padding: 10px 12px 12px; display: grid; gap: 8px; }
 .modes { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--wall); border-radius: 10px; padding: 3px; gap: 3px; }

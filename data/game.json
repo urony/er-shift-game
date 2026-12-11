@@ -352,6 +352,11 @@
       "text": "בוחרים מה עושים: לשאול, לבדוק, בדיקות או טיפול, וכותבים במילים שלכם. גם שגיאות כתיב בסדר."
     },
     {
+      "el": "#bankBtn",
+      "title": "שאלות שהמחשב מכיר",
+      "text": "לא בטוחים איך לנסח? כאן יש רשימה של כל השאלות שהמשחק מבין, לפי נושאים. לחיצה שואלת. אין הורדת קרדיט, אבל בדוח רואים מה כתבתם לבד."
+    },
+    {
       "el": "#disposeBtn",
       "title": "סיום הטיפול",
       "text": "כשאתם יודעים מה יש לו: אבחנה, לאן הוא עובר ומשפט נימוק. בסוף מקבלים דוח עם משוב."
@@ -398,5 +403,94 @@
       "treatDone": "הטיפולים החשובים כבר ניתנו. אפשר לחשוב על סיום והעברה.",
       "avoidDone": "אין כאן משהו מיוחד שצריך להיזהר ממנו. רק לשאול על אלרגיות לפני כל טיפול."
     }
+  },
+  "questionBank": {
+    "title": "שאלות שהמחשב מכיר",
+    "intro": "רשימה כללית, זהה לכל המטופלים. היא לא אומרת מה חשוב לשאול את המטופל הזה: את זה מחליטים אתם. לחיצה על שאלה שואלת אותה.",
+    "note": "בדוח רואים כמה שאלות נכתבו לבד וכמה נבחרו מהרשימה. אין הורדת קרדיט.",
+    "groups": [
+      {
+        "name": "מה קרה ומתי",
+        "intents": [
+          "what_happened",
+          "onset",
+          "last_normal",
+          "activity",
+          "time_course",
+          "previous",
+          "how_now"
+        ]
+      },
+      {
+        "name": "הכאב",
+        "intents": [
+          "pain_location",
+          "pain_character",
+          "pain_radiation",
+          "pain_severity",
+          "pain_modifiers"
+        ]
+      },
+      {
+        "name": "תסמינים נלווים",
+        "intents": [
+          "associated",
+          "breath",
+          "nausea",
+          "sweating",
+          "palpitations",
+          "dizziness",
+          "weakness",
+          "tingling",
+          "speech_vision",
+          "headache",
+          "fever",
+          "stool",
+          "urine",
+          "skin_itch"
+        ]
+      },
+      {
+        "name": "רקע רפואי",
+        "intents": [
+          "diseases",
+          "medications",
+          "adherence",
+          "otc_drugs",
+          "allergies",
+          "family",
+          "surgery_bleeding",
+          "legs_travel",
+          "weight",
+          "insulin_dose",
+          "dialysis",
+          "periods",
+          "pregnancy"
+        ]
+      },
+      {
+        "name": "הרגלים ואורח חיים",
+        "intents": [
+          "smoking",
+          "alcohol",
+          "drugs",
+          "caffeine",
+          "food",
+          "diet",
+          "exercise",
+          "exposure",
+          "stress"
+        ]
+      },
+      {
+        "name": "שיחה עם המטופל",
+        "intents": [
+          "orientation",
+          "worry",
+          "reassure",
+          "private_talk"
+        ]
+      }
+    ]
   }
 }
