@@ -47,10 +47,13 @@ for p in patients:
 
 for p in patients:
     n = p["id"]
-    for label, have, need in [("שאלות", p["history"], intents), ("אזורי בדיקה", p["exam"], catalog["exams"])]:
+    fixed = {k: v for k, v in intents.items() if not v.get("dynamic")}  # שאלות דינמיות נענות לפי מצב המטופל
+    for label, have, need in [("שאלות", p["history"], fixed), ("אזורי בדיקה", p["exam"], catalog["exams"])]:
         missing = [i for i in need if i not in have]
         if missing:
             errors.append(f"{n}: חסרות {label}: {missing}")
+    if "statusLines" not in p:
+        print(f"הערה: ל{p['name']} עוד אין תשובות 'מה שלומך' לפי מצב (statusLines)")
     for panel, values in p["panels"].items():
         check([panel], catalog["panels"], f"{n}.panels")
         check(values, [row[0] for row in catalog["panels"].get(panel, [])], f"{n}.panels.{panel}")

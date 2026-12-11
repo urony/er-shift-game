@@ -1,0 +1,76 @@
+{
+  "about": "הגדרות המשחק עצמו: סדר המטופלים במשמרת, האחות הבכירה, פעולות החירום וטיפולים שלוקחים את המטופל מהחדר.",
+  "shiftStart": "08:00",
+  "shiftMinutes": 35,
+  "roster": ["shimon"],
+  "rooms": 6,
+  "nurse": {
+    "name": "מרים",
+    "title": "האחות הבכירה",
+    "patients": 3,
+    "hintAfterSeconds": 55,
+    "maxHints": 4,
+    "groups": [
+      {
+        "name": "OPQRST",
+        "about": "על הכאב",
+        "letters": [
+          { "letter": "O", "en": "Onset", "he": "מתי התחיל?", "intents": ["onset"] },
+          { "letter": "P", "en": "Provocation", "he": "מה מחמיר ומה מקל?", "intents": ["pain_modifiers"] },
+          { "letter": "Q", "en": "Quality", "he": "איך מרגיש?", "intents": ["pain_character"] },
+          { "letter": "R", "en": "Radiation", "he": "איפה, ולאן מקרין?", "intents": ["pain_location", "pain_radiation"] },
+          { "letter": "S", "en": "Severity", "he": "כמה חזק, 1–10?", "intents": ["pain_severity"] },
+          { "letter": "T", "en": "Time", "he": "קבוע או בא והולך?", "intents": ["time_course"] }
+        ]
+      },
+      {
+        "name": "SAMPLE",
+        "about": "על ההיסטוריה",
+        "letters": [
+          { "letter": "S", "en": "Symptoms", "he": "מה עוד מרגישים?", "intents": ["associated", "breath", "nausea", "sweating", "dizziness"] },
+          { "letter": "A", "en": "Allergies", "he": "אלרגיות?", "intents": ["allergies"] },
+          { "letter": "M", "en": "Medications", "he": "אילו תרופות?", "intents": ["medications", "otc_drugs"] },
+          { "letter": "P", "en": "Past history", "he": "מחלות רקע?", "intents": ["diseases", "previous"] },
+          { "letter": "L", "en": "Last meal", "he": "מתי אכל ושתה?", "intents": ["food"] },
+          { "letter": "E", "en": "Events", "he": "מה קרה לפני?", "intents": ["activity"] }
+        ]
+      },
+      {
+        "name": "ועוד",
+        "about": "",
+        "letters": [
+          { "letter": "+", "en": "Family", "he": "מחלות במשפחה?", "intents": ["family"] }
+        ]
+      }
+    ],
+    "hintText": {
+      "onset": "שאלתם מתי בדיוק זה התחיל?",
+      "pain_modifiers": "מה מחמיר את הכאב ומה מקל עליו?",
+      "pain_character": "תבקשו שיתאר את הכאב: לוחץ, שורף, דוקר?",
+      "pain_location": "איפה בדיוק כואב, והאם זה מקרין לאנשהו?",
+      "pain_severity": "כמה חזק הכאב, מ-1 עד 10?",
+      "time_course": "הכאב קבוע, או שהוא בא והולך?",
+      "associated": "יש עוד תסמינים חוץ מהכאב?",
+      "allergies": "שאלתם על אלרגיות? לפני שנותנים משהו, תמיד.",
+      "medications": "אילו תרופות הוא לוקח? גם בלי מרשם.",
+      "diseases": "יש לו מחלות רקע?",
+      "food": "מתי הוא אכל ושתה לאחרונה?",
+      "activity": "מה הוא עשה כשזה התחיל?",
+      "family": "ומה עם המשפחה? מחלות לב, סוכרת?"
+    }
+  },
+  "emergencyActions": [
+    { "id": "check_pulse", "name": "בדיקת דופק ונשימה" },
+    { "id": "call_team", "name": "קריאה לצוות החייאה" },
+    { "id": "cpr", "name": "עיסויי חזה" },
+    { "id": "defib", "name": "שוק חשמלי (דפיברילציה)" },
+    { "id": "oxygen", "name": "חמצן במסכה" },
+    { "id": "adrenaline", "name": "אדרנלין לשריר" },
+    { "id": "glucose_iv", "name": "גלוקוז לווריד" },
+    { "id": "inhaler", "name": "משאף להרחבת סימפונות" }
+  ],
+  "awayTreatments": {
+    "cath_lab": "בחדר הצנתורים",
+    "thrombectomy": "בחדר הצנתורים (מוח)"
+  }
+}

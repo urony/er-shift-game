@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>חדר מיון</title>
+<style>/*FONTS*/</style>
+<style>/*CSS*/</style>
+</head>
+<body>
+
+<section id="start" aria-labelledby="startTitle">
+  <div class="hero" aria-hidden="true"><img id="startImg" alt=""><canvas id="startEcg"></canvas></div>
+  <div class="intro">
+    <h1 id="startTitle">חדר מיון</h1>
+    <p class="sub">משמרת בוקר. אתם הצוות.</p>
+    <p>מטופלים יגיעו בזה אחר זה. תשאלו אותם, תבדקו, תזמינו בדיקות ותטפלו. השעון רץ, ובזמן שאתם בחדר אחד, משהו יכול לקרות בחדר אחר.</p>
+    <ol class="steps">
+      <li>קובעים דחיפות לכל מטופל שמגיע.</li>
+      <li>שואלים במילים שלכם, בודקים בלחיצה על הגוף.</li>
+      <li>בדיקות לוקחות זמן. התוצאה תגיע עם צליל.</li>
+      <li>מסכמים: אבחנה, לאן הוא עובר, ומשפט נימוק.</li>
+    </ol>
+    <label>שם הצוות (לדוח בסוף)<input id="teamName" maxlength="40" autocomplete="off" placeholder="למשל: צוות ב׳"></label>
+    <div class="row">
+      <button class="btn big primary" id="startBtn">התחלת משמרת</button>
+      <button class="btn big ghost" id="resumeBtn" hidden>המשך המשמרת השמורה</button>
+    </div>
+    <p class="fine">זו סימולציה ללמידה. הזמנים בה מקוצרים, ומה שלוקח ימים (תרבית, ברזל) מופיע בסיכום. אין להשתמש בה כהנחיה רפואית.</p>
+  </div>
+</section>
+
+<header id="bar" hidden>
+  <div class="brand"><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M0 10h8l2-5 3 11 3-14 3 8h15" fill="none" stroke="#145459" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>חדר מיון</div>
+  <nav id="nav" aria-label="חדרים"></nav>
+  <div class="clock" title="שעון המשמרת"><b id="clock">08:00</b><span id="clockSub">משמרת בוקר</span></div>
+  <div class="tools">
+    <button class="btn ghost" id="pauseBtn" title="עצירת המשמרת"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>עצירה</button>
+    <button class="btn ghost" id="soundBtn" aria-pressed="true" title="צלילים"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path id="waves" d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.5 6.5 0 0 1 0 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>צליל</span></button>
+    <button class="btn" id="endBtn">תמה המשמרת</button>
+  </div>
+</header>
+
+<main id="map" class="screen" hidden>
+  <div class="floor">
+    <h2>מפת המיון</h2>
+    <p class="lede" id="mapLede">לוחצים על חדר כדי להיכנס.</p>
+    <div class="plan" id="plan"></div>
+    <div class="ambulance"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 17V8h12v9M14 11h5l4 4v2h-9" fill="none" stroke="#3E4E56" stroke-width="1.6"/><circle cx="7" cy="18.5" r="2" fill="#3E4E56"/><circle cx="18" cy="18.5" r="2" fill="#3E4E56"/><path d="M8 10.5v4M6 12.5h4" stroke="#C3283A" stroke-width="1.8"/></svg>כניסת אמבולנסים ועמדת טריאז׳</div>
+  </div>
+  <aside>
+    <h3>פתק הצוות</h3>
+    <p>מה גיליתם, מה מחכה, מה לא לשכוח. המשחק לא מסכם בשבילכם.</p>
+    <textarea id="notes" aria-label="פתק הצוות"></textarea>
+  </aside>
+</main>
+
+<main id="room" class="screen" hidden>
+  <div class="scene" id="scene">
+    <div class="stage" id="stage">
+      <img id="ptImg" alt="">
+      <img id="ptImg2" class="next" alt="" aria-hidden="true">
+      <div class="hotspots" id="hotspots" hidden></div>
+    </div>
+    <div class="shade"></div>
+    <div class="monitor" id="monitor">
+      <div class="scr" id="monScr">
+        <div class="wave"><canvas id="monCanvas" aria-label="עקומות המוניטור"></canvas></div>
+        <div class="nums" id="monNums">
+          <div class="num hr" id="nHr"><small>HR</small><b>--</b><span class="heart" id="heart"></span></div>
+          <div class="num sp" id="nSp"><small>SpO2 %</small><b>--</b></div>
+          <div class="num bp" id="nBp"><small>NIBP mmHg</small><b>--/--</b><i></i></div>
+          <div class="num rr" id="nRr"><small>RESP</small><b>--</b></div>
+        </div>
+      </div>
+      <div class="offmsg" id="monOff" hidden></div>
+      <div class="foot" id="monFoot">
+        <span id="monTemp">T --</span>
+        <span class="grow"></span>
+        <span class="alarmtxt" id="alarmTxt" hidden></span>
+        <button class="btn" id="silenceBtn" hidden>השתקה</button>
+        <button class="btn" id="nibpBtn">מדידת לחץ דם</button>
+      </div>
+    </div>
+    <div class="band" id="band">
+      <button class="clip" id="bandClip" title="שינוי דחיפות"></button>
+      <div class="txt"><b id="bandName"></b><span id="bandSub"></span></div>
+      <div class="stripes" aria-hidden="true"></div>
+    </div>
+    <div class="awaybox" id="awayBox" hidden></div>
+    <div class="closedbox" id="closedBox" hidden></div>
+  </div>
+  <aside class="chart" aria-label="תיק המטופל">
+    <div>
+      <div class="chart-head"><h2 id="chartTitle"></h2><span class="grow"></span><button class="btn" id="fileBtn">התיק המלא</button></div>
+      <div class="nurse" id="nurse" hidden></div>
+    </div>
+    <ol class="log" id="log" aria-live="polite"></ol>
+    <div class="tools" id="tools"></div>
+    <div>
+      <form class="cmd" id="cmd" autocomplete="off">
+        <div class="modes" role="group" aria-label="מה עושים" id="modes"></div>
+        <div class="inputrow"><input id="text" aria-label="הקלדה"><button class="btn primary">שליחה</button><ul class="sugg" id="sugg" role="listbox" hidden></ul></div>
+      </form>
+      <div class="chart-foot"><button class="btn" id="disposeBtn">סיום טיפול והעברה</button></div>
+    </div>
+  </aside>
+</main>
+
+<section id="report" class="screen" hidden></section>
+<div id="toasts" aria-live="polite"></div>
+<div id="layer"></div>
+<div id="emergency" hidden></div>
+<div id="pause" hidden>
+  <h2>המשמרת בעצירה</h2>
+  <p>השעון עומד. אפשר לדבר בצוות, או לחכות לרופא הבכיר.</p>
+  <button class="btn big" id="resumeShift">המשך משמרת</button>
+</div>
+
+<script>/*DATA*/</script>
+<script>/*IMAGES*/</script>
+<script>/*MATCHER*/</script>
+<script>/*AUDIO*/</script>
+<script>/*MONITOR*/</script>
+<script>/*ENGINE*/</script>
+<script>/*UI*/</script>
+</body>
+</html>

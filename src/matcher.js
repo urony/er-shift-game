@@ -93,6 +93,22 @@
     return options.length ? { status: "unsure", options } : { status: "none", options: [] };
   }
 
-  const api = { match, clean, sound };
+  // הצעות תוך כדי הקלדה: עד n פריטים, גם לפי התחלת מילה
+  function rank(text, items, n = 4) {
+    const input = tokens(text);
+    if (!input.length) return [];
+    const last = input[input.length - 1];
+    return items.map(it => {
+      let score = Math.max(...it.phrases.map(p => {
+        const t = tokens(p);
+        let s = phraseScore(input, t);
+        if (last.length >= 2 && t.some(w => w.startsWith(last))) s = Math.max(s, 0.6 + Math.min(last.length, 6) * 0.05);
+        return s;
+      }));
+      return { id: it.id, score };
+    }).filter(r => r.score >= 0.55).sort((a, b) => b.score - a.score).slice(0, n);
+  }
+
+  const api = { match, rank, clean, sound };
   if (typeof module !== "undefined") module.exports = api; else root.Matcher = api;
 })(this);

@@ -485,7 +485,50 @@
       "תשמעו, אני בסדר. זה צרבת.",
       "הרצף מגיע בארבע, כן?",
       "תגידו לי את האמת. זה כמו אבא שלי?"
-    ]
+    ],
+    "images": {
+      "start": "shimon-start",
+      "worse": "shimon-worse",
+      "crash": "shimon-worse",
+      "arrest": "shimon-arrest",
+      "postArrest": "shimon-worse",
+      "better": "shimon-better"
+    },
+    "companionImage": "eti",
+    "hotspots": {
+      "head": [
+        68,
+        20
+      ],
+      "eyes": [
+        66.2,
+        26
+      ],
+      "mouth": [
+        66.2,
+        30.5
+      ],
+      "neck": [
+        64.6,
+        35
+      ],
+      "chest": [
+        63,
+        43
+      ],
+      "abdomen": [
+        58,
+        54
+      ],
+      "arms": [
+        70,
+        62
+      ],
+      "legs": [
+        34,
+        64
+      ]
+    }
   },
   "panels": {
     "cbc": {
@@ -506,5 +549,23 @@
       "po2": "82",
       "lactate": "2.3"
     }
+  },
+  "statusLines": {
+    "start": "בסדר, בסדר. עדיין לוחץ לי פה. מתי אני זז?",
+    "worse": "(נושם מהר) זה לא עובר... זה נהיה יותר כבד. משהו לא טוב.",
+    "crash": "הכל מסתובב... אני לא מרגיש טוב בכלל.",
+    "postArrest": "מה... מה קרה? למה כולם עליי?",
+    "better": "הלחץ ירד. אני נושם שוב. תודה, נשמה."
+  },
+  "betterVitals": {
+    "hr": 68,
+    "bp": "122/76",
+    "rr": 16,
+    "spo2": 97,
+    "temp": 36.8
+  },
+  "monitor": {
+    "st": 0.28,
+    "stAfter": 0.06
   }
 }
