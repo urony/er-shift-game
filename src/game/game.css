@@ -86,7 +86,7 @@ body.ended #bar .tools, body.ended #toasts { display: none; }
 @keyframes blink { 50% { opacity: .35; } }
 
 /* ---------- מפת המיון ---------- */
-#map { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; }
+#map { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 #map .floor { position: relative; padding: 28px 32px; overflow: auto; }
 #map h2 { margin: 0 0 4px; font-size: 22px; }
 #map .lede { margin: 0 0 18px; color: var(--ink-2); }
@@ -111,10 +111,6 @@ body.ended #bar .tools, body.ended #toasts { display: none; }
 .tri-red { background: var(--red); } .tri-yellow { background: var(--amber); } .tri-green { background: var(--green); } .tri-none { background: #fff; border: 1.5px dashed #8AA; }
 .ambulance { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--ink-2); font-size: 14px; }
 .ambulance svg { width: 26px; height: 26px; }
-#map aside { background: var(--paper); border-inline-start: 1px solid var(--rule); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-#map aside h3 { margin: 0; font-size: 16px; }
-#map aside p { margin: 0; font-size: 13px; color: var(--ink-2); }
-#map aside textarea { flex: 1; min-height: 160px; resize: none; border: 1px solid var(--rule); border-radius: var(--r-s); padding: 10px; line-height: 1.6; background: repeating-linear-gradient(transparent 0 23px, #E3ECEA 23px 24px); background-attachment: local; }
 
 /* ---------- חדר ---------- */
 #room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 34vw); }

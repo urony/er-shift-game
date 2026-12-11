@@ -103,7 +103,7 @@ body.ended #bar .tools, body.ended #toasts { display: none; }
 @keyframes blink { 50% { opacity: .35; } }
 
 /* ---------- מפת המיון ---------- */
-#map { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 0; }
+#map { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; }
 #map .floor { position: relative; padding: 28px 32px; overflow: auto; }
 #map h2 { margin: 0 0 4px; font-size: 22px; }
 #map .lede { margin: 0 0 18px; color: var(--ink-2); }
@@ -128,10 +128,6 @@ body.ended #bar .tools, body.ended #toasts { display: none; }
 .tri-red { background: var(--red); } .tri-yellow { background: var(--amber); } .tri-green { background: var(--green); } .tri-none { background: #fff; border: 1.5px dashed #8AA; }
 .ambulance { display: flex; align-items: center; gap: 8px; margin-top: 18px; color: var(--ink-2); font-size: 14px; }
 .ambulance svg { width: 26px; height: 26px; }
-#map aside { background: var(--paper); border-inline-start: 1px solid var(--rule); padding: 22px; display: flex; flex-direction: column; gap: 10px; }
-#map aside h3 { margin: 0; font-size: 16px; }
-#map aside p { margin: 0; font-size: 13px; color: var(--ink-2); }
-#map aside textarea { flex: 1; min-height: 160px; resize: none; border: 1px solid var(--rule); border-radius: var(--r-s); padding: 10px; line-height: 1.6; background: repeating-linear-gradient(transparent 0 23px, #E3ECEA 23px 24px); background-attachment: local; }
 
 /* ---------- חדר ---------- */
 #room { display: grid; grid-template-columns: minmax(0, 1fr) minmax(400px, 34vw); }
@@ -634,11 +630,6 @@ textarea.reason { width: 100%; min-height: 64px; border: 1px solid var(--rule); 
     <div class="plan" id="plan"></div>
     <div class="ambulance"><svg viewBox="0 0 26 26" aria-hidden="true"><path d="M2 17V8h12v9M14 11h5l4 4v2h-9" fill="none" stroke="#3E4E56" stroke-width="1.6"/><circle cx="7" cy="18.5" r="2" fill="#3E4E56"/><circle cx="18" cy="18.5" r="2" fill="#3E4E56"/><path d="M8 10.5v4M6 12.5h4" stroke="#C3283A" stroke-width="1.8"/></svg>כניסת אמבולנסים ועמדת טריאז׳</div>
   </div>
-  <aside>
-    <h3>פתק הצוות</h3>
-    <p>מה גיליתם, מה מחכה, מה לא לשכוח. המשחק לא מסכם בשבילכם.</p>
-    <textarea id="notes" aria-label="פתק הצוות"></textarea>
-  </aside>
 </main>
 
 <main id="room" class="screen" hidden>
@@ -1076,7 +1067,7 @@ const Engine = (() => {
   function newShift(team, opts = {}) {
     S = {
       v: 1, team: team || "", elapsed: 0, paused: false, started: true, ended: false,
-      seenAt: {}, misses: [], notes: "", emergency: null, resources: {},
+      seenAt: {}, misses: [], emergency: null, resources: {},
       order: [], patients: {}, nurseFor: [], shift: opts.shift || 0, nurseLeft: false, tourDone: false
     };
     const roster = (opts.roster || D.game.roster).map(byId).filter(Boolean);
@@ -1550,7 +1541,7 @@ const Engine = (() => {
     $("map").hidden = to !== "map";
     $("room").hidden = !(to in (S() ? S().patients : {}));
     $("report").hidden = to !== "report";
-    if (to === "map") { renderMap(); $("notes").value = S().notes || ""; }
+    if (to === "map") renderMap();
     if (to === "report") renderReport();
     if (S() && to in S().patients) openRoom(to);
     else Sound.alarm("view", false);
@@ -2360,7 +2351,6 @@ const Engine = (() => {
         h("button", { class: "btn noprint", onclick: () => { if (confirm("להתחיל משמרת חדשה? הדוח הזה יימחק מהמחשב.")) { localStorage.removeItem(KEY); location.reload(); } } }, s.shift ? "תורנות חדשה" : "משמרת חדשה")),
       h("p", { class: "disclaimer noprint" }, "כדי לשלוח בוואטסאפ: לוחצים \"שמירה כ-PDF\", ובחלון ההדפסה בוחרים \"שמירה כ-PDF\" במקום מדפסת."),
       pcs,
-      h("article", { class: "pcard" }, h("h2", {}, "פתק הצוות"), h("p", { style: { whiteSpace: "pre-wrap" } }, s.notes || "ריק.")),
       h("p", { class: "disclaimer" }, `זו סימולציה ללמידה. הזמנים מקוצרים. ${missN ? `המשחק לא הבין ${missN} ניסוחים במשמרת הזו.` : ""}`)));
   }
 
@@ -2483,7 +2473,6 @@ const Engine = (() => {
     $("disposeBtn").onclick = disposeModal;
     $("nibpBtn").onclick = () => { Engine.measureBp(view, false); updateNums(true); };
     $("silenceBtn").onclick = () => { const p = P(view); p.alarmSilencedUntil = S().elapsed + 2 * MIN; Sound.alarm("room", false); updateNums(true); };
-    $("notes").oninput = e => { S().notes = e.target.value; };
     $("cmd").onsubmit = e => {
       e.preventDefault();
       if (suggIdx >= 0) return pickSugg(suggIdx);

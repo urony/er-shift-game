@@ -17,7 +17,7 @@ const Engine = (() => {
   function newShift(team, opts = {}) {
     S = {
       v: 1, team: team || "", elapsed: 0, paused: false, started: true, ended: false,
-      seenAt: {}, misses: [], notes: "", emergency: null, resources: {},
+      seenAt: {}, misses: [], emergency: null, resources: {},
       order: [], patients: {}, nurseFor: [], shift: opts.shift || 0, nurseLeft: false, tourDone: false
     };
     const roster = (opts.roster || D.game.roster).map(byId).filter(Boolean);

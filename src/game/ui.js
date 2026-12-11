@@ -129,7 +129,7 @@
     $("map").hidden = to !== "map";
     $("room").hidden = !(to in (S() ? S().patients : {}));
     $("report").hidden = to !== "report";
-    if (to === "map") { renderMap(); $("notes").value = S().notes || ""; }
+    if (to === "map") renderMap();
     if (to === "report") renderReport();
     if (S() && to in S().patients) openRoom(to);
     else Sound.alarm("view", false);
@@ -939,7 +939,6 @@
         h("button", { class: "btn noprint", onclick: () => { if (confirm("להתחיל משמרת חדשה? הדוח הזה יימחק מהמחשב.")) { localStorage.removeItem(KEY); location.reload(); } } }, s.shift ? "תורנות חדשה" : "משמרת חדשה")),
       h("p", { class: "disclaimer noprint" }, "כדי לשלוח בוואטסאפ: לוחצים \"שמירה כ-PDF\", ובחלון ההדפסה בוחרים \"שמירה כ-PDF\" במקום מדפסת."),
       pcs,
-      h("article", { class: "pcard" }, h("h2", {}, "פתק הצוות"), h("p", { style: { whiteSpace: "pre-wrap" } }, s.notes || "ריק.")),
       h("p", { class: "disclaimer" }, `זו סימולציה ללמידה. הזמנים מקוצרים. ${missN ? `המשחק לא הבין ${missN} ניסוחים במשמרת הזו.` : ""}`)));
   }
 
@@ -1062,7 +1061,6 @@
     $("disposeBtn").onclick = disposeModal;
     $("nibpBtn").onclick = () => { Engine.measureBp(view, false); updateNums(true); };
     $("silenceBtn").onclick = () => { const p = P(view); p.alarmSilencedUntil = S().elapsed + 2 * MIN; Sound.alarm("room", false); updateNums(true); };
-    $("notes").oninput = e => { S().notes = e.target.value; };
     $("cmd").onsubmit = e => {
       e.preventDefault();
       if (suggIdx >= 0) return pickSugg(suggIdx);
