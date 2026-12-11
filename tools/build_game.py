@@ -7,7 +7,8 @@ src = root / "src" / "game"
 load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 game = load(root / "data" / "game.json")
 patients = {p.stem.split("-", 1)[1]: load(p) for p in sorted((root / "patients").glob("*.json"))}
-roster = [patients[i] for i in game["roster"]]
+# במשחק נכללים רק מטופלים מוכנים: עם תמונות מצב
+roster = [p for p in patients.values() if p.get("media", {}).get("images", {}).get("start")]
 data = {
     "catalog": load(root / "data" / "catalog.json"),
     "intents": load(root / "data" / "intents.json")["intents"],

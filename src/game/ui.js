@@ -25,7 +25,7 @@
   // טקסט עברי עם מונחים באנגלית ומספרים: כל רצף לטיני מבודד כדי שלא יתהפך
   function rt(text) {
     const f = document.createDocumentFragment();
-    String(text ?? "").split(/([A-Za-z0-9][A-Za-z0-9 ,.:/%+\-]*[A-Za-z0-9%]|[A-Za-z0-9])/).forEach((part, i) => {
+    String(text ?? "").split(/([A-Za-z0-9][A-Za-z0-9 ,.:/%+\-–]*[A-Za-z0-9%]|[A-Za-z0-9])/).forEach((part, i) => {
       if (!part) return;
       f.append(i % 2 ? h("bdi", { dir: "ltr" }, part) : document.createTextNode(part));
     });
@@ -43,6 +43,7 @@
   const Dt = id => Engine.data(id);
   let view = "start", mode = "ask", suggIdx = -1, suggList = [], monitor, lastNums = 0, toastQueue = [];
   const modalOpen = () => $("layer").children.length > 0;
+  let tourOn = false;
 
   // ---------- מקורות לזיהוי הקלדה ----------
   const SOURCES = {
@@ -116,7 +117,7 @@
   function refresh(pid) {
     renderNav();
     if (view === "map") renderMap();
-    if (view === pid) { renderScene(); renderTools(); renderFoot(); }
+    if (view === pid) { renderScene(); renderTools(); renderFoot(); renderPath(); }
   }
 
   // ---------- ניווט ----------
@@ -184,7 +185,7 @@
     };
     const rooms = game.rooms;
     for (let n = 1; n <= Math.ceil(rooms / 2); n++) plan.append(bay(n));
-    plan.append(h("div", { class: "station" }, h("span", {}, "עמדת האחיות"), S().nurseFor.length ? h("span", {}, `· ${game.nurse.title} ${game.nurse.name} במשמרת`) : null));
+    plan.append(h("div", { class: "station" }, h("span", {}, "עמדת האחיות"), nurseOn() ? h("span", {}, `· ${game.nurse.title} ${game.nurse.name} במשמרת`) : null));
     for (let n = Math.ceil(rooms / 2) + 1; n <= rooms; n++) plan.append(bay(n));
     const waiting = S().order.filter(id => !P(id).arrived).length;
     $("mapLede").textContent = waiting ? "לוחצים על חדר כדי להיכנס. עוד מטופלים בדרך." : "לוחצים על חדר כדי להיכנס.";
@@ -207,8 +208,9 @@
     } else p.log.forEach(e => appendLog(e, false));
     log.scrollTop = log.scrollHeight;
     setMode(p.closed ? "ask" : mode);
-    renderTools(); renderFoot();
+    renderTools(); renderFoot(); renderPath();
     monitor.reset();
+    if (!S().tourDone && !p.closed) setTimeout(() => { if (view === pid && !modalOpen() && !S().emergency) startTour(); }, 450);
     if (!p.closed && !p.away && !matchMedia("(max-width: 860px)").matches) $("text").focus();
   }
 
@@ -270,7 +272,10 @@
   }
 
   // ---------- האחות ----------
-  function nurseOn(pid) { return S().nurseFor.includes(pid); }
+  // מרים נמצאת רק בדקות הראשונות של המשמרת
+  const nurseMs = () => game.nurse.minutes * MIN;
+  function nurseOn() { return !!S() && !S().nurseLeft && S().elapsed < nurseMs(); }
+  function nurseLeftMin() { return Math.max(1, Math.ceil((nurseMs() - S().elapsed) / MIN)); }
   function letterDone(p, l) { return l.intents.some(i => p.asked[i]); }
   function renderNurse() {
     const pid = view, p = P(pid), box = $("nurse");
@@ -280,25 +285,206 @@
     const min = !!S().nurseMin;
     box.className = `nurse${min ? " min" : ""}`;
     box.replaceChildren(
-      h("header", {}, h("span", { class: "av" }, N.name[0]), h("span", {}, h("b", {}, `${N.name}, ${N.title}`), " · ראשי תיבות שכדאי לזכור"), h("span", { class: "grow" }),
+      h("header", {}, h("span", { class: "av" }, N.name[0]), h("span", {}, h("b", {}, `${N.name}, ${N.title}`)), h("span", { class: "grow" }),
+        h("span", { class: "left", title: `${N.name} איתכם רק ב-${N.minutes} הדקות הראשונות` }, `איתכם עוד ${nurseLeftMin()} דק׳`),
         h("button", { type: "button", onclick: () => { S().nurseMin = !min; renderNurse(); } }, min ? "הצגה" : "הסתרה")),
       h("div", { class: "groups" }, N.groups.map(g => h("div", { class: "group" }, h("i", {}, g.name),
         g.letters.map(l => h("span", { class: `letter${letterDone(p, l) ? " on" : ""}`, tabindex: "0", "aria-label": `${l.en}: ${l.he}${letterDone(p, l) ? ", נשאל" : ""}` },
           h("b", {}, l.letter), h("small", {}, l.he), h("span", { class: "tip" }, `${l.en}: ${l.he}`)))))));
   }
 
+  // רמז ממרים כשנתקעים: לפי הצעד הבא במסלול, או אות שעוד לא נשאלה
   function nurseCheck() {
     const pid = view;
-    if (!S() || !(pid in S().patients) || !nurseOn(pid) || mode !== "ask" || modalOpen() || S().emergency || S().paused) return;
-    const p = P(pid), N = game.nurse;
+    if (!S() || !(pid in S().patients) || !nurseOn() || modalOpen() || S().emergency || S().paused || tourOn) return;
+    const p = P(pid), d = Dt(pid), N = game.nurse;
     if (p.closed || p.away || p.hints >= N.maxHints) return;
-    const base = Math.max(p.lastAsk || 0, p.lastHintAt || 0, p.enteredAt || 0);
+    const base = Math.max(p.lastAct || 0, p.lastAsk || 0, p.lastHintAt || 0, p.enteredAt || 0);
     if (S().elapsed - base < N.hintAfterSeconds * 1000) return;
-    const all = N.groups.flatMap(g => g.letters);
-    const miss = all.find(l => !letterDone(p, l));
-    if (!miss) return;
+    const said = p.nurseSaid || (p.nurseSaid = {});
+    const miss = N.groups.flatMap(g => g.letters).find(l => !letterDone(p, l));
+    const cur = PATH.find(s => !pathDone(p, s.id));
+    let key = null, text = null;
+    if (!p.monitor && (d.treatments.monitor || {}).grade === "helpful" && !said.monitor) { key = "monitor"; text = N.stepHints.monitor; }
+    else if (cur && cur.id === "history" && miss) { text = N.hintText[miss.intents[0]] || miss.he; }
+    else if (cur && N.stepHints[cur.id] && !said[cur.id]) { key = cur.id; text = N.stepHints[cur.id]; }
+    else if (miss) { text = N.hintText[miss.intents[0]] || miss.he; }
+    if (!text) return;
+    if (key) said[key] = true;
     p.hints++; p.lastHintAt = S().elapsed;
-    Engine.note(pid, { type: "nurse", text: N.hintText[miss.intents[0]] || miss.he });
+    Engine.note(pid, { type: "nurse", text });
+  }
+
+  function nurseClock() {
+    if (!S() || S().ended || S().nurseLeft) return;
+    const N = game.nurse, inRoom = view in S().patients && !P(view).closed;
+    if (!S().nurseWarned && S().elapsed >= nurseMs() - MIN) {
+      S().nurseWarned = true;
+      if (inRoom) Engine.note(view, { type: "nurse", text: N.warnText });
+    }
+    if (S().elapsed >= nurseMs()) {
+      S().nurseLeft = true;
+      if (inRoom) Engine.note(view, { type: "nurse", text: N.leaveText });
+      toast({ title: `${N.name} הלכה לחדר אחר`, text: "מכאן ממשיכים לבד. מסלול הטיפול ומנהל המיון נשארים.", letter: N.name[0] });
+      if (view in S().patients) renderNurse();
+      if (view === "map") renderMap();
+      return;
+    }
+    const m = nurseLeftMin();
+    if (m !== S().nurseShownMin) { S().nurseShownMin = m; if (view in S().patients) renderNurse(); }
+  }
+
+  // ---------- מסלול הטיפול ----------
+  const PATH = game.path;
+  function pathDone(p, id) {
+    switch (id) {
+      case "triage": return !!p.triage;
+      case "history": return Object.keys(p.asked).length >= 5;
+      case "exam": return Object.keys(p.examined).length >= 2;
+      case "tests": return Object.keys(p.tests).length > 0;
+      case "treat": return p.given.some(g => !g.blocked && !g.emergency && g.id !== "monitor");
+      case "dispose": return !!p.closed;
+    }
+    return false;
+  }
+  function goStep(s) {
+    if (s.id === "triage") return triageModal(view);
+    if (s.id === "dispose") return disposeModal();
+    setMode(s.mode);
+    if (s.mode !== "exam") $("text").focus();
+  }
+  function renderPath() {
+    const pid = view; if (!S() || !(pid in S().patients)) return;
+    const p = P(pid), box = $("path");
+    const cur = PATH.find(s => !pathDone(p, s.id));
+    const kind = alarmKind(p);
+    const off = !!p.closed || !!p.away;
+    const steps = h("ol", { class: "steps" }, PATH.map((s, i) => {
+      const done = pathDone(p, s.id);
+      return h("li", { class: done ? "done" : s === cur ? "cur" : "" },
+        h("button", { type: "button", title: s.how, disabled: off ? true : null, onclick: () => goStep(s) }, h("i", {}, done ? "✓" : String(i + 1)), h("span", {}, s.label)));
+    }));
+    let next;
+    if (p.closed) next = h("div", { class: "next" }, h("b", {}, "סיימתם: "), "הטיפול הסתיים והתיק נשמר.");
+    else if (p.away) next = h("div", { class: "next" }, h("b", {}, "עכשיו: "), "המטופל מחוץ לחדר. הוא יחזור בעוד כמה דקות.");
+    else if (kind) next = h("div", { class: "next alarm" }, h("span", { class: "ic" }, "!"), h("span", {}, h("b", {}, "אזעקה: "), `${game.alarms[kind].title}. `, h("button", { type: "button", class: "link", onclick: () => alarmHelp(kind) }, "מה עושים?")));
+    else if (cur) next = h("div", { class: "next" }, h("b", {}, "הצעד הבא: "), cur.how, " ", h("button", { type: "button", class: "link", onclick: () => goStep(cur) }, cur.go));
+    box.replaceChildren(steps, next);
+    box.dataset.kind = kind || "";
+  }
+
+  // ---------- אזעקות: מה זה אומר ומה עושים ----------
+  function alarmKind(p) {
+    const v = displayVitals(p);
+    if (!v.on || v.rhythm === "vf" || Monitor.alarmLevel(v) < 2) return null;
+    if (p.nibp && p.nibp.sys < 80) return "lowBp";
+    if (v.hr < 40) return "lowHr";
+    if (v.spo2 < 88) return "lowSpo2";
+    if (v.hr > 150) return "highHr";
+    return null;
+  }
+  function alarmValue(p, kind) {
+    if (kind === "lowBp") return `${p.nibp.sys}/${p.nibp.dia}`;
+    if (kind === "lowSpo2") return `${p.vitals.spo2}%`;
+    return String(p.vitals.hr);
+  }
+  function alarmHelp(kind) {
+    const A = game.alarms[kind]; if (!A) return;
+    modal([h("header", {}, h("span", { class: "alarm-ic" }, "!"), h("div", { class: "grow" }, h("h2", {}, `אזעקה: ${A.title}`), h("div", { class: "note" }, "תקין: ", rt(A.normal))), h("button", { class: "btn", onclick: closeModals }, "סגירה")),
+      h("div", { class: "body help" },
+        h("p", {}, A.means),
+        h("h3", {}, "מה עושים כשיש אזעקה"),
+        h("ol", {}, game.alarmSteps.map(x => h("li", {}, x))),
+        h("h3", {}, "שאלות לחשוב עליהן"),
+        h("ul", {}, A.think.map(x => h("li", {}, rt(x))))),
+      h("div", { class: "foot" }, h("button", { class: "btn primary", onclick: closeModals }, "הבנתי"))]);
+  }
+
+  // ---------- עזרה וסיור ----------
+  function helpModal() {
+    const inRoom = S() && view in S().patients;
+    modal([h("header", {}, h("div", { class: "grow" }, h("h2", {}, "איך מטפלים במטופל")), h("button", { class: "btn", onclick: closeModals }, "סגירה")),
+      h("div", { class: "body help" },
+        h("ol", {}, PATH.map(s => h("li", {}, h("b", {}, `${s.label}: `), s.how))),
+        h("p", { class: "note" }, "אין סדר מחייב. המסלול שמעל השיחה מראה מה כבר עשיתם."),
+        h("h3", {}, "כשיש אזעקה במוניטור"),
+        h("ol", {}, game.alarmSteps.map(x => h("li", {}, x))),
+        h("h3", {}, "מנהל המיון"),
+        h("p", {}, game.director.about),
+        h("p", { class: "note" }, "השעון ממשיך לרוץ גם כשהחלון פתוח. 'עצירה' בסרגל עוצרת אותו.")),
+      h("div", { class: "foot" }, h("button", { class: "btn primary", onclick: closeModals }, "הבנתי"),
+        inRoom ? h("button", { class: "btn", onclick: () => { closeModals(); startTour(); } }, "סיור בחדר שוב") : null)], { wide: false });
+  }
+
+  function startTour() {
+    if (tourOn || !S() || !(view in S().patients)) return;
+    const visible = el => el && el.getClientRects().length > 0;
+    const steps = game.tour.filter(s => visible(document.querySelector(s.el)));
+    if (!steps.length) return;
+    tourOn = true;
+    const wasPaused = S().paused; S().paused = true;
+    let i = 0;
+    const spot = h("div", { class: "spot" }), bub = h("div", { class: "bub", role: "dialog", "aria-modal": "true", "aria-live": "polite" });
+    const wrap = h("div", { id: "tour" }, spot, bub);
+    document.body.append(wrap);
+    const end = () => { wrap.remove(); removeEventListener("resize", place); document.removeEventListener("keydown", key, true); tourOn = false; S().tourDone = true; S().paused = wasPaused; save(); };
+    const nextStep = () => { if (++i >= steps.length) end(); else place(); };
+    function key(e) { if (e.key === "Escape") { e.stopPropagation(); end(); } }
+    function place() {
+      const s = steps[i], r = document.querySelector(s.el).getBoundingClientRect(), pad = 6;
+      Object.assign(spot.style, { left: `${r.left - pad}px`, top: `${r.top - pad}px`, width: `${r.width + 2 * pad}px`, height: `${r.height + 2 * pad}px` });
+      const last = i === steps.length - 1;
+      bub.replaceChildren(h("div", { class: "k" }, `${i + 1} מתוך ${steps.length}`), h("h3", {}, s.title), h("p", {}, s.text),
+        h("div", { class: "row" }, h("button", { class: "btn primary", onclick: nextStep }, last ? "מתחילים" : "הבא"), last ? null : h("button", { class: "btn ghost", onclick: end }, "דילוג על הסיור")));
+      const bw = Math.min(340, innerWidth - 24); bub.style.width = `${bw}px`;
+      const bh = bub.offsetHeight;
+      let top = r.bottom + 14;
+      if (top + bh > innerHeight - 12) top = r.top - bh - 14;
+      if (top < 12) top = Math.min(innerHeight - bh - 12, Math.max(12, r.top + 16));
+      const left = Math.max(12, Math.min(innerWidth - bw - 12, r.left + r.width / 2 - bw / 2));
+      bub.style.top = `${top}px`; bub.style.left = `${left}px`;
+      bub.querySelector(".btn").focus();
+    }
+    addEventListener("resize", place);
+    document.addEventListener("keydown", key, true);
+    place();
+  }
+
+  // ---------- מנהל המיון: שאלות שעולות קרדיט ----------
+  const credit = () => S().credit ?? game.director.start;
+  function renderCredit() {
+    if (!S()) return;
+    const c = credit(), el = $("credit");
+    el.querySelector("b").textContent = c;
+    el.classList.toggle("low", c < game.director.start * 0.8);
+  }
+  function consultModal() {
+    const pid = view; if (!(pid in S().patients)) return;
+    const p = P(pid), B = game.director;
+    modal([h("header", {}, h("span", { class: "boss-av" }, B.letter), h("div", { class: "grow" }, h("h2", {}, `${B.name}, ${B.title}`), h("div", { class: "note" }, `כל שאלה מורידה ${B.cost} נקודות. יש לכם ${credit()} נקודות קרדיט.`)), h("button", { class: "btn", onclick: closeModals }, "סגירה")),
+      h("div", { class: "body" }, h("div", { class: "qs" }, B.questions.map(q => h("button", { type: "button", class: "btn", disabled: p.closed || p.away ? true : null, onclick: () => { closeModals(); consult(pid, q); } },
+        h("span", {}, q.label), h("small", {}, `−${B.cost}`)))),
+        h("p", { class: "note" }, "המנהל עונה לפי מה שאתם יודעים עכשיו על המטופל. הקרדיט מופיע בדוח בסוף."))]);
+  }
+  function consult(pid, q) {
+    const s = S(), B = game.director;
+    s.credit = credit() - B.cost; s.consults = (s.consults || 0) + 1;
+    Engine.note(pid, { type: "q", text: `למנהל המיון: ${q.label}` });
+    Engine.note(pid, { type: "senior", text: bossAnswer(pid, q.id) });
+    P(pid).lastAct = s.elapsed;
+    renderCredit(); save();
+  }
+  function bossAnswer(pid, kind) {
+    const p = P(pid), d = Dt(pid), b = Engine.debrief(pid), A = game.director.answers;
+    const next = k => d.debrief.mustDo.map((m, i) => ({ m, r: b.mustDo[i] })).find(x => x.m.action.startsWith(k + ":") && !x.r.done);
+    if (kind === "ask") { const k = b.keyAsked.find(x => !x.asked); return k ? `הייתי שואל: "${k.label}"` : A.askDone; }
+    if (kind === "test") { const x = next("test"); return x ? `הייתי מזמין: ${x.r.name}. ${x.m.why}` : A.testDone; }
+    if (kind === "treat") {
+      if (p.state === "crash" && p.crash && p.crash.recoverWith) return `קודם כול לייצב: ${catalog.treatments[p.crash.recoverWith].name}. משהו ממה שנתן קודם הפיל את המדדים.`;
+      const x = next("treat"); return x ? `הצעד הבא שלי: ${x.r.name}. ${x.m.why}` : A.treatDone;
+    }
+    if (kind === "avoid") { const a = b.avoided.find(x => !x.given); return a ? `הייתי נזהר מ: ${a.name}. ${a.why || ""}` : A.avoidDone; }
+    return "";
   }
 
   // ---------- יומן ----------
@@ -330,6 +516,14 @@
       }
       case "treat": li = h("li", { class: `card treat${e.blocked ? " blocked" : ""}` }, h("h4", {}, `${e.blocked ? "לא בוצע" : "טיפול"}: ${e.label}`, time), rt(e.text)); break;
       case "event": li = h("li", { class: `ev ${e.level}` }, h("span", { class: "ic" }, e.level === "good" ? "✓" : "!"), h("div", {}, rt(e.text), time)); break;
+      case "senior": li = h("li", { class: "senior-say" }, h("span", { class: "av" }, game.director.letter), h("div", {}, h("b", {}, `${game.director.name}: `), rt(e.text)), time); break;
+      case "alarm": {
+        const A = game.alarms[e.kind] || { title: "אזעקה", normal: "" };
+        li = h("li", { class: "ev crit alarm-card" }, h("span", { class: "ic" }, "!"),
+          h("div", {}, h("b", {}, `אזעקה במוניטור: ${A.title} `), num(e.value), time,
+            h("div", { class: "norm" }, "תקין: ", rt(A.normal), " · ", h("button", { type: "button", class: "link", onclick: () => alarmHelp(e.kind) }, "מה עושים?"))));
+        break;
+      }
       case "nurse": li = h("li", { class: "nurse-say" }, h("span", { class: "av" }, game.nurse.name[0]), h("div", {}, h("b", {}, `${game.nurse.name}: `), e.text)); break;
       case "unsure": {
         const opts = h("div", { class: "opts" });
@@ -404,15 +598,16 @@
     if (kind === "exam") Engine.exam(pid, id);
     if (kind === "test") Engine.order(pid, id);
     if (kind === "treat") Engine.treat(pid, id);
-    p.lastVisit = S().elapsed;
+    p.lastVisit = S().elapsed; p.lastAct = S().elapsed;
     if (kind === "treat") scheduleNibp(pid);
     if (kind === "ask") renderNurse();
-    renderScene(); renderTools(); renderNav(); save();
+    renderScene(); renderTools(); renderNav(); renderPath(); save();
   }
 
   function send(text) {
     const pid = view;
     if (!text.trim()) return;
+    P(pid).lastAct = S().elapsed;
     if (mode === "ask") Engine.note(pid, { type: "q", text });
     else Engine.note(pid, { type: "q", text: `${mode === "test" ? "בדיקה" : "טיפול"}: ${text}` });
     const r = Matcher.match(text, SOURCES[mode]);
@@ -479,8 +674,10 @@
     $("nBp").classList.toggle("crit", !!bp && bp.sys < 80);
     $("nBp").classList.toggle("lo", !!bp && bp.sys >= 80 && bp.sys < 90);
     const lvl = Monitor.alarmLevel(v);
-    const txt = vf ? "פרפור חדרים" : lvl === 2 ? (bp && bp.sys < 80 ? "לחץ דם נמוך מאוד" : v.hr < 40 ? "דופק איטי מאוד" : "ריווי נמוך") : "";
-    $("alarmTxt").hidden = !txt; $("alarmTxt").textContent = txt;
+    const kind = alarmKind(p);
+    const txt = vf ? "פרפור חדרים" : kind ? `${game.alarms[kind].title} · מה עושים?` : "";
+    $("alarmTxt").hidden = !txt; $("alarmTxt").textContent = txt; $("alarmTxt").dataset.kind = kind || "";
+    if (($("path").dataset.kind || "") !== (kind || "")) renderPath();
     const silenced = p.alarmSilencedUntil > S().elapsed;
     $("silenceBtn").hidden = lvl < 2;
     $("silenceBtn").textContent = silenced ? "מושתק" : "השתקה";
@@ -495,6 +692,9 @@
       if (p.monitor && !p.away) {
         if (!p.nibp || S().elapsed - p.nibp.t > 3 * MIN || (p.nibpDue && S().elapsed >= p.nibpDue)) { p.nibpDue = 0; if (p.vitals.rhythm !== "vf") Engine.measureBp(id, true); }
         if (alarmLevel(p) === 2 && p.alarmSilencedUntil <= S().elapsed) any = true;
+        const k = alarmKind(p);
+        if (k && p.alarmKind !== k) { p.alarmKind = k; Engine.note(id, { type: "alarm", kind: k, value: alarmValue(p, k) }); }
+        else if (!k && p.alarmKind) p.alarmKind = null;
       }
     }
     Sound.alarm("room", any && !S().emergency);
@@ -514,7 +714,7 @@
   function triageModal(pid) {
     const p = P(pid), d = Dt(pid), v = Engine.toVitals(d.vitals);
     const opts = [["red", "r", "אדום", "מיידי"], ["yellow", "y", "צהוב", "דחוף"], ["green", "g", "ירוק", "יכול לחכות"]];
-    const pick = h("div", { class: "tri-pick" }, opts.map(([c, k, n, s]) => h("button", { type: "button", class: k, "aria-pressed": String(p.triage === c), onclick: () => { Engine.setTriage(pid, c); closeModals(); go(pid); save(); nextQueued(); } }, h("b", {}, n), h("span", {}, s))));
+    const pick = h("div", { class: "tri-pick" }, opts.map(([c, k, n, s]) => h("button", { type: "button", class: k, "aria-pressed": String(p.triage === c), onclick: () => { Engine.setTriage(pid, c); closeModals(); go(pid); refresh(pid); save(); nextQueued(); } }, h("b", {}, n), h("span", {}, s))));
     modal([
       h("header", {}, h("div", { class: "face", style: faceStyle(pid) }), h("div", { class: "grow" }, h("h2", {}, `${d.name}, ${d.age}`), h("div", { class: "note" }, `חדר ${p.room} · הגיע ב-${clockAt(p.arriveAt)}`))),
       h("div", { class: "body" },
@@ -627,6 +827,7 @@
     return out;
   }
 
+  function shiftName(s) { const sh = game.shifts.find(x => x.id === s.shift); return sh ? sh.name + " · " : ""; }
   function verdict(ok, text, mid) { return h("span", { class: `verdict${ok ? "" : mid ? " mid" : " no"}` }, text); }
 
   function renderReport() {
@@ -661,9 +862,10 @@
     });
     const missN = s.misses.length;
     rep.replaceChildren(h("div", { class: "rep" },
-      h("header", {}, h("div", { class: "grow" }, h("h1", {}, "דוח משמרת"), h("p", {}, `${s.team ? s.team + " · " : ""}${new Date().toLocaleDateString("he-IL")} · משמרת של ${Math.round(s.elapsed / MIN)} דקות (${game.shiftStart}–${clockAt(s.elapsed)})`)),
+      h("header", {}, h("div", { class: "grow" }, h("h1", {}, s.shift ? "דוח התורנות" : "דוח משמרת"), h("p", {}, `${s.team ? s.team + " · " : ""}${shiftName(s)}${new Date().toLocaleDateString("he-IL")} · ${Math.round(s.elapsed / MIN)} דקות, `, num(`${game.shiftStart}–${clockAt(s.elapsed)}`)),
+          h("p", { class: "credit-line" }, `קרדיט בסוף: ${credit()} מתוך ${game.director.start} · ${s.consults ? `${s.consults} שאלות למנהל המיון` : "בלי שאלות למנהל המיון"}`)),
         h("button", { class: "btn primary noprint", onclick: () => window.print() }, "שמירה כ-PDF / הדפסה"),
-        h("button", { class: "btn noprint", onclick: () => { if (confirm("להתחיל משמרת חדשה? הדוח הזה יימחק מהמחשב.")) { localStorage.removeItem(KEY); location.reload(); } } }, "משמרת חדשה")),
+        h("button", { class: "btn noprint", onclick: () => { if (confirm("להתחיל משמרת חדשה? הדוח הזה יימחק מהמחשב.")) { localStorage.removeItem(KEY); location.reload(); } } }, s.shift ? "תורנות חדשה" : "משמרת חדשה")),
       h("p", { class: "disclaimer noprint" }, "כדי לשלוח בוואטסאפ: לוחצים \"שמירה כ-PDF\", ובחלון ההדפסה בוחרים \"שמירה כ-PDF\" במקום מדפסת."),
       pcs,
       h("article", { class: "pcard" }, h("h2", {}, "פתק הצוות"), h("p", { style: { whiteSpace: "pre-wrap" } }, s.notes || "ריק.")),
@@ -687,7 +889,19 @@
   }
   function endShift() {
     modal([h("header", {}, h("h2", {}, "לסיים את המשמרת?")), h("div", { class: "body" }, h("p", {}, "השעון ייעצר ויופיע דוח המשמרת: לכל מטופל, מה נשאל, מה נבדק, מה ניתן, ומשוב לדיון.")),
-      h("div", { class: "foot" }, h("button", { class: "btn primary", onclick: () => { closeModals(); S().ended = true; document.body.classList.add("ended"); Sound.stopAll(); $("emergency").hidden = true; save(); go("report"); } }, "כן, לדוח"), h("button", { class: "btn", onclick: closeModals }, "עוד לא"))]);
+      h("div", { class: "foot" }, h("button", { class: "btn primary", onclick: finishShift }, "כן, לדוח"), h("button", { class: "btn", onclick: closeModals }, "עוד לא"))]);
+  }
+  function finishShift() { closeModals(); S().ended = true; document.body.classList.add("ended"); Sound.stopAll(); $("emergency").hidden = true; save(); go("report"); }
+  // בתורנות קטנה: כשכל המטופלים סיימו, מציעים לעבור לדוח
+  function shiftDoneCheck() {
+    const s = S();
+    if (!s.shift || s.endOffered || s.emergency || modalOpen() || tourOn) return;
+    if (!s.order.every(id => P(id).arrived && P(id).closed)) return;
+    s.endOffered = true;
+    const names = s.order.map(id => first(Dt(id).name)).join(", ");
+    setTimeout(() => modal([h("header", {}, h("h2", {}, "התורנות הסתיימה")),
+      h("div", { class: "body" }, h("p", {}, `טיפלתם ב${names} עד הסוף. בדוח תראו מה עשיתם, מה היה חשוב, ומה אפשר ללמוד.`), h("p", { class: "note" }, `קרדיט: ${credit()} מתוך ${game.director.start}.`)),
+      h("div", { class: "foot" }, h("button", { class: "btn primary", onclick: finishShift }, "לדוח התורנות"), h("button", { class: "btn", onclick: closeModals }, "עוד רגע"))]), 1600);
   }
 
   // ---------- פתיחה ----------
@@ -714,13 +928,37 @@
     })(performance.now());
   }
 
-  function begin(saved) {
+  function begin(saved, opts) {
     Sound.unlock();
     if (saved) Engine.init(DATA, saved, onEvent);
-    else Engine.newShift($("teamName").value.trim());
+    else Engine.newShift($("teamName").value.trim(), opts);
     if (saved) S().paused = false;
+    renderCredit();
     save();
     go("map");
+  }
+
+  // ---------- בחירת תורנות ----------
+  function renderShifts(saved) {
+    $("shifts").replaceChildren(...game.shifts.map(s => h("div", { class: `shift${s.ready ? "" : " soon"}` },
+      h("div", { class: "no" }, s.no),
+      h("div", { class: "grow" }, h("b", {}, s.name), h("span", {}, s.about)),
+      s.ready ? h("button", { class: "btn primary", id: s.id === 1 ? "startBtn" : null, onclick: () => startShift(s, saved) }, "התחלה") : h("span", { class: "tag" }, "בקרוב"))));
+  }
+  function startShift(s, saved) {
+    if (saved && !confirm("להתחיל תורנות חדשה? המשמרת השמורה תימחק.")) return;
+    localStorage.removeItem(KEY);
+    const want = new URLSearchParams(location.search).get("patient");
+    const pool = DATA.patients.map(p => p.id);
+    let last = null; try { last = localStorage.getItem("er-last"); } catch (e) {}
+    let pick;
+    if (want && pool.includes(want)) pick = [want];
+    else {
+      const choices = pool.length > s.count ? pool.filter(id => id !== last) : pool;
+      pick = [...choices].sort(() => Math.random() - 0.5).slice(0, s.count);
+    }
+    try { localStorage.setItem("er-last", pick[0]); } catch (e) {}
+    begin(null, { shift: s.id, roster: pick, arrivals: s.arrivals });
   }
 
   function boot() {
@@ -739,7 +977,10 @@
     $("startImg").src = IMG((DATA.patients[0].media.images || {}).start || "");
     const saved = loadSaved();
     if (saved) { $("resumeBtn").hidden = false; $("resumeBtn").textContent = `המשך המשמרת השמורה (${clockAt(saved.elapsed)})`; }
-    $("startBtn").onclick = () => { if (saved && !confirm("להתחיל משמרת חדשה? המשמרת השמורה תימחק.")) return; localStorage.removeItem(KEY); begin(null); };
+    renderShifts(saved);
+    $("helpBtn").onclick = helpModal;
+    $("askBoss").onclick = consultModal;
+    $("alarmTxt").onclick = () => { const k = $("alarmTxt").dataset.kind; if (k) alarmHelp(k); };
     $("resumeBtn").onclick = () => begin(saved);
     $("pauseBtn").onclick = () => setPaused(true);
     $("resumeShift").onclick = () => setPaused(false);
@@ -787,6 +1028,8 @@
         if (p.away !== undefined && $("awayBox").hidden === !!p.away) renderScene();
         nurseCheck();
       }
+      nurseClock();
+      shiftDoneCheck();
       if (view === "map" && now - mapAt > 5000) { renderMap(); mapAt = now; }
       alarmsTick();
       emergencyTick();

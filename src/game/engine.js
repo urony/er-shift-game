@@ -13,24 +13,26 @@ const Engine = (() => {
     return out;
   }
 
-  function newShift(team) {
+  // opts: shift (מספר התורנות), roster (מזהי מטופלים), arrivals (דקת הגעה לכל אחד)
+  function newShift(team, opts = {}) {
     S = {
       v: 1, team: team || "", elapsed: 0, paused: false, started: true, ended: false,
       seenAt: {}, misses: [], notes: "", emergency: null, resources: {},
-      order: [], patients: {}, nurseFor: []
+      order: [], patients: {}, nurseFor: [], shift: opts.shift || 0, nurseLeft: false, tourDone: false
     };
-    const roster = D.game.roster.map(byId).filter(Boolean);
+    const roster = (opts.roster || D.game.roster).map(byId).filter(Boolean);
+    const arr = opts.arrivals || [];
     roster.forEach((p, i) => {
       S.order.push(p.id);
       S.patients[p.id] = {
-        id: p.id, room: i + 1, arrived: false, arriveAt: Math.max(0.08, p.arrivalMinute) * MIN,
+        id: p.id, room: i + 1, arrived: false, arriveAt: (arr[i] != null ? arr[i] : Math.max(0.08, p.arrivalMinute)) * MIN,
         triage: null, state: "start", vitals: toVitals(p.vitals), monitor: false, nibp: null,
         log: [], asked: {}, examined: {}, tests: {}, given: [], fired: {}, skipped: {},
         lastAsk: 0, hints: 0, crash: null, away: null, closed: null, outcome: null,
         calmed: false, recovered: false, visits: 0, lastVisit: null, alarmSilencedUntil: 0
       };
     });
-    S.nurseFor = S.order.slice(0, D.game.nurse.patients);
+    S.nurseFor = S.order.slice();
     return S;
   }
 

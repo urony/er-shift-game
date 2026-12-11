@@ -14,7 +14,6 @@
   <div class="intro">
     <h1 id="startTitle">חדר מיון</h1>
     <p class="sub">משמרת בוקר. אתם הצוות.</p>
-    <p>מטופלים יגיעו בזה אחר זה. תשאלו אותם, תבדקו, תזמינו בדיקות ותטפלו. השעון רץ, ובזמן שאתם בחדר אחד, משהו יכול לקרות בחדר אחר.</p>
     <ol class="steps">
       <li>קובעים דחיפות לכל מטופל שמגיע.</li>
       <li>שואלים במילים שלכם, בודקים בלחיצה על הגוף.</li>
@@ -22,10 +21,9 @@
       <li>מסכמים: אבחנה, לאן הוא עובר, ומשפט נימוק.</li>
     </ol>
     <label>שם הצוות (לדוח בסוף)<input id="teamName" maxlength="40" autocomplete="off" placeholder="למשל: צוות ב׳"></label>
-    <div class="row">
-      <button class="btn big primary" id="startBtn">התחלת משמרת</button>
-      <button class="btn big ghost" id="resumeBtn" hidden>המשך המשמרת השמורה</button>
-    </div>
+    <h2 class="pick">בחרו תורנות</h2>
+    <div class="shifts" id="shifts"></div>
+    <div class="row"><button class="btn big ghost" id="resumeBtn" hidden>המשך המשמרת השמורה</button></div>
     <p class="fine">זו סימולציה ללמידה. הזמנים בה מקוצרים, ומה שלוקח ימים (תרבית, ברזל) מופיע בסיכום. אין להשתמש בה כהנחיה רפואית.</p>
   </div>
 </section>
@@ -34,7 +32,9 @@
   <div class="brand"><svg viewBox="0 0 34 18" aria-hidden="true"><path d="M0 10h8l2-5 3 11 3-14 3 8h15" fill="none" stroke="#145459" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/></svg>חדר מיון</div>
   <nav id="nav" aria-label="חדרים"></nav>
   <div class="clock" title="שעון המשמרת"><b id="clock">08:00</b><span id="clockSub">משמרת בוקר</span></div>
+  <div class="credit" id="credit" title="קרדיט: מתחילים עם 100. כל שאלה למנהל המיון מורידה 2."><small>קרדיט</small><b>100</b></div>
   <div class="tools">
+    <button class="btn ghost" id="helpBtn" title="עזרה"><svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7.6 7.6a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="10" cy="14.6" r="1" fill="currentColor"/></svg>עזרה</button>
     <button class="btn ghost" id="pauseBtn" title="עצירת המשמרת"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="5" y="4" width="3.2" height="12" rx="1" fill="currentColor"/><rect x="11.8" y="4" width="3.2" height="12" rx="1" fill="currentColor"/></svg>עצירה</button>
     <button class="btn ghost" id="soundBtn" aria-pressed="true" title="צלילים"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8h3l4-3.5v11L6 12H3z" fill="currentColor"/><path id="waves" d="M13 7.5a3.5 3.5 0 0 1 0 5M15 5.5a6.5 6.5 0 0 1 0 9" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg><span>צליל</span></button>
     <button class="btn" id="endBtn">תמה המשמרת</button>
@@ -77,7 +77,7 @@
       <div class="foot" id="monFoot">
         <span id="monTemp">T --</span>
         <span class="grow"></span>
-        <span class="alarmtxt" id="alarmTxt" hidden></span>
+        <button type="button" class="alarmtxt" id="alarmTxt" hidden></button>
         <button class="btn" id="silenceBtn" hidden>השתקה</button>
         <button class="btn" id="nibpBtn">מדידת לחץ דם</button>
       </div>
@@ -92,7 +92,8 @@
   </div>
   <aside class="chart" aria-label="תיק המטופל">
     <div>
-      <div class="chart-head"><h2 id="chartTitle"></h2><span class="grow"></span><button class="btn" id="fileBtn">התיק המלא</button></div>
+      <div class="chart-head"><h2 id="chartTitle"></h2><span class="grow"></span><button class="btn" id="askBoss" title="שאלה למנהל המיון עולה 2 נקודות קרדיט">שאלה למנהל המיון</button><button class="btn" id="fileBtn">התיק המלא</button></div>
+      <div class="path" id="path" aria-label="מסלול הטיפול"></div>
       <div class="nurse" id="nurse" hidden></div>
     </div>
     <ol class="log" id="log" aria-live="polite"></ol>
