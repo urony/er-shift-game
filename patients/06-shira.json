@@ -132,7 +132,7 @@
     "caffeine": {
       "answer": "תה. הרבה. עם כל ארוחה.",
       "key": true,
-      "companionAdds": "שישה כוסות ביום, בלי הגזמה."
+      "companionAdds": "שש כוסות ביום, בלי הגזמה."
     },
     "food": {
       "answer": "טוסט ותה בבוקר."
@@ -280,7 +280,7 @@
     "defib": {
       "grade": "harmful",
       "response": "האחות עוצרת אתכם בצעקה.",
-      "why": "יש דופק וקצב תקין. שוק חשמלי עלול לעצור את הלב."
+      "why": "יש דופק וקצב מסודר. שוק חשמלי ללב שפועם עלול לגרום לפרפור חדרים."
     },
     "nitro": {
       "grade": "harmful",
@@ -299,7 +299,7 @@
     },
     "glucagon": {
       "grade": "unneeded",
-      "response": "ניתן. אין תועלת.",
+      "response": "ניתנה. אין תועלת.",
       "why": "הסוכר תקין."
     },
     "glucose_iv": {
@@ -319,7 +319,7 @@
     },
     "k_binder": {
       "grade": "unneeded",
-      "response": "ניתן. אין תועלת.",
+      "response": "ניתנה. אין תועלת.",
       "why": "האשלגן תקין."
     },
     "dialysis": {
@@ -334,7 +334,7 @@
     },
     "gastroscopy": {
       "grade": "unneeded",
-      "response": "ניתן. אין תועלת.",
+      "response": "הגסטרואנטרולוג: \"אין לי סיבה להכניס צינור.\"",
       "why": "אין בעיה בקיבה."
     },
     "paper_bag": {
@@ -362,7 +362,7 @@
     },
     "sweet_drink": {
       "grade": "unneeded",
-      "response": "ניתן. אין תועלת.",
+      "response": "ניתנה. אין תועלת.",
       "why": "הסוכר תקין."
     },
     "monitor": {
@@ -380,7 +380,7 @@
     },
     "antibiotics": {
       "grade": "unneeded",
-      "response": "ניתן. אין תועלת.",
+      "response": "ניתנה. אין תועלת.",
       "why": "אין זיהום."
     },
     "nsaid": {
@@ -401,7 +401,7 @@
     "morphine": {
       "grade": "harmful",
       "response": "היא מטושטשת, הסחרחורת מחמירה ולחץ הדם יורד.",
-      "why": "אין לה כאב, ומורפין מוריד לחץ דם ומגביר את הסכנה ליפול."
+      "why": "אין לה כאב, ומשכך כאבים אופיואידי מוריד לחץ דם ומגביר את הסכנה ליפול."
     }
   },
   "dischargeRequires": {
@@ -423,8 +423,7 @@
       "afterMinutes": 9,
       "unlessDone": [
         "fluids",
-        "drink_water",
-        "iron"
+        "drink_water"
       ],
       "message": "שירה קמה לשירותים, מסתחררת ומתיישבת על הרצפה. לא נחבלה.",
       "vitals": {

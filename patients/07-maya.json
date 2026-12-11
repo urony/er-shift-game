@@ -371,14 +371,14 @@
       "why": "אצל אנשים עם אסתמה ואלרגיה זה יכול להחמיר את התגובה."
     },
     "heparin": {
-      "grade": "unneeded",
+      "grade": "harmful",
       "response": "ניתן. אין תועלת.",
-      "why": "אין קריש."
+      "why": "אין קריש, וזה מגביר דימום."
     },
     "p2y12": {
-      "grade": "unneeded",
+      "grade": "harmful",
       "response": "ניתן. אין תועלת.",
-      "why": "אין אוטם."
+      "why": "אין קריש, וזה מגביר דימום."
     },
     "thrombolysis": {
       "grade": "harmful",
