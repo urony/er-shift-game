@@ -575,3 +575,9 @@ textarea.reason { width: 100%; min-height: 64px; border: 1px solid var(--rule); 
 .sheet .face.disturb-ic { display: grid; place-items: center; background: #FFF4DC; color: #5B3A00; font-size: 30px; }
 .sheet .foot.col { flex-direction: column; align-items: stretch; }
 .sheet .foot.col .btn { text-align: right; white-space: normal; }
+
+/* תורנות עם הרבה מטופלים: לשוניות צפופות */
+#bar nav.many .tab { gap: 5px; padding: 3px 8px 3px 4px; font-size: 13.5px; }
+#bar nav.many .tab .face { width: 26px; height: 26px; }
+#bar nav.many .map-tab .lbl { display: none; }
+@media (max-width: 1500px) { #bar nav.many .tab .nm { display: none; } }

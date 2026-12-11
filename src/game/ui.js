@@ -59,7 +59,7 @@
     return IMG(imgs[p.state] || imgs.start || "");
   }
   // media.face: מרכז הפנים באחוזים מהתמונה, לחיתוך תמונה עגולה קטנה
-  const faceStyle = pid => { const f = (Dt(pid).media || {}).face; return { backgroundImage: `url("${stateImage(pid)}")`, ...(f ? { backgroundPosition: `${f[0]}% ${f[1]}%` } : {}) }; };
+  const faceStyle = pid => { const f = (Dt(pid).media || {}).face; return { backgroundImage: `url("${IMG(((Dt(pid).media || {}).images || {}).start || "")}")`, ...(f ? { backgroundPosition: `${f[0]}% ${f[1]}%` } : {}) }; };
 
   // ---------- שמירה ----------
   function save() { try { if (S()) localStorage.setItem(KEY, JSON.stringify(S())); } catch (e) { /* מצב פרטי */ } }
@@ -141,7 +141,9 @@
     if (!S()) return;
     const nav = $("nav"); nav.textContent = "";
     nav.append(h("button", { class: "tab map-tab", "aria-current": String(view === "map"), onclick: () => go("map") },
-      h("span", { html: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 9h16M8 3v14M13 9v8" stroke="currentColor" stroke-width="1.4"/></svg>' }), "מפת המיון"));
+      h("span", { html: '<svg viewBox="0 0 20 20" aria-hidden="true"><rect x="2" y="3" width="16" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M2 9h16M8 3v14M13 9v8" stroke="currentColor" stroke-width="1.4"/></svg>' }), h("span", { class: "lbl" }, "מפת המיון")));
+    // הרבה מטופלים (תורנות 3): לשוניות צפופות יותר כדי שכולן ייכנסו בשורה
+    nav.classList.toggle("many", S().order.filter(id => P(id).arrived).length > 4);
     for (const id of S().order) {
       const p = P(id); if (!p.arrived) continue;
       const d = Dt(id);
@@ -150,7 +152,7 @@
       const b = h("button", { class: "tab", "aria-current": String(view === id), onclick: () => go(id), title: d.name },
         h("span", { class: "face", style: faceStyle(id) }),
         h("span", { class: `tri tri-${p.triage || "none"}` }),
-        `${p.room} · ${first(d.name)}`, p.closed ? " ✓" : "");
+        String(p.room), h("span", { class: "nm" }, ` · ${first(d.name)}`), p.closed ? " ✓" : "");
       if (alarm) b.append(h("span", { class: "badge alarm" }, "!"));
       else if (unread) b.append(h("span", { class: "badge" }, String(unread)));
       nav.append(b);

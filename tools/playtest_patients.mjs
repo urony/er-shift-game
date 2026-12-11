@@ -16,7 +16,7 @@ const pdata = Object.fromEntries(readdirSync(path.join(root, 'patients')).filter
 const PLAN = {
   tal:   { ask: ['מה קרה?', 'את לוקחת תרופות?', 'יש מחלות במשפחה?'], tests: ['אקג', 'D-dimer', 'טרופונין'], treat: ['שיחה מרגיעה והדרכת נשימה'], wait: 9 },
   yoav:  { ask: ['מה קרה?', 'יש לך מחלות?'], tests: ['סוכר מדקירה באצבע'], emergency: 'גלוקוז', treatAfter: ['ארוחה'], wait: 3 },
-  rivka: { ask: ['מתי היא הייתה בסדר בפעם האחרונה?', 'היא לוקחת את התרופות שלה?'], tests: ['סוכר מדקירה באצבע', 'CT ראש', 'CT עם חומר ניגוד לכלי הדם של הראש'], treat: ['תרופה להורדת לחץ דם לווריד'], wait: 8, treat2: ['תרופה ממיסת קרישים', 'הזמנת צנתור מוח'], away: true },
+  rivka: { ask: ['מתי היא הייתה בסדר בפעם האחרונה?', 'היא הפסיקה לקחת מדלל דם?'], tests: ['סוכר מדקירה באצבע', 'CT ראש', 'CT עם חומר ניגוד לכלי הדם של הראש'], treat: ['תרופה להורדת לחץ דם לווריד'], wait: 13, treat2: ['תרופה ממיסת קרישים', 'הזמנת צנתור מוח'], away: true },
   itay:  { ask: ['מה קרה?', 'אתה משתמש במשאף?'], tests: [], emergency: 'משאף', treatAfter: ['סטרואידים', 'חמצן'] },
   shira: { ask: ['מה קרה?', 'איך המחזור?', 'מה את אוכלת?'], tests: ['ספירת דם', 'מאגרי ברזל'], treat: ['תוסף ברזל', 'לשתות מים'], wait: 6 },
   maya:  { ask: ['יש לך אלרגיות?', 'מה אכלת?'], tests: [], emergency: 'אדרנלין', treatAfter: ['אנטיהיסטמין'] },
@@ -26,7 +26,7 @@ const PLAN = {
 
 const b = await chromium.launch({ channel: 'msedge' });
 const results = {};
-for (const pid of Object.keys(PLAN).filter(p => !only || p === only)) {
+for (const pid of Object.keys(PLAN).filter(p => !only || only === 'patients' || p === only)) {
   const plan = PLAN[pid], d = pdata[pid];
   const page = await b.newPage({ viewport: { width: W, height: H }, isMobile: phone, hasTouch: phone });
   const errors = [], notes = [];
@@ -57,7 +57,7 @@ for (const pid of Object.keys(PLAN).filter(p => !only || p === only)) {
   await step('exam', async () => {
     await mode('לבדוק'); const hots = await page.$$('.hot'); if (hots.length < 8) notes.push(`hotspots: ${hots.length}`);
     await shot('exam');
-    for (const h of hots.slice(0, 4)) { await h.click({ force: true }); await page.waitForTimeout(200); }
+    for (let i = 0; i < Math.min(4, hots.length); i++) { await page.locator('.hot').nth(i).click({ force: true }); await page.waitForTimeout(250); }
   });
   if (plan.tests.length) await step('tests', async () => { await mode('בדיקות'); for (const t of plan.tests) await send(t); await page.locator('#text').blur(); });
   if (plan.emergency) await step('emergency', async () => {
@@ -100,16 +100,15 @@ for (const pid of Object.keys(PLAN).filter(p => !only || p === only)) {
     await page.waitForTimeout(2200); await closeLayer();
     await page.click('#endBtn'); await page.click('.sheet .foot .btn.primary'); await page.waitForTimeout(500);
     await shot('report', true);
-    const rep = await page.textContent('#report');
-    const bad = (rep.match(/✗[^✓✗]{0,60}/g) || []).slice(0, 6);
-    if (bad.length) notes.push('report ✗: ' + bad.join(' | '));
+    const bad = await page.$$eval('#report .verdict.no', els => els.map(e => e.textContent.trim().slice(0, 50)));
+    if (bad.length) notes.push('בדוח באדום: ' + bad.join(' | '));
   });
   results[pid] = { errors, notes };
   await page.close();
 }
 
 // תורנות 2 ו-3: הרבה מטופלים והפרעות. רק בודקים שהכול רץ בלי שגיאות.
-for (const shiftNo of (only ? [] : [2, 3])) {
+for (const shiftNo of (!only || only === 'shifts' ? [2, 3] : [])) {
   const page = await b.newPage({ viewport: { width: W, height: H }, isMobile: phone, hasTouch: phone });
   const errors = [], notes = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
@@ -123,10 +122,12 @@ for (const shiftNo of (only ? [] : [2, 3])) {
     if (await page.$('#tour')) { await page.click('#tour .bub .btn.primary', { force: true }).catch(() => {}); await page.waitForTimeout(200); continue; }
     const dist = page.locator('.sheet .foot.col .btn').first();
     if (await dist.count()) { if (!disturb) await page.screenshot({ path: `${out}/shift${shiftNo}-disturb.png` }); await dist.click(); disturb++; await page.waitForTimeout(300); continue; }
+    const emBack = page.locator('#emergency:not([hidden]) .btn.primary');
+    if (await emBack.count() && await emBack.first().isVisible()) { await emBack.first().click().catch(() => {}); await page.waitForTimeout(300); continue; }
     if (await page.$('#emergency:not([hidden]) .em')) { await page.locator('#emergency .acts button').first().click().catch(() => {}); await page.waitForTimeout(300); }
     await page.waitForTimeout(400);
   }
-  await page.evaluate(() => { document.getElementById('layer').textContent = ''; });
+  await page.evaluate(() => { document.getElementById('layer').textContent = ''; const em = document.getElementById('emergency'); if (em.classList.contains('done')) em.hidden = true; });
   await page.click('.tab.map-tab').catch(() => {}); await page.waitForTimeout(400);
   await page.screenshot({ path: `${out}/shift${shiftNo}-map.png`, fullPage: true });
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('er-shift-v1')));
