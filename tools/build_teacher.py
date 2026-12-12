@@ -37,13 +37,25 @@ def t(s):
     return "".join(out) + esc(s[pos:])
 
 
+def tname(key):
+    """'insulin@3' / 'fluids>3' -> שם הטיפול עם הסבר הזמן."""
+    base, _, lag = key.partition("@")
+    base, _, since = base.partition(">")
+    n = TREAT[base]["name"]
+    if lag:
+        n += f" (ניתן לפחות {lag} דק׳ משחק לפני הדגימה)"
+    if since:
+        n += f" (לפני {since} דק׳ משחק לפחות)"
+    return n
+
+
 def name_of(ref):
     """'test:coag' -> שם הבדיקה בעברית. תומך גם ב-a|b וב-x@after:y."""
     out = []
     for opt in ref.split("|"):
         base, _, after = opt.partition("@after:")
         kind, _, i = base.partition(":")
-        n = {"test": lambda: TEST[i]["name"], "treat": lambda: TREAT[i]["name"],
+        n = {"test": lambda: TEST[i]["name"], "treat": lambda: tname(i),
              "ask": lambda: intents[i]["label"], "exam": lambda: EXAM[i]["name"]}[kind]()
         out.append(n + (f" (חדשה, אחרי {TREAT[after]['name']})" if after else ""))
     return " או ".join(out)
@@ -131,6 +143,8 @@ def render_patient(p):
         dis = (f'<h4>אם משחררים הביתה</h4><ul class="plain"><li>חייבים: {t(", ".join(name_of("test:" + x) for x in dr["tests"]))}</li>'
                f'<li>רצוי: {t(", ".join(name_of("test:" + x) for x in dr["recommended"]))}</li>'
                f'<li>וגם טיפול: {t(" או ".join(TREAT[x]["name"] for x in dr["anyTreatment"]))}</li>'
+               + "".join(f'<li>וגם: {t(" או ".join(name_of(a) for a in c["any"]))}</li>' for c in dr.get("checks", []))
+               + '<li class="note">בכל שחרור המשחק בודק גם: מצב שהתייצב, מדדים סבירים (דופק עד 110, לחץ סיסטולי מ-95, ריווי מ-93%, נשימות עד 24), ושכל תוצאה שהוזמנה חזרה.</li>'
                f'<li class="note">בלי בדיקה: "{t(dr["ifMissingTests"])}"</li><li class="note">בלי טיפול: "{t(dr["ifMissingTreatment"])}"</li></ul>')
     o.append(sec("המסלול הנכון", f'<h4>מה צריך לעשות</h4><ol class="route">{"".join(rows)}</ol>'
                  f'<h4>ממה להימנע</h4><ul class="avoid">{"".join(avoid)}</ul>{dis}', sid=f"{pid}-route"))
@@ -145,11 +159,23 @@ def render_patient(p):
             cond.append(f'{e["afterMinutes"]} דקות אחרי שהמטופל הגיע')
         if e.get("unlessDone"):
             cond.append("אלא אם ניתן: " + " או ".join(TREAT[x]["name"] for x in e["unlessDone"]))
+        if e.get("delayedByMinutes"):
+            cond.append("נדחה אם ניתן: " + ", ".join(f'{TREAT[x]["name"]} (ב-{m} דק׳)' for x, m in e["delayedByMinutes"].items()))
+        if e.get("ifDone"):
+            cond.append("רק אחרי שניתנו גם: " + ", ".join(TREAT[x]["name"] for x in e["ifDone"]))
+        if e.get("ifFired"):
+            cond.append("רק אם קודם קרה האירוע הקודם")
+        if e.get("unlessFired"):
+            cond.append("לא קורה אם המטופל כבר התייצב")
+        if e.get("force"):
+            cond.append("קורה גם אחרי טיפול נכון")
         extra = ""
         if e.get("emergency"):
             em = e["emergency"]
             extra += (f'<div class="em"><b>מצב חירום:</b> צריך {t(TREAT[em["needs"]]["name"])} תוך {em["withinSeconds"]} שניות.'
-                      f'<br>הצלחה: {t(em["success"])}<br>כישלון: {t(em["fail"])}</div>')
+                      f'<br>הצלחה: {t(em["success"])}<br>כישלון: {t(em["fail"])}'
+                      + (f'<br>הסדר הנכון: {t(em["order"])}' if em.get("order") else "")
+                      + '<br><span class="note">אפשר גם לקרוא לצוות ההחייאה: הוא מגיע אחרי כ-40 שניות ומבצע את הפעולה.</span></div>')
         if e.get("fixWith"):
             extra += f'<div class="note">מתקנים עם: {t(" או ".join(TREAT[x]["name"] for x in e["fixWith"]))}</div>'
         if e.get("state") == "worse":
@@ -194,7 +220,7 @@ def render_patient(p):
             res = f'<div class="ans"><b>תוצאה:</b> {t(r["result"])}</div>'
             for at, label in (("afterTreatment", "אחרי"), ("afterEvent", "אחרי אירוע")):
                 for kk, vv in (r.get(at) or {}).items():
-                    nm = TREAT[kk]["name"] if at == "afterTreatment" else kk
+                    nm = tname(kk) if at == "afterTreatment" else kk
                     res += f'<div class="ans sub">{label} {t(nm)}: {t(vv)}</div>'
         else:
             res = f'<div class="ans muted"><b>תוצאה:</b> {t(e.get("default") or "תוצאה רגילה, בלי ממצא חריג.")} <span class="badge">רגיל או לא רלוונטי</span></div>'
@@ -217,6 +243,9 @@ def render_patient(p):
             resp = ""
         else:
             resp = f'<div class="ans"><b>במשחק:</b> {t(tr["response"])}</div>'
+        for v in tr.get("when", []):
+            resp += (f'<div class="ans sub"><b>כש{t(name_of(v["if"]))} ({GL[v["grade"]][1]}):</b> {t(v.get("response", ""))}'
+                     f'{why_link(v.get("why"), "למה")}</div>')
         req = ""
         if tr.get("requires"):
             items = "".join(f"<li>{t(name_of(r))}" + (f' <span class="note">אם חסר, המשחק עונה: {t(tr["ifMissing"][r]["response"])}</span>' if tr.get("ifMissing", {}).get(r) else "") + "</li>" for r in tr["requires"])
@@ -239,7 +268,9 @@ def render_patient(p):
     # סיום
     dx = p["diagnosis"]
     opts = "".join(f'<li{" class=" + chr(34) + "right" + chr(34) if o_ == dx["options"][0] else ""}>{t(o_)}{" <b>(נכון)</b>" if o_ == dx["options"][0] else ""}</li>' for o_ in dx["options"])
-    o.append(sec("סיום הטיפול", f'<p>האבחנה הנכונה: <b>{t(dx["options"][0])}</b>. ההעברה הנכונה: <b>{t(DISPO[dx["disposition"]])}</b>.</p>'
+    o.append(sec("סיום הטיפול", f'<p>האבחנה הנכונה: <b>{t(dx["options"][0])}</b>. ההעברה הנכונה: <b>{t(DISPO[dx["disposition"]])}</b>'
+                 f'{(" (מתקבל גם: " + t(", ".join(DISPO[x] for x in dx["alsoAccept"])) + ")") if dx.get("alsoAccept") else ""}'
+                 f'{(" (מתקבל רק אם המטופל כבר התייצב: " + t(", ".join(DISPO[x] for x in dx["acceptIfBetter"])) + ")") if dx.get("acceptIfBetter") else ""}.</p>'
                  f'<p class="note">רשימת האבחנות שהתלמידים רואים (בלי סימון): {t(", ".join(dx["options"]))}, ועוד אבחנות הסחה משותפות ואפשרות "אחר".</p>', sid=f"{pid}-end"))
 
     # למידה

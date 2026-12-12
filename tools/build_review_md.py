@@ -15,6 +15,26 @@ GRADE = {"critical": "חיוני", "helpful": "מועיל", "partial": "עוזר
          "optional": "אפשרי", "unneeded": "מיותר", "harmful": "מזיק"}
 URG = {1: "1 (מיידי)", 2: "2 (דחוף)", 3: "3 (דחוף פחות)", 4: "4 (לא דחוף)", 5: "5"}
 SEX = {"male": "זכר", "female": "נקבה"}
+
+def tname(key):
+    # "insulin@3" = הטיפול ניתן לפחות 3 דקות משחק לפני הדגימה; "fluids>3" = לפני 3 דקות לפחות
+    base, _, lag = key.partition("@")
+    base, _, since = base.partition(">")
+    n = cat["treatments"][base]["name"] if base in cat["treatments"] else base
+    if lag: n += f" (ניתן לפחות {lag} דק' משחק לפני הדגימה)"
+    if since: n += f" (לפני {since} דק' משחק לפחות)"
+    return n
+
+def rname(ref):
+    # "test:chem|treat:x" -> שמות קריאים
+    out = []
+    for opt in ref.split("|"):
+        opt, _, after = opt.partition("@after:")
+        kind, _, i = opt.partition(":")
+        n = {"test": lambda: cat["tests"][i]["name"], "treat": lambda: tname(i),
+             "ask": lambda: "שאלה: " + intents[i]["label"], "exam": lambda: "בדיקה גופנית: " + cat["exams"][i]["name"]}[kind]()
+        out.append(n + (f" (בדיקה חדשה אחרי {tname(after)})" if after else ""))
+    return " או ".join(out)
 out = []
 w = out.append
 
@@ -37,12 +57,27 @@ w("כללים קבועים של המשחק (לא לתקן אותם): בטקסט 
 w("")
 w("בכל ממצא כתבו: מטופל, סעיף, מה כתוב, מה נכון, ועד כמה זה חשוב (קריטי / בינוני / קטן).")
 w("")
+w("## איך המנוע עובד (חשוב לקריאת התיקים)")
+w("")
+w("- **זמן:** דקת משחק אחת מייצגת לפעמים דקה ולפעמים שעה רפואית. הודעות שמתארות תהליך ארוך (אינסולין, דיאליזה, עירוי) מסומנות \"במשחק הזמן מקוצר\".")
+w("- **תוצאות לפי רגע הדגימה:** תוצאה משקפת את המטופל ברגע שהדגימה נלקחה (או שההדמיה בוצעה), לא ברגע שהתוצאה חוזרת. טיפול שניתן אחרי הדגימה לא משנה אותה. בבדיקות דם הטיפול צריך להינתן לפחות 2 דקות משחק לפני הדגימה, אלא אם כתוב אחרת. התוצאות הקודמות נשמרות בתיק.")
+w("- **טיפול תלוי מצב:** טיפול יכול לשנות דירוג לפי המצב (למשל גלוקוז בחמצת קטוטית: מזיק בהתחלה, חיוני כשהסוכר ירד תחת אינסולין). טיפול שנחסם (\"הרוקח עוצר\") לא נכנס לגוף ולא נספר.")
+w("- **קריאה לצוות בחירום:** בכל מצב חירום אפשר לקרוא לצוות ההחייאה. הצוות מגיע אחרי כ-40 שניות משחק ומבצע את הפעולה המצילה אם התלמיד עוד לא ביצע. שוק חשמלי בלי קצב שמתאים לשוק נדחה בידי המכשיר.")
+w("- **שחרור הביתה:** בכל שחרור המנוע בודק גם מדדים (דופק מעל 110, לחץ סיסטולי מתחת ל-95, ריווי מתחת ל-93%, נשימות מעל 24), מצב שלא התייצב ובדיקות שהוזמנו ועוד לא חזרו. כל אחד מאלה נרשם בדוח כטעות.")
+w("- **יעד מותנה:** בחלק מהתיקים יעד מסוים מתקבל רק אם המטופל כבר התייצב (למשל מחלקה פנימית אחרי הלם).")
+w("")
 w("## ערכי ייחוס במעבדה (מה שהמשחק מציג כתקין)")
 w("")
 for pid, rows in cat["panels"].items():
     name = cat["tests"].get(pid, {}).get("name", pid)
     w(f"**{name}**: " + "; ".join(f"{r[1]} {r[3]} {r[2]} (ברירת מחדל {r[4]})" for r in rows))
     w("")
+nm = {r[0]: r[1] for rows in cat["panels"].values() for r in rows}
+for label, key in (("טווחים לנשים בוגרות", "femaleRanges"), ("טווחים לבני נוער (מתחת לגיל 18)", "teenRanges"), ("טווחים לנערות", "teenFemaleRanges")):
+    w(f"**{label}**: " + "; ".join(f"{nm[k]} {v}" for k, v in cat.get(key, {}).items()))
+    w("")
+w("בספירת דם: אם צוין המוגלובין בלי המטוקריט, ההמטוקריט מחושב כפי 3. אם לא צוין מספר הכדוריות, הוא מחושב מההמטוקריט ומגודל הכדורית (MCV), כדי שהספירה תהיה עקבית.")
+w("")
 
 for p in patients:
     w("---")
@@ -87,17 +122,19 @@ for p in patients:
     for k, x in p["tests"].items():
         line = f"- **{cat['tests'][k]['name']}**: {x['result']}"
         for tr, r in (x.get("afterTreatment") or {}).items():
-            line += f" | אחרי {cat['treatments'][tr]['name']}: {r}"
+            line += f" | אחרי {tname(tr)}: {r}"
+        for ev, r in (x.get("afterEvent") or {}).items():
+            line += f" | אחרי האירוע {ev}: {r}"
         if x.get("info"): line += f"  \n  הסבר לתלמיד: {x['info']}"
         w(line)
     for pid, vals in (p.get("panels") or {}).items():
         if not vals: continue
         names = {r[0]: (r[1], r[2]) for r in cat["panels"][pid]}
-        w(f"- **{cat['tests'][pid]['name']}** (רק ערכים שונים מהתקין): " + ", ".join(f"{names[k][0]} {val} {names[k][1]}" for k, val in vals.items()))
+        w(f"- **{cat['tests'][pid]['name']}** (ערכים ששונו מברירת המחדל; לא בהכרח חריגים): " + ", ".join(f"{names[k][0]} {val} {names[k][1]}" for k, val in vals.items()))
     for tr, pan in (p.get("panelsAfterTreatment") or {}).items():
         for pid, vals in pan.items():
             names = {r[0]: (r[1], r[2]) for r in cat["panels"][pid]}
-            w(f"- אחרי {cat['treatments'][tr]['name']}, {cat['tests'][pid]['name']}: " + ", ".join(f"{names[k][0]} {val}" for k, val in vals.items()))
+            w(f"- אחרי {tname(tr)}, {cat['tests'][pid]['name']}: " + ", ".join(f"{names[k][0]} {val}" for k, val in vals.items()))
     w("")
     w("### טיפולים (מה שהתלמיד יכול לתת, ואיך זה מדורג)")
     w("")
@@ -106,7 +143,9 @@ for p in patients:
         bits = [f"**{cat['treatments'][k]['name']}** ({g})"]
         if x.get("response"): bits.append(f"תגובה: {x['response']}")
         if x.get("requires"):
-            bits.append("דורש קודם: " + ", ".join(x["requires"]))
+            bits.append("דורש קודם: " + "; ".join(rname(r) for r in x["requires"]))
+        for v in x.get("when", []):
+            bits.append(f"**כש{rname(v['if'])}:** {GRADE.get(v.get('grade'), v.get('grade'))}. תגובה: {v.get('response', '')} {('הסבר: ' + v['why']) if v.get('why') else ''}")
         if x.get("vitals"): bits.append(f"מדדים: {json.dumps(x['vitals'], ensure_ascii=False)}")
         if x.get("recoverWith"): bits.append(f"קריסה, מתקנים עם: {cat['treatments'][x['recoverWith']]['name']}")
         if x.get("info"): bits.append(f"הסבר: {x['info']}")
@@ -120,11 +159,19 @@ for p in patients:
         if s.get("afterTreatment"): cond.append(f"{s['afterMinutes']} דק' אחרי {cat['treatments'][s['afterTreatment']]['name']}")
         elif s.get("afterMinutes") is not None: cond.append(f"דקה {s['afterMinutes']}")
         if s.get("unlessDone"): cond.append("אלא אם ניתן: " + ", ".join(cat["treatments"][u]["name"] for u in s["unlessDone"]))
+        if s.get("delayedByMinutes"): cond.append("נדחה ב: " + ", ".join(f"{cat['treatments'][u]['name']} {m} דק'" for u, m in s["delayedByMinutes"].items()))
+        if s.get("ifDone"): cond.append("רק אחרי שניתנו גם: " + ", ".join(cat["treatments"][u]["name"] for u in s["ifDone"]))
+        if s.get("ifFired"): cond.append("רק אם קודם קרה: " + ", ".join(s["ifFired"]))
+        if s.get("unlessFired"): cond.append("לא קורה אחרי: " + ", ".join(s["unlessFired"]))
+        if s.get("force"): cond.append("קורה גם אחרי טיפול נכון")
+        if s.get("info"): cond.append("הודעה בלבד")
+        if s.get("fixWith"): cond.append("מתקנים עם: " + ", ".join(cat["treatments"][u]["name"] for u in s["fixWith"]))
         line = f"- {' · '.join(cond)}: {s['message']}"
         if s.get("vitals"): line += f" (מדדים: {json.dumps(s['vitals'], ensure_ascii=False)})"
         if s.get("emergency"):
             e = s["emergency"]
-            line += f" **חירום**: צריך {e['needs']} תוך {e['withinSeconds']} שניות."
+            line += f" **חירום**: צריך {cat['treatments'][e['needs']]['name']} תוך {e['withinSeconds']} שניות. הצלחה: {e['success']} כישלון: {e['fail']}"
+            if e.get("order"): line += f" הסדר הנכון: {e['order']}"
         w(line)
     w("")
     d = p["diagnosis"]
@@ -132,16 +179,18 @@ for p in patients:
     w("")
     w(f"- **התשובה הנכונה:** {d['options'][0]}")
     w(f"- אפשרויות נוספות ברשימה: {', '.join(d['options'][1:] + d.get('decoys', []))}")
-    w(f"- **יעד נכון:** {cat['dispositions'][d['disposition']]}" + (f" (מתקבל גם: {', '.join(cat['dispositions'][a] for a in d['alsoAccept'])})" if d.get("alsoAccept") else ""))
+    w(f"- **יעד נכון:** {cat['dispositions'][d['disposition']]}" + (f" (מתקבל גם: {', '.join(cat['dispositions'][a] for a in d['alsoAccept'])})" if d.get("alsoAccept") else "")
+      + (f" (מתקבל רק אחרי ייצוב: {', '.join(cat['dispositions'][a] for a in d['acceptIfBetter'])})" if d.get("acceptIfBetter") else ""))
     if p.get("dischargeRequires"):
         r = p["dischargeRequires"]
-        w(f"- תנאי לשחרור: בדיקות {', '.join(cat['tests'][t]['name'] for t in r.get('tests', []))}; טיפול אחד מ: {', '.join(cat['treatments'][t]['name'] for t in r.get('anyTreatment', []))}")
+        w(f"- תנאי לשחרור: בדיקות {', '.join(cat['tests'][t]['name'] for t in r.get('tests', []))}; טיפול אחד מ: {', '.join(cat['treatments'][t]['name'] for t in r.get('anyTreatment', []))}"
+          + "".join(f"; וגם {' או '.join(rname(a) for a in c['any'])}" for c in r.get("checks", [])) + ". (בנוסף: בדיקת המדדים הכללית בכל שחרור.)")
     w("")
     db = p["debrief"]
     w("### דוח סיום: מה חובה, ממה להימנע, נקודות לימוד")
     w("")
     for m in db["mustDo"]:
-        w(f"- חובה: {m['action']}" + (f" (תוך {m['withinMinutes']} דק')" if m.get("withinMinutes") else "") + f": {m['why']}")
+        w(f"- חובה: {rname(m['action'])}" + (f" (או {rname(m['alternative'])})" if m.get("alternative") else "") + (f" (תוך {m['withinMinutes']} דק')" if m.get("withinMinutes") else "") + f": {m['why']}")
     w("- להימנע: " + ", ".join(cat["treatments"][a]["name"] for a in db["mustAvoid"]))
     for tp in db["teachingPoints"]:
         w(f"- נקודת לימוד: {tp}")

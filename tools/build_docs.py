@@ -209,7 +209,9 @@ def patients_doc(out):
         for panel, values in p["panels"].items():
             for key, name, unit, rng, normal in cat["panels"][panel]:
                 if key in values:
-                    if p["sex"] == "female":
+                    if p["age"] < 18:
+                        rng = cat.get("teenFemaleRanges" if p["sex"] == "female" else "teenRanges", {}).get(key) or cat.get("teenRanges", {}).get(key, rng)
+                    elif p["sex"] == "female":
                         rng = cat["femaleRanges"].get(key, rng)
                     lo, hi = map(float, rng.split("-"))
                     if not lo <= float(values[key]) <= hi:
@@ -242,7 +244,7 @@ def patients_doc(out):
         for m in db["mustDo"]:
             kind, key = m["action"].split(":")
             name = {"test": lambda: cat["tests"][key]["name"], "treat": lambda: cat["treatments"][key]["name"],
-                    "ask": lambda: "לשאול: " + intents[key]["label"]}[kind]()
+                    "ask": lambda: "לשאול: " + intents[key]["label"], "exam": lambda: "לבדוק: " + cat["exams"][key]["name"]}[kind]()
             limit = f" (להזמין או לתת עד דקה {m['withinMinutes']} מההגעה)" if "withinMinutes" in m else ""
             para(d, f"{name}{limit}: {m['why']}", "List Bullet")
         para(d, "**אסור:** " + ", ".join(cat["treatments"][x]["name"] for x in db["mustAvoid"]))

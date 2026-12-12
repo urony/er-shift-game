@@ -115,15 +115,26 @@ T.shira = () => {
   run("shira", ({ p, at, E }) => {
     E.order("shira", "cbc"); at(10); ok(p().state === "worse", "קמה ומסתחררת: worse");
     E.treat("shira", "iron"); ok(p().state === "worse", "ברזל לבד לא מרפא על המקום");
-    E.treat("shira", "drink_water"); ok(p().state === "better", "שתייה: better");
+    E.treat("shira", "drink_water"); ok(p().state === "worse", "שתייה לבד לא מתקנת אנמיה");
+    E.dispose("shira", E.data("shira").diagnosis.options[0], "discharge", "x"); ok(E.debrief("shira").discharge.length === 1, "שחרור אחרי נפילה, עם דופק 116: הערה על מדדים");
+  });
+  run("shira", ({ p, at, E }) => {
+    E.order("shira", "cbc"); E.treat("shira", "fall_precautions");
+    at(10); ok(p().fired.stand == null && p().state !== "worse", "קימה בליווי: לא נופלת");
+    E.treat("shira", "iron");
     E.dispose("shira", E.data("shira").diagnosis.options[0], "discharge", "x"); ok(E.debrief("shira").discharge.length === 0, "שחרור תקין");
   });
 };
 T.maya = () => {
   run("maya", ({ p, at, E }) => {
-    at(1); E.treat("maya", "adrenaline"); ok(p().state === "better", "אדרנלין: better");
-    at(8); ok(p().fired.wants_home != null && p().state === "better", "רוצה הביתה: הודעה בלבד, נשארת better");
+    at(1); E.treat("maya", "adrenaline"); ok(p().state === "better", "אדרנלין מוקדם: better");
+    at(10); ok(p().fired.wants_home != null && p().fired.partial == null && p().state === "better", "אדרנלין מוקדם: אין תגובה חלקית, רוצה הביתה");
     ok(!E.S.emergency, "בלי חירום");
+  });
+  run("maya", ({ p, at, E }) => {
+    at(4); E.treat("maya", "adrenaline");
+    at(8.5); ok(p().fired.partial != null && p().state === "worse" && !!p().needFix, "אדרנלין באיחור: תגובה חלקית אחרי 5 דקות");
+    E.treat("maya", "adrenaline"); ok(p().state === "better" && !p().needFix, "מנה שנייה: better");
   });
   run("maya", ({ p, at, E }) => {
     at(7.1); ok(!!E.S.emergency && p().vitals.spo2 === 80, "בלי אדרנלין: חסימת דרכי אוויר, ריווי 80");
@@ -141,8 +152,12 @@ T.alon = () => {
   run("alon", ({ p, at, E }) => {
     at(5); ok(p().state === "worse", "גל כאב: worse");
     E.treat("alon", "nsaid"); ok(p().state === "better", "נוגד דלקת: better");
-    E.order("alon", "urine"); at(12); ok(p().fired.vomit == null, "לא מקיא אחרי טיפול");
-    E.dispose("alon", E.data("alon").diagnosis.options[0], "discharge", "x"); ok(E.debrief("alon").discharge.length === 0, "שחרור תקין");
+    E.order("alon", "urine"); E.order("alon", "chem"); at(12.5); ok(p().fired.vomit == null, "לא מקיא אחרי טיפול");
+    E.dispose("alon", E.data("alon").diagnosis.options[0], "discharge", "x"); ok(E.debrief("alon").discharge.length === 0, "שחרור תקין " + JSON.stringify(E.debrief("alon").discharge));
+  });
+  run("alon", ({ p, at, E }) => {
+    E.treat("alon", "nsaid"); E.order("alon", "urine"); at(6);
+    E.dispose("alon", E.data("alon").diagnosis.options[0], "discharge", "x"); ok(E.debrief("alon").discharge.length === 1, "שחרור בלי תפקודי כליה: הערה");
   });
 };
 
@@ -263,9 +278,14 @@ T.shlomo = () => {
     E.treat("shlomo", "aspirin"); ok(p().given.at(-1).blocked, "אספירין לפני CT: חסום");
     E.order("shlomo", "ct_head"); E.order("shlomo", "carotid_us");
     at(8); E.treat("shlomo", "aspirin"); ok(!p().given.at(-1).blocked && p().state === "better", "אספירין אחרי CT: ניתן, better");
-    at(16); ok(p().fired.recurrence == null, "בלי הישנות אחרי אספירין");
-    E.dispose("shlomo", E.data("shlomo").diagnosis.options[0], "ward", "x");
+    at(11.5); ok(p().fired.recurrence != null && p().state === "worse", "גם אחרי אספירין: התסמינים יכולים לחזור");
+    at(14.5); ok(p().state === "start", "אחרי 3 דקות: עובר שוב");
+    E.dispose("shlomo", E.data("shlomo").diagnosis.options[0], "stroke_unit", "x");
     const b = E.debrief("shlomo"); ok(b.dxOk && b.destOk && b.mustDo.every(m => m.done), "דוח: הכול בוצע " + JSON.stringify(b.mustDo.filter(m => !m.done).map(m => m.name)));
+  });
+  run("shlomo", ({ p, at, E }) => {
+    at(9); E.dispose("shlomo", E.data("shlomo").diagnosis.options[0], "ward", "x");
+    at(12); ok(p().fired.recurrence == null && E.debrief("shlomo").destOk, "אשפוז מהיר: מחלקה מתקבלת, ואין אירוע במיון");
   });
   run("shlomo", ({ p, at, E }) => {
     at(11.5); ok(p().state === "worse", "בלי טיפול: הישנות בדקה 11");
@@ -289,16 +309,19 @@ T.omer = () => {
 T.mazal = () => {
   run("mazal", ({ p, at, E }) => {
     E.ask("mazal", "diet"); E.exam("mazal", "neuro"); E.order("mazal", "cbc"); E.order("mazal", "b12");
-    at(7.5); ok(p().state === "worse", "קמה ומתנדנדת: worse");
+    at(7.5); ok(p().state === "worse", "קמה לבד ומתנדנדת: worse");
     at(9.5); ok(p().state === "start", "חוזרת למיטה");
-    E.treat("mazal", "b12_injection"); ok(p().state === "better", "זריקת B12: better");
+    E.treat("mazal", "b12_injection"); E.treat("mazal", "fall_precautions");
     at(14); E.dispose("mazal", E.data("mazal").diagnosis.options[0], "discharge", "x");
-    const b = E.debrief("mazal"); ok(b.dxOk && b.destOk && b.discharge.length === 0 && b.mustDo.every(m => m.done), "שחרור תקין, הכול בוצע");
+    const b = E.debrief("mazal"); ok(b.dxOk && b.destOk && b.discharge.length === 0 && b.mustDo.every(m => m.done), "שחרור עם תוכנית בטיחות: תקין, הכול בוצע");
+  });
+  run("mazal", ({ p, at, E }) => {
+    E.treat("mazal", "fall_precautions"); at(10); ok(p().fired.wobble == null, "מניעת נפילה: לא קמה לבד");
   });
   run("mazal", ({ E }) => {
     E.treat("mazal", "folic_acid");
     E.dispose("mazal", E.data("mazal").diagnosis.options[0], "discharge", "x");
-    const b = E.debrief("mazal"); ok(b.discharge.length === 2 && b.avoided.find(a => a.id === "folic_acid").given, "חומצה פולית ושחרור בלי בדיקות: מזיק ושתי הערות");
+    const b = E.debrief("mazal"); ok(b.discharge.length === 3 && b.avoided.find(a => a.id === "folic_acid").given, "חומצה פולית ושחרור בלי בדיקות ובלי בטיחות: מזיק ושלוש הערות");
   });
 };
 

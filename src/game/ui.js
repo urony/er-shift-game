@@ -980,7 +980,7 @@
         h("h3", {}, "מה היה חשוב לא לעשות"),
         h("ul", {}, b.avoided.map(a => h("li", {}, verdict(!a.given, a.name, false), a.given ? " · ניתן" : " · לא ניתן, יפה", a.why ? h("div", { class: "note" }, a.why) : null)),
           b.harmful.map(a => h("li", {}, verdict(false, a.name), " · ניתן, ועלול להזיק", a.why ? h("div", { class: "note" }, a.why) : null))),
-        p.rescued ? [h("h3", {}, "החייאה"), h("p", { class: "note" }, `הסדר שלכם: ${p.rescued.actions.map(x => (game.emergencyActions.find(a => a.id === x) || { name: x }).name).join(" ← ")}. ${p.rescued.failed ? "" : `תוך ${p.rescued.seconds} שניות.`}${p.rescued.byTeam ? " הצוות הבכיר הגיע וביצע את הפעולה המצילה. קריאה לצוות הייתה נכונה, ובפעם הבאה אפשר להתחיל בה בעצמכם." : ""} ${emergencyOrder(pid, p.rescued.step)}`)] : null,
+        p.rescued ? [h("h3", {}, "החייאה"), h("p", { class: "note" }, `הסדר שלכם: ${p.rescued.actions.map(x => (game.emergencyActions.find(a => a.id === x) || { name: x }).name).join(" ← ")}. ${p.rescued.failed ? "" : `תוך ${p.rescued.seconds} שניות.`}${p.rescued.byTeam ? " הצוות הבכיר הגיע וביצע את הפעולה המצילה. קריאה לצוות הייתה נכונה, ובפעם הבאה אפשר להתחיל בה בעצמכם." : ""} ${emergencyOrder(id, p.rescued.step)}`)] : null,
         h("h3", {}, "שאלות מפתח"),
         h("ul", {}, b.keyAsked.map(k => h("li", {}, verdict(k.asked, k.label, false), k.asked ? ((p.via || {})[k.id] === "bank" ? " · מהרשימה" : "") : " · לא נשאל"))),
         h("h3", {}, "נקודות ללמידה"),

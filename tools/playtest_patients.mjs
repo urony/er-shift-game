@@ -1,4 +1,4 @@
-// משחק מלא לכל אחד מ-8 המטופלים החדשים (מסלול טיפול נכון, ובחלקם גם מצב חירום), ואחר כך תורנות 2 ו-3.
+// משחק מלא לכל אחד מ-16 המטופלים (מסלול טיפול נכון, ובחלקם גם מצב חירום), ואחר כך תורנות 2 ו-3.
 // הרצה: node tools/playtest_patients.mjs "<נתיב מלא לקובץ המשחק>" <תיקיית צילומים> <רוחב> <גובה> [רק_מטופל]
 import { createRequire } from 'node:module';
 const require = createRequire('C:/Users/Uri/claude-tools/playwright/package.json');
@@ -16,19 +16,19 @@ const pdata = Object.fromEntries(readdirSync(path.join(root, 'patients')).filter
 const PLAN = {
   tal:   { ask: ['מה קרה?', 'את לוקחת תרופות?', 'יש מחלות במשפחה?'], tests: ['אקג', 'D-dimer', 'טרופונין'], treat: ['שיחה מרגיעה והדרכת נשימה'], wait: 9 },
   yoav:  { ask: ['מה קרה?', 'יש לך מחלות?'], tests: ['סוכר מדקירה באצבע'], emergency: 'גלוקוז', treatAfter: ['ארוחה'], wait: 3 },
-  rivka: { ask: ['מתי היא הייתה בסדר בפעם האחרונה?', 'היא הפסיקה לקחת מדלל דם?'], tests: ['סוכר מדקירה באצבע', 'CT ראש', 'CT עם חומר ניגוד לכלי הדם של הראש'], treat: ['תרופה להורדת לחץ דם לווריד'], wait: 13, treat2: ['תרופה ממיסת קרישים', 'הזמנת צנתור מוח'], away: true },
+  rivka: { ask: ['מתי היא הייתה בסדר בפעם האחרונה?', 'היא הפסיקה לקחת מדלל דם?'], tests: ['סוכר מדקירה באצבע', 'CT ראש', 'CTA'], treat: ['תרופה להורדת לחץ דם לווריד'], wait: 16, treat2: ['תרופה ממיסת קרישים', 'הזמנת צנתור מוח'], away: true },
   itay:  { ask: ['מה קרה?', 'אתה משתמש במשאף?'], tests: [], emergency: 'משאף', treatAfter: ['סטרואידים', 'חמצן'] },
-  shira: { ask: ['מה קרה?', 'איך המחזור?', 'מה את אוכלת?'], tests: ['ספירת דם', 'מאגרי ברזל'], treat: ['תוסף ברזל', 'לשתות מים'], wait: 6 },
-  maya:  { ask: ['יש לך אלרגיות?', 'מה אכלת?'], tests: [], emergency: 'אדרנלין', treatAfter: ['אנטיהיסטמין'] },
+  shira: { ask: ['מה קרה?', 'איך המחזור?', 'מה את אוכלת?'], tests: ['ספירת דם', 'מאגרי ברזל'], first: ['קימה בליווי'], treat: ['תוסף ברזל'], wait: 6 },
+  maya:  { ask: ['יש לך אלרגיות?', 'מה אכלת?'], tests: [], emergency: 'אדרנלין', wait: 3, treat2: ['אדרנלין'], treatAfter: ['אנטיהיסטמין'] },
   neta:  { ask: ['מה קרה?', 'יש לך אלרגיה לתרופות?', 'יש חום?'], tests: ['בדיקת שתן כללית', 'בדיקת היריון'], treat: ['אנטיביוטיקה'], wait: 6 },
-  alon:  { ask: ['איפה כואב?', 'אתה שותה מספיק?'], tests: ['בדיקת שתן כללית'], treat: ['משכך כאבים נוגד דלקת'], wait: 6 },
+  alon:  { ask: ['איפה כואב?', 'אתה שותה מספיק?'], tests: ['בדיקת שתן כללית', 'כימיה'], treat: ['משכך כאבים נוגד דלקת'], wait: 8 },
   victor: { ask: ['מחלות רקע?', 'מתי הייתה הדיאליזה האחרונה?'], tests: ['אקג', 'כימיה'], treat: ['סידן לווריד', 'גלוקוז לווריד', 'אינסולין', 'דיאליזה'], wait: 7 },
   yael:  { ask: ['מה קרה?', 'מחלות רקע?', 'את לוקחת תרופות?'], tests: ['סוכר מדקירה באצבע', 'כימיה'], treat: ['נוזלים לווריד', 'סטרואידים', 'גלוקוז לווריד'], wait: 7 },
-  hadas: { ask: ['מה קרה?', 'ירדת במשקל?', 'משתינה הרבה?'], tests: ['סוכר מדקירה באצבע', 'כימיה', 'גזים בדם', 'בדיקת שתן כללית'], treat: ['נוזלים לווריד'], wait: 8, treat2: ['אינסולין'] },
-  rotem: { ask: ['מה קרה?', 'ירדת במשקל?', 'איך המחזור?'], tests: ['אקג', 'TSH'], treat: ['חוסם בטא', 'תרופה נגד בלוטת התריס'], wait: 4 },
+  hadas: { ask: ['מה קרה?', 'ירדת במשקל?', 'משתינה הרבה?'], tests: ['סוכר מדקירה באצבע', 'כימיה', 'גזים בדם', 'קטונים בדם'], treat: ['נוזלים לווריד'], wait: 8, treat2: ['אינסולין'], wait2: 8, treat3: ['גלוקוז לווריד'] },
+  rotem: { ask: ['מה קרה?', 'ירדת במשקל?', 'איך המחזור?'], tests: ['אקג', 'TSH'], treat: ['חוסם בטא', 'תרופה נגד בלוטת התריס'], wait: 11 },
   shlomo: { ask: ['מה קרה?', 'מתי היית בסדר בפעם האחרונה?'], tests: ['סוכר מדקירה באצבע', 'אקג', 'CT ראש', 'דופלר צוואר'], wait: 8, treat2: ['אספירין'] },
   omer:  { ask: ['מה אכלת?', 'מה צבע השתן?', 'יש מחלות במשפחה?'], tests: ['ספירת דם', 'בדיקת שתן כללית', 'סוג דם והצלבה'], treat: ['נוזלים לווריד'], wait: 6, treat2: ['עירוי דם'] },
-  mazal: { ask: ['מה קרה?', 'איך התזונה?'], tests: ['ספירת דם', 'ויטמין B12'], treat: ['זריקת B12'], wait: 4 },
+  mazal: { ask: ['מה קרה?', 'איך התזונה?'], tests: ['ספירת דם', 'ויטמין B12'], first: ['קימה בליווי'], treat: ['זריקת B12'], wait: 6 },
 };
 
 const b = await chromium.launch({ channel: 'msedge' });
@@ -59,6 +59,7 @@ for (const pid of Object.keys(PLAN).filter(p => !only || only === 'patients' || 
   for (let i = 0; i < 12 && await page.$('#tour'); i++) { await page.click('#tour .bub .btn.primary', { force: true }); await page.waitForTimeout(300); }
   await page.click('.toast .x').catch(() => {});
   await shot('room');
+  if (plan.first) await step('first', async () => { await mode('טיפול'); for (const t of plan.first) await send(t); await page.locator('#text').blur(); });
   await step('ask', async () => { await mode('לשאול'); for (const q of plan.ask) await send(q); await page.locator('#text').blur(); await shot('asked'); });
   await step('monitor', async () => { await page.click('#monOff .btn'); await page.waitForTimeout(600); });
   await step('exam', async () => {
@@ -86,6 +87,8 @@ for (const pid of Object.keys(PLAN).filter(p => !only || only === 'patients' || 
   });
   if (plan.wait) await gameWait(plan.wait);
   if (plan.treat2) await step('treat2', async () => { await closeLayer(); await mode('טיפול'); for (const t of plan.treat2) await send(t); await page.locator('#text').blur(); await shot('treat2'); });
+  if (plan.wait2) await gameWait(plan.wait2);
+  if (plan.treat3) await step('treat3', async () => { await closeLayer(); await mode('טיפול'); for (const t of plan.treat3) await send(t); await page.locator('#text').blur(); });
   if (plan.away) await step('away', async () => {
     await page.waitForFunction(() => { const s = JSON.parse(localStorage.getItem('er-shift-v1')); const p = Object.values(s.patients)[0]; return !p.away && p.state === 'better'; }, null, { timeout: 60000 });
   });
@@ -127,10 +130,10 @@ for (const shiftNo of (!only || only === 'shifts' ? [2, 3] : [])) {
   while (Date.now() - t0 < 50000) {
     if (await page.$('.tri-pick button')) { await page.click('.tri-pick button.y'); tri++; await page.waitForTimeout(300); continue; }
     if (await page.$('#tour')) { await page.click('#tour .bub .btn.primary', { force: true }).catch(() => {}); await page.waitForTimeout(200); continue; }
-    const dist = page.locator('.sheet .foot.col .btn').first();
-    if (await dist.count()) { if (!disturb) await page.screenshot({ path: `${out}/shift${shiftNo}-disturb.png` }); await dist.click(); disturb++; await page.waitForTimeout(300); continue; }
     const emBack = page.locator('#emergency:not([hidden]) .btn.primary');
     if (await emBack.count() && await emBack.first().isVisible()) { await emBack.first().click().catch(() => {}); await page.waitForTimeout(300); continue; }
+    const dist = page.locator('.sheet .foot.col .btn').first();
+    if (await dist.count()) { if (!disturb) await page.screenshot({ path: `${out}/shift${shiftNo}-disturb.png` }); await dist.click({ timeout: 5000 }).catch(e => notes.push('disturb click: ' + e.message.split('\n')[0])); disturb++; await page.waitForTimeout(300); continue; }
     if (await page.$('#emergency:not([hidden]) .em')) { await page.locator('#emergency .acts button').first().click().catch(() => {}); await page.waitForTimeout(300); }
     await page.waitForTimeout(400);
   }
