@@ -41,7 +41,7 @@ T.tal = () => {
   run("tal", ({ p, at, E }) => {
     at(12); ok(p().state === "worse" && p().fired.spasm != null, "בלי טיפול: מחמירה ועוויתות");
     E.dispose("tal", E.data("tal").diagnosis.options[0], "discharge", "x");
-    ok(E.debrief("tal").discharge.length === 2, "שחרור בלי בדיקות ובלי הרגעה: שתי הערות");
+    ok(E.debrief("tal").discharge.length === 3, "שחרור בלי בדיקות ובלי הרגעה: שתי הערות ועוד הערה על מדדים לא יציבים");
   });
 };
 T.yoav = () => {
@@ -152,16 +152,31 @@ T.victor = () => {
     E.treat("victor", "insulin"); ok(p().given.at(-1).blocked, "אינסולין בלי גלוקוז: חסום");
     at(2); E.treat("victor", "calcium"); E.treat("victor", "glucose_iv"); E.treat("victor", "insulin");
     ok(!p().given.at(-1).blocked, "אינסולין אחרי גלוקוז: ניתן");
-    at(10.5); ok(p().fired.rewiden != null && p().state === "worse" && !!p().needFix, "הסידן מתפוגג: הקומפלקסים מתרחבים שוב");
-    E.treat("victor", "dialysis"); ok(p().state === "better" && !p().needFix, "דיאליזה: better");
-    at(20); ok(!E.S.emergency && p().fired.arrest == null, "בלי חירום אחרי טיפול נכון");
+    const k = () => p().tests.chem.result.rows.find(r => r.key === "k").value;
+    at(8); ok(k() === "7.4", "דגימה שנלקחה לפני האינסולין: אשלגן 7.4 גם אחרי שהאינסולין ניתן");
+    E.order("victor", "chem"); at(16); ok(k() === "6.6", "דגימה חדשה אחרי אינסולין: 6.6");
+    ok(p().fired.rewiden == null, "עם אינסולין: הקומפלקסים לא מתרחבים שוב");
+    E.treat("victor", "dialysis"); ok(p().state !== "better", "הזמנת דיאליזה: עוד לא better");
+    at(22.5); ok(p().state === "better", "אחרי הדיאליזה: better");
+    ok(!E.S.emergency && p().fired.arrest == null, "בלי חירום אחרי טיפול נכון");
     E.dispose("victor", E.data("victor").diagnosis.options[0], "icu", "x");
     const b = E.debrief("victor"); ok(b.dxOk && b.destOk && b.mustDo.every(m => m.done), "דוח: הכול בוצע");
   });
   run("victor", ({ p, at, E }) => {
+    at(2); E.treat("victor", "calcium");
+    at(10.5); ok(p().fired.rewiden != null && p().state === "worse" && !!p().needFix, "סידן בלי הורדת אשלגן: הקומפלקסים מתרחבים שוב");
+    E.treat("victor", "calcium"); ok(p().state === "better" && !p().needFix, "מנה נוספת של סידן: מתייצב");
+  });
+  run("victor", ({ p, at, E }) => {
     at(7.5); ok(p().state === "worse", "בלי טיפול: נחלש בדקה 7");
     at(14.1); ok(!!E.S.emergency && E.S.emergency.needs === "calcium", "בלי טיפול: חירום שצריך סידן");
-    E.emergencyAction("calcium", "סידן"); ok(!E.S.emergency, "סידן בחירום מסיים את החירום");
+    E.emergencyAction("defib", "שוק"); ok(!!E.S.emergency && p().log.at(-1).text.includes("אין קצב"), "שוק חשמלי כשיש דופק: המכשיר לא נותן שוק");
+    E.emergencyAction("call_team", "צוות"); ok(!!E.S.emergency, "קריאה לצוות: החירום נמשך עד שהצוות מגיע");
+    for (let i = 0; i < 42; i++) E.tick(1000);
+    ok(!E.S.emergency && p().rescued && p().rescued.byTeam && !p().closed, "הצוות הגיע ונתן סידן");
+  });
+  run("victor", ({ p, at, E }) => {
+    at(14.1); E.emergencyAction("calcium", "סידן"); ok(!E.S.emergency && !p().rescued.byTeam, "סידן בחירום מסיים את החירום");
   });
   run("victor", ({ p, at, E }) => {
     E.treat("victor", "fluids"); ok(p().state === "crash", "נוזלים לחולה דיאליזה: קריסה");
@@ -173,29 +188,52 @@ T.yael = () => {
   run("yael", ({ p, at, E }) => {
     E.ask("yael", "diseases"); E.order("yael", "glucose");
     at(1); E.treat("yael", "fluids"); ok(p().state !== "better", "נוזלים לבד: עדיין לא better");
-    at(6.5); ok(p().fired.fluids_fade != null && !!p().needFix, "הנוזלים לא מחזיקים");
-    E.treat("yael", "steroids"); ok(p().state === "better" && !p().needFix, "סטרואידים: better");
+    at(6.5); ok(p().fired.fluids_fade != null, "הנוזלים לא מחזיקים");
+    E.treat("yael", "steroids"); ok(p().state !== "better", "סטרואיד: עדיין לא better מיד");
     E.treat("yael", "glucose_iv");
-    at(15); ok(p().fired.worse == null && p().state === "better", "לא מחמירה אחרי סטרואידים");
+    at(13); ok(p().fired.recovering != null && p().state === "better", "נוזלים, סטרואיד וסוכר: better אחרי זמן");
+    at(15); ok(p().fired.worse == null && p().state === "better", "לא מחמירה אחרי הטיפול");
     E.dispose("yael", E.data("yael").diagnosis.options[0], "ward", "x");
-    const b = E.debrief("yael"); ok(b.dxOk && b.destOk && b.mustDo.every(m => m.done), "דוח: הכול בוצע");
+    const b = E.debrief("yael"); ok(b.dxOk && b.destOk && b.mustDo.every(m => m.done), "דוח: הכול בוצע, ומחלקה מתקבלת אחרי ייצוב");
+  });
+  run("yael", ({ p, at, E }) => {
+    E.treat("yael", "steroids"); at(10); ok(p().state !== "better", "סטרואיד בלי נוזלים וסוכר: אין שיפור אוטומטי");
+    E.dispose("yael", E.data("yael").diagnosis.options[0], "ward", "x");
+    ok(!E.debrief("yael").destOk, "מחלקה בלי ייצוב: יעד שגוי");
   });
   run("yael", ({ p, at }) => { at(7.5); ok(p().state === "worse", "בלי טיפול: worse בדקה 7"); });
   run("yael", ({ p, at, E }) => {
     E.treat("yael", "beta_blocker"); ok(p().state === "crash", "חוסם בטא בהלם: קריסה");
     E.treat("yael", "steroids"); ok(p().state !== "crash", "סטרואידים מתקנים את הקריסה");
-    at(7); ok(p().state === "better", "שש דקות אחרי סטרואידים: better");
+    E.treat("yael", "fluids"); E.treat("yael", "glucose_iv");
+    at(7); ok(p().state === "better", "שש דקות אחרי הטיפול המלא: better");
+  });
+  run("yael", ({ p, E }) => {
+    E.treat("yael", "adrenaline");
+    ok(p().given.at(-1).grade === "harmful", "אדרנלין לשריר בהלם אדיסוני: מסומן מזיק");
   });
 };
 T.hadas = () => {
   run("hadas", ({ p, at, E }) => {
-    E.order("hadas", "glucose"); E.ask("hadas", "weight");
+    E.order("hadas", "glucose"); E.ask("hadas", "weight"); E.order("hadas", "ketones");
     E.treat("hadas", "insulin"); ok(p().given.at(-1).blocked, "אינסולין לפני אשלגן ונוזלים: חסום");
     at(1); E.treat("hadas", "fluids"); E.order("hadas", "chem"); E.order("hadas", "blood_gas");
-    at(9); E.treat("hadas", "insulin"); ok(!p().given.at(-1).blocked && p().state === "better", "אחרי נוזלים וכימיה: אינסולין ניתן, better");
-    at(14); ok(p().fired.worse == null && p().fired.drowsy == null, "לא מחמירה");
+    at(3); E.order("hadas", "chem"); E.treat("hadas", "insulin"); ok(p().given.at(-1).blocked, "אינסולין לפני שעה ראשונה של נוזלים: חסום");
+    at(9); E.treat("hadas", "insulin"); ok(!p().given.at(-1).blocked && p().state !== "better", "אחרי נוזלים וכימיה: אינסולין ניתן, השיפור עוד לא מיידי");
+    at(13.5); ok(p().state === "better", "שעה אחרי האינסולין: better");
+    const glu = () => p().tests.chem.result.rows.find(r => r.key === "glu").value;
+    E.order("hadas", "chem"); at(21); ok(glu() === "390", "דגימה שנלקחה 4 דקות אחרי האינסולין: 390");
+    E.order("hadas", "chem"); at(28); ok(glu() === "290", "דגימה מאוחרת יותר: 290");
+    E.treat("hadas", "glucose_iv"); ok(p().given.at(-1).grade === "critical", "גלוקוז אחרי אינסולין, כשהסוכר ירד: חיוני");
+    at(29); E.order("hadas", "chem"); at(36); ok(glu() === "250", "עם גלוקוז בנוזלים: הסוכר יציב סביב 250");
+    ok(p().fired.worse == null && p().fired.drowsy == null, "לא מחמירה");
     E.dispose("hadas", E.data("hadas").diagnosis.options[0], "icu", "x");
-    const b = E.debrief("hadas"); ok(b.dxOk && b.destOk && b.mustDo.every(m => m.done), "דוח: הכול בוצע " + JSON.stringify(b.mustDo.filter(m => !m.done).map(m => m.name)));
+    const b = E.debrief("hadas"); ok(b.dxOk && b.destOk && b.mustDo.every(m => m.done) && !b.avoided.find(a => a.id === "glucose_iv").given, "דוח: הכול בוצע, והגלוקוז המאוחר לא נספר כטעות " + JSON.stringify(b.mustDo.filter(m => !m.done).map(m => m.name)));
+  });
+  run("hadas", ({ p, E }) => {
+    E.treat("hadas", "glucose_iv"); ok(p().given.at(-1).grade === "harmful", "גלוקוז בהתחלה: מזיק");
+    E.dispose("hadas", E.data("hadas").diagnosis.options[0], "ward", "x");
+    const b = E.debrief("hadas"); ok(b.avoided.find(a => a.id === "glucose_iv").given && !b.destOk, "דוח: גלוקוז מוקדם נספר, מחלקה רגילה לא מתקבלת");
   });
   run("hadas", ({ p, at }) => { at(6.5); ok(p().state === "worse", "בלי נוזלים: worse בדקה 6"); });
   run("hadas", ({ p, E }) => {
@@ -216,7 +254,7 @@ T.rotem = () => {
     E.treat("rotem", "calm_breathing"); ok(p().state !== "better", "הרגעה לבד לא מורידה את הדופק");
     at(10.5); ok(p().state === "worse", "בלי טיפול: worse");
     E.dispose("rotem", "התקף חרדה", "discharge", "x");
-    const b = E.debrief("rotem"); ok(!b.dxOk && b.discharge.length === 2, "התקף חרדה ושחרור בלי בדיקה: שגוי, שתי הערות");
+    const b = E.debrief("rotem"); ok(!b.dxOk && b.discharge.length === 3, "התקף חרדה ושחרור בלי בדיקה: שגוי, שתי הערות ועוד הערה על דופק מהיר");
   });
 };
 T.shlomo = () => {

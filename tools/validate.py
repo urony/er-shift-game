@@ -37,20 +37,38 @@ for p in patients:
             kind, i = action.split(":")
             table = {"test": {**p["tests"], **p.get("panels", {})}, "treat": p["treatments"], "ask": p["history"], "exam": p["exam"]}[kind]
             check([i], table, f"{n}.mustDo")
+    def check_req(req, where):
+        for option in req.split("|"):  # a|b = מספיק אחד מהם
+            option, _, after = option.partition("@after:")  # test:coag@after:heparin
+            if after:
+                check([after], catalog["treatments"], f"{where}@after")
+            kind, i = option.split(":")
+            i = i.split(">")[0]  # treat:fluids>3 = ניתן לפני 3 דקות לפחות
+            table = {"test": catalog["tests"], "treat": catalog["treatments"],
+                     "ask": p["history"], "exam": catalog["exams"]}[kind]
+            check([i], table, where)
     for t, v in p["treatments"].items():
         for req in v.get("requires", []):
-            for option in req.split("|"):  # a|b = מספיק אחד מהם
-                option, _, after = option.partition("@after:")  # test:coag@after:heparin
-                if after:
-                    check([after], catalog["treatments"], f"{n}.{t}.requires@after")
-                kind, i = option.split(":")
-                table = {"test": catalog["tests"], "treat": catalog["treatments"],
-                         "ask": p["history"], "exam": catalog["exams"]}[kind]
-                check([i], table, f"{n}.{t}.requires")
+            check_req(req, f"{n}.{t}.requires")
+        for w in v.get("when", []):
+            check_req(w["if"], f"{n}.{t}.when")
+            if w.get("grade") not in (None, "critical", "helpful", "optional", "partial", "unneeded", "harmful", "context"):
+                errors.append(f"{n}.{t}.when: דירוג לא מוכר {w.get('grade')}")
+    for c in (p.get("dischargeRequires") or {}).get("checks", []):
+        for req in c["any"]:
+            check_req(req, f"{n}.dischargeRequires.checks")
+    for k in p.get("panelsAfterTreatment", {}):
+        tid = k.split("@")[0]
+        if tid not in catalog["treatments"] and tid not in catalog["panels"]:
+            errors.append(f"{n}.panelsAfterTreatment: מזהה לא מוכר '{k}'")
+    for a in p["diagnosis"].get("alsoAccept", []) + p["diagnosis"].get("acceptIfBetter", []):
+        check([a], catalog["dispositions"], f"{n}.disposition")
         if "recoverWith" in v:
             check([v["recoverWith"]], catalog["treatments"], f"{n}.{t}.recoverWith")
     for step in p["timeline"]:
         check(step.get("unlessDone", []), catalog["treatments"], f"{n}.timeline.{step['id']}")
+        check(step.get("ifFired", []) + step.get("unlessFired", []), [s["id"] for s in p["timeline"]], f"{n}.timeline.{step['id']}.ifFired")
+        check(step.get("ifDone", []), catalog["treatments"], f"{n}.timeline.{step['id']}.ifDone")
         if "afterTreatment" in step:
             check([step["afterTreatment"]], catalog["treatments"], f"{n}.timeline.{step['id']}")
         if "emergency" in step:

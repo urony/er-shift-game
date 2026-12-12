@@ -867,6 +867,14 @@
   }
 
   // ---------- חירום ----------
+  // הסדר הנכון בחירום, לפי סוג האירוע (לא כל חירום הוא דום לב)
+  function emergencyOrder(pid, stepId) {
+    const st = (Dt(pid).timeline.find(s => s.id === stepId) || {}).emergency || {};
+    if (st.order) return `הסדר הנכון: ${st.order}`;
+    return st.needs === "defib"
+      ? "הסדר הנכון: מוודאים שאין דופק ונשימה תקינה, קוראים לצוות, מתחילים עיסויים, ושוק חשמלי רק כשהמכשיר מזהה קצב שמתאים לשוק."
+      : "הסדר הנכון: בודקים הכרה, נשימה ודופק, קוראים לצוות, ונותנים מיד את הטיפול בסיבה.";
+  }
   function showEmergency(pid) {
     const E = S().emergency, p = P(pid), d = Dt(pid);
     Sound.alarm("em", true);
@@ -972,7 +980,7 @@
         h("h3", {}, "מה היה חשוב לא לעשות"),
         h("ul", {}, b.avoided.map(a => h("li", {}, verdict(!a.given, a.name, false), a.given ? " · ניתן" : " · לא ניתן, יפה", a.why ? h("div", { class: "note" }, a.why) : null)),
           b.harmful.map(a => h("li", {}, verdict(false, a.name), " · ניתן, ועלול להזיק", a.why ? h("div", { class: "note" }, a.why) : null))),
-        p.rescued ? [h("h3", {}, "החייאה"), h("p", { class: "note" }, `הסדר שלכם: ${p.rescued.actions.map(x => (game.emergencyActions.find(a => a.id === x) || { name: x }).name).join(" ← ")}. ${p.rescued.failed ? "" : `תוך ${p.rescued.seconds} שניות.`} הסדר הנכון: מוודאים שאין דופק, קוראים לצוות, מתחילים עיסויים, ושוק חשמלי ברגע שהמכשיר מוכן.`)] : null,
+        p.rescued ? [h("h3", {}, "החייאה"), h("p", { class: "note" }, `הסדר שלכם: ${p.rescued.actions.map(x => (game.emergencyActions.find(a => a.id === x) || { name: x }).name).join(" ← ")}. ${p.rescued.failed ? "" : `תוך ${p.rescued.seconds} שניות.`}${p.rescued.byTeam ? " הצוות הבכיר הגיע וביצע את הפעולה המצילה. קריאה לצוות הייתה נכונה, ובפעם הבאה אפשר להתחיל בה בעצמכם." : ""} ${emergencyOrder(pid, p.rescued.step)}`)] : null,
         h("h3", {}, "שאלות מפתח"),
         h("ul", {}, b.keyAsked.map(k => h("li", {}, verdict(k.asked, k.label, false), k.asked ? ((p.via || {})[k.id] === "bank" ? " · מהרשימה" : "") : " · לא נשאל"))),
         h("h3", {}, "נקודות ללמידה"),

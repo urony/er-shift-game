@@ -76,6 +76,10 @@ const Engine = (() => {
       if (S.emergency && S.emergency.pid === id) continue;
       runTimeline(p, d);
     }
+    if (S.emergency && S.emergency.teamAt && S.elapsed >= S.emergency.teamAt) {
+      const E = S.emergency;
+      rescue(P(E.pid), data(E.pid), E, E.needs, true);
+    }
     if (S.emergency && S.elapsed >= S.emergency.deadline) emergencyFail();
   }
 
@@ -84,6 +88,12 @@ const Engine = (() => {
     const done = (p, t) => (d.treatments[t] || {}).countsOnlyAfterRecovery ? doneAfterRecovery(p, t) != null : doneAt(p, t) != null;
     for (const step of d.timeline) {
       if (p.fired[step.id] || p.skipped[step.id]) continue;
+      // שלב שקורה רק אם שלב אחר כבר קרה (מאיה: תגובה חלקית רק אם האדרנלין ניתן באיחור)
+      if ((step.ifFired || []).some(e => p.fired[e] == null)) continue;
+      // ifDone: השלב מחכה עד שכל הטיפולים האלה ניתנו (יעל מתאוששת רק אחרי נוזלים, סטרואיד וסוכר)
+      if ((step.ifDone || []).some(t => !done(p, t))) continue;
+      // unlessFired: שלב שכבר לא רלוונטי אחרי שלב אחר (ויקטור: אחרי שהדיאליזה הורידה את האשלגן)
+      if ((step.unlessFired || []).some(e => p.fired[e] != null)) { p.skipped[step.id] = true; continue; }
       if (step.afterTreatment) {
         const at = doneAt(p, step.afterTreatment);
         if (at == null) continue;
@@ -124,8 +134,9 @@ const Engine = (() => {
         setState(p, "better", step.vitals || d.betterVitals);
       } else if (step.vitals) Object.assign(p.vitals, toVitals(step.vitals));
     } else if (step.vitals || step.state) {
+      // force: האירוע קורה גם אחרי טיפול נכון (טיפול מפחית סיכון ואינו ביטוח)
       if (p.state === "crash" && p.crash) Object.assign(p.crash.vitals, toVitals(step.vitals || {}));
-      else if (p.state !== "better") setState(p, step.state || "worse", step.vitals);
+      else if (p.state !== "better" || step.force) setState(p, step.state || "worse", step.vitals);
     }
     log(p, { type: "event", level, text: step.message, companion: fromCompanion });
     emit("event", { pid: p.id, level, text: step.message, companion: fromCompanion });
@@ -176,20 +187,52 @@ const Engine = (() => {
       S.resources[c.resource] = start + c.duration * MIN;
     }
     const repeat = !!p.tests[tid];
-    p.tests[tid] = { orderedAt: S.elapsed, readyAt: start + c.duration * MIN, arrived: false, read: false, repeat };
+    // sampleAt: מתי נלקחה הדגימה או צולמה ההדמיה. התוצאה משקפת את המטופל ברגע הזה, לא ברגע שהיא חוזרת.
+    p.tests[tid] = { orderedAt: S.elapsed, sampleAt: start, readyAt: start + c.duration * MIN, arrived: false, read: false, repeat };
     log(p, { type: "order", test: tid, label: c.name, readyAt: p.tests[tid].readyAt, queued });
   }
 
+  // האם טיפול ניתן מספיק זמן לפני רגע הדגימה. מפתח "insulin@8": אינסולין שניתן לפחות 8 דקות משחק לפני הדגימה.
+  // נספר רק מתן בפועל (לא חסום) ולא מתן שסומן מזיק באותו רגע (גלוקוז שניתן להדס לפני האינסולין לא "מוריד" את הסוכר).
+  function givenBefore(p, key, sampleT, defLag) {
+    const [id, lag] = key.split("@");
+    const need = (lag != null ? +lag : defLag) * MIN;
+    const hits = p.given.filter(g => g.id === id && !g.blocked && g.grade !== "harmful" && g.t + need <= sampleT);
+    return hits.length ? hits[hits.length - 1].t : null;
+  }
+  const PANEL_LAG = 2;   // דקות משחק עד שטיפול נראה בבדיקת דם
+  function rangeFor(d, key, range) {
+    const R = D.catalog;
+    if (d.age != null && d.age < 18) {
+      const t = (d.sex === "female" && R.teenFemaleRanges && R.teenFemaleRanges[key]) || (R.teenRanges && R.teenRanges[key]);
+      if (t) return t;
+    }
+    return (d.sex === "female" && R.femaleRanges[key]) || range;
+  }
   function resultFor(p, d, tid) {
+    const sampleT = (p.tests[tid] && p.tests[tid].sampleAt != null) ? p.tests[tid].sampleAt : S.elapsed;
     if (D.catalog.panels[tid]) {
       const after = {};
-      for (const [k, v] of Object.entries(d.panelsAfterTreatment || {})) {
-        if (D.catalog.treatments[k]) { if (done(p, k)) Object.assign(after, v[tid] || {}); }   // לפי טיפול שניתן
-        else if (k === tid && p.recovered) Object.assign(after, v);                                // מבנה ישן: לפי בדיקה
+      // לפי סדר הזמן שבו ניתנו הטיפולים: הטיפול האחרון קובע (דיאליזה אחרי אינסולין)
+      const entries = Object.entries(d.panelsAfterTreatment || {}).map(([k, v]) => ({ k, v, at: D.catalog.treatments[k.split("@")[0]] ? givenBefore(p, k, sampleT, PANEL_LAG) : null }))
+        .sort((a, b) => (a.at ?? -1) - (b.at ?? -1));
+      for (const { k, v, at } of entries) {
+        if (D.catalog.treatments[k.split("@")[0]]) { if (at != null) Object.assign(after, v[tid] || {}); }   // לפי טיפול שניתן לפני הדגימה
+        else if (k === tid && p.recovered) Object.assign(after, v);                                          // מבנה ישן: לפי בדיקה
       }
-      const vals = Object.assign({}, d.panels[tid] || {}, after);
+      const given = Object.assign({}, d.panels[tid] || {}, after);
+      const vals = Object.assign({}, given);
+      // ספירת דם עקבית: המטוקריט נגזר מההמוגלובין, ומספר הכדוריות מהמטוקריט ומגודל הכדורית
+      if (tid === "cbc") {
+        const def = k => (D.catalog.panels.cbc.find(r => r[0] === k) || [])[4];
+        if (given.hb != null && given.hct == null) vals.hct = String(Math.round(+given.hb * 3));
+        if (given.rbc == null && (given.hct != null || given.hb != null || given.mcv != null)) {
+          const hct = +(vals.hct ?? def("hct")), mcv = +(vals.mcv ?? def("mcv"));
+          vals.rbc = (hct * 10 / mcv).toFixed(2);
+        }
+      }
       const rows = D.catalog.panels[tid].map(([key, name, unit, range, normal]) => {
-        const shown = (d.sex === "female" && D.catalog.femaleRanges[key]) || range;
+        const shown = rangeFor(d, key, range);
         const value = vals[key] ?? normal;
         const [lo, hi] = shown.split("-").map(Number);
         const flag = +value < lo ? "low" : +value > hi ? "high" : "";
@@ -198,10 +241,10 @@ const Engine = (() => {
       return { rows };
     }
     const spec = d.tests[tid] || {};
-    // התוצאה משתנה אחרי טיפול או אירוע: לוקחים את המאוחר ביותר שכבר קרה
+    // התוצאה משתנה אחרי טיפול או אירוע שקרו לפני הדגימה: לוקחים את המאוחר ביותר
     let best = null;
-    for (const [t, txt] of Object.entries(spec.afterTreatment || {})) { const at = lastDoneAt(p, t); if (at != null && (!best || at >= best.at)) best = { at, txt }; }
-    for (const [e, txt] of Object.entries(spec.afterEvent || {})) { const at = p.fired[e]; if (at != null && (!best || at >= best.at)) best = { at, txt }; }
+    for (const [t, txt] of Object.entries(spec.afterTreatment || {})) { const at = givenBefore(p, t, sampleT, 0); if (at != null && (!best || at >= best.at)) best = { at, txt }; }
+    for (const [e, txt] of Object.entries(spec.afterEvent || {})) { const at = p.fired[e]; if (at != null && at <= sampleT && (!best || at >= best.at)) best = { at, txt }; }
     return { text: best ? best.txt : (spec.result || D.catalog.tests[tid].default) };
   }
 
@@ -232,6 +275,8 @@ const Engine = (() => {
         return !!(p.tests[id] && p.tests[id].arrived && p.tests[id].orderedAt >= at);
       }
       if (kind === "test") return p.tests[id] && p.tests[id].arrived;
+      // "treat:fluids>3": הטיפול ניתן לפני 3 דקות משחק לפחות (הדס: אינסולין רק אחרי שעה ראשונה של נוזלים)
+      if (kind === "treat" && id.includes(">")) { const [tid, m] = id.split(">"); const at = doneAt(p, tid); return at != null && S.elapsed - at >= +m * MIN; }
       if (kind === "treat") return done(p, id);
       if (kind === "ask") return !!p.asked[id];
       if (kind === "exam") return !!p.examined[id];
@@ -239,9 +284,16 @@ const Engine = (() => {
     });
   }
 
+  // טיפול תלוי מצב: "when" הוא רשימת מצבים, והראשון שמתקיים דורס את הדירוג, התגובה וההשפעה
+  // (הדס: גלוקוז מזיק בהתחלה, וחיוני כשהסוכר ירד תחת אינסולין והחמצת עוד לא נפתרה)
+  function variantOf(p, base) {
+    if (!base || !base.when) return base;
+    const v = base.when.find(w => reqMet(p, w.if));
+    return v ? Object.assign({}, base, v) : base;
+  }
   function treat(pid, tid, opts = {}) {
     const p = P(pid), d = data(pid), c = D.catalog.treatments[tid];
-    const tr = d.treatments[tid];
+    const tr = variantOf(p, d.treatments[tid]);
     const label = c.name;
     if (tid === "monitor") {
       if (p.monitor) { log(p, { type: "sys", text: "כבר מחובר למוניטור." }); return; }
@@ -260,7 +312,8 @@ const Engine = (() => {
       }
     }
     const phased = tr && (tr.beforeRecovery || tr.afterRecovery);
-    const givenSame = phased ? p.given.some(g => g.id === tid && !g.blocked && !!g.rec === !!p.recovered) : done(p, tid);
+    const givenSame = phased ? p.given.some(g => g.id === tid && !g.blocked && !!g.rec === !!p.recovered)
+      : (tr && tr.when) ? p.given.some(g => g.id === tid && !g.blocked && g.grade === tr.grade) : done(p, tid);
     const fixing = p.needFix && p.needFix.with.includes(tid);
     if (givenSame && tid !== "monitor" && !(tr && tr.repeatable) && !fixing && !(p.state === "crash" && p.crash && p.crash.recoverWith === tid)) {
       log(p, { type: "sys", text: `${label}: כבר ניתן.` });
@@ -270,7 +323,7 @@ const Engine = (() => {
     if (tr && (tr.beforeRecovery || tr.afterRecovery)) text = (p.recovered ? tr.afterRecovery : tr.beforeRecovery).response;
     const phase = phased ? (p.recovered ? tr.afterRecovery : tr.beforeRecovery) || {} : {};
     const grade = phase.grade || (tr ? tr.grade : "unlisted");
-    p.given.push({ id: tid, t: S.elapsed, grade, state: p.state, rec: !!p.recovered });
+    p.given.push({ id: tid, t: S.elapsed, grade, state: p.state, rec: !!p.recovered, why: tr && tr.why });
     log(p, { type: "treat", id: tid, label, text });
 
     // תיקון הידרדרות חוזרת
@@ -351,23 +404,41 @@ const Engine = (() => {
     const p = P(E.pid), d = data(E.pid);
     E.actions.push({ id: action, t: S.elapsed });
     log(p, { type: "sys", text: `בחירום: ${name || action}` });
-    if (action === E.needs) {
+    // קריאה לצוות: הצוות הבכיר מגיע אחרי זמן קצר ומבצע את מה שנדרש, אם עד אז לא בוצע
+    if (action === "call_team" && !E.teamAt) {
+      E.teamAt = S.elapsed + TEAM_MS;
+      E.deadline = Math.max(E.deadline, E.teamAt + 1000);
+      log(p, { type: "sys", text: "צוות ההחייאה בדרך. ממשיכים לטפל עד שהוא מגיע." });
+      return "continue";
+    }
+    // שוק חשמלי רק בקצב שמתאים לשוק (פרפור חדרים). במצב אחר המכשיר לא נותן שוק.
+    if (action === "defib" && E.needs !== "defib") {
+      log(p, { type: "sys", text: "המכשיר מנתח את הקצב: \"אין קצב שמתאים לשוק\". שוק חשמלי לא יעזור כאן." });
+      return "continue";
+    }
+    if (action === E.needs) return rescue(p, d, E, action, false);
+    return "continue";
+  }
+  const TEAM_MS = 40000;
+  function rescue(p, d, E, action, byTeam) {
+    {
       const step = d.timeline.find(s => s.id === E.step);
       S.emergency = null;
       delete p.vitals.rhythm;
       setState(p, "postArrest");
       Object.assign(p.vitals, E.pre.vitals);
       delete p.vitals.rhythm;
-      p.given.push({ id: action, t: S.elapsed, grade: "critical", emergency: true, rec: !!p.recovered });
+      p.given.push({ id: action, t: S.elapsed, grade: "critical", emergency: true, byTeam, rec: !!p.recovered });
       // כשהפעולה בחירום היא גם הטיפול (גלוקוז, משאף, אדרנלין), היא משפיעה כמו טיפול רגיל
       const tr = d.treatments[action];
       if (tr && tr.effect) { if (tr.vitals) Object.assign(p.vitals, toVitals(tr.vitals)); applyEffect(p, d, action, tr, false); }
-      p.rescued = { step: E.step, actions: E.actions.map(a => a.id), seconds: Math.round((S.elapsed - E.start) / 1000) };
-      log(p, { type: "event", level: "good", text: step.emergency.success });
-      emit("emergencyEnd", { pid: p.id, ok: true, text: step.emergency.success });
+      p.rescued = { step: E.step, actions: E.actions.map(a => a.id), seconds: Math.round((S.elapsed - E.start) / 1000), byTeam };
+      const name = (D.game.emergencyActions.find(a => a.id === action) || {}).name || action;
+      const text = byTeam ? `צוות ההחייאה הגיע ולקח פיקוד: ${name}. ${step.emergency.success}` : step.emergency.success;
+      log(p, { type: "event", level: "good", text });
+      emit("emergencyEnd", { pid: p.id, ok: true, text });
       return "ok";
     }
-    return "continue";
   }
 
   function emergencyFail() {
@@ -385,7 +456,7 @@ const Engine = (() => {
   function setTriage(pid, color) { P(pid).triage = color; emit("state", { pid }); }
   function dispose(pid, dx, dest, reason) {
     const p = P(pid);
-    p.closed = { dx, dest, reason, t: S.elapsed };
+    p.closed = { dx, dest, reason, t: S.elapsed, state: p.state, vitals: { ...p.vitals } };
     log(p, { type: "sys", text: `הועבר/ה: ${D.catalog.dispositions[dest]}.` });
     emit("state", { pid });
   }
@@ -399,7 +470,9 @@ const Engine = (() => {
     const when = action => {
       const [kind, id] = action.split(":");
       if (kind === "test") return [p.tests[id] && p.tests[id].orderedAt, D.catalog.tests[id].name];
-      if (kind === "treat") return [(d.treatments[id] || {}).countsOnlyAfterRecovery ? doneAfterRecovery(p, id) : doneAt(p, id), D.catalog.treatments[id].name];
+      // טיפול נספר כ"בוצע" רק כשניתן בזמן שבו הוא מתאים (גלוקוז שניתן להדס לפני האינסולין לא נספר)
+      if (kind === "treat") return [(d.treatments[id] || {}).countsOnlyAfterRecovery ? doneAfterRecovery(p, id)
+        : (p.given.find(g => g.id === id && !g.blocked && g.grade !== "harmful") || {}).t, D.catalog.treatments[id].name];
       if (kind === "ask") return [p.asked[id] || null, D.intents[id].label];
       if (kind === "exam") return [p.examined[id] || null, (D.catalog.exams[id] || {}).name || id];
       return [null, action];
@@ -412,11 +485,15 @@ const Engine = (() => {
       const ok = t != null && (!m.withinMinutes || m2 <= m.withinMinutes);
       return { name, done: t != null, minute: m2, within: m.withinMinutes, ok, why: m.why, alternative: m.alternative };
     });
-    const avoided = d.debrief.mustAvoid.map(id => ({ id, name: D.catalog.treatments[id].name, given: done(p, id), why: (d.treatments[id] || {}).why }));
+    // "נמנעתם" נשבר רק אם הטיפול ניתן בזמן שבו הוא מזיק (גלוקוז להדס מאוחר יותר הוא טיפול נכון)
+    const avoided = d.debrief.mustAvoid.map(id => ({ id, name: D.catalog.treatments[id].name,
+      given: p.given.some(g => g.id === id && !g.blocked && !["critical", "helpful"].includes(g.grade)), why: (d.treatments[id] || {}).why }));
     const harmful = p.given.filter(g => g.grade === "harmful" && !d.debrief.mustAvoid.includes(g.id))
-      .map(g => ({ id: g.id, name: D.catalog.treatments[g.id].name, why: (d.treatments[g.id] || {}).why }));
+      .map(g => ({ id: g.id, name: D.catalog.treatments[g.id].name, why: g.why || (d.treatments[g.id] || {}).why }));
     const dxOk = p.closed && p.closed.dx === d.diagnosis.options[0];
-    const accept = [d.diagnosis.disposition, ...(d.diagnosis.alsoAccept || [])];
+    // acceptIfBetter: יעד שמתאים רק אחרי ייצוב (יעל למחלקה פנימית רק אחרי שהלחץ עלה)
+    const accept = [d.diagnosis.disposition, ...(d.diagnosis.alsoAccept || []),
+      ...(p.closed && p.closed.state === "better" ? (d.diagnosis.acceptIfBetter || []) : [])];
     const destOk = p.closed && accept.includes(p.closed.dest);
     const keyAsked = Object.entries(d.history).filter(([, h]) => h.key).map(([id]) => ({ id, label: D.intents[id].label, asked: !!p.asked[id] }));
     // שחרור הביתה: האם נעשו הבדיקות והטיפול שצריך לפני ששולחים הביתה
@@ -425,6 +502,19 @@ const Engine = (() => {
     if (R && p.closed && p.closed.dest === "discharge") {
       if ((R.tests || []).some(t => !(p.tests[t] && p.tests[t].arrived))) discharge.push(R.ifMissingTests);
       if (R.anyTreatment && !R.anyTreatment.some(t => done(p, t))) discharge.push(R.ifMissingTreatment);
+      for (const c of R.checks || []) if (!c.any.some(a => reqMet(p, a))) discharge.push(c.message);
+    }
+    // בכל שחרור הביתה: לא משחררים כשהמדדים עדיין חריגים או כשתוצאה עוד לא חזרה
+    if (p.closed && p.closed.dest === "discharge") {
+      const v = p.closed.vitals || p.vitals, bad = [];
+      if (v.hr > 110) bad.push(`דופק ${v.hr}`);
+      if (v.sys < 95) bad.push(`לחץ דם ${v.sys}/${v.dia}`);
+      if (v.spo2 < 93) bad.push(`ריווי חמצן ${v.spo2}%`);
+      if (v.rr > 24) bad.push(`${v.rr} נשימות בדקה`);
+      if (["worse", "crash", "arrest"].includes(p.closed.state) || bad.length)
+        discharge.push(`שחררתם הביתה כשהמצב עוד לא התייצב${bad.length ? ` (${bad.join(", ")})` : ""}. משחררים רק אחרי שיפור, מדדים יציבים ותוכנית המשך. אם אי אפשר להגיע לזה במיון, משאירים להשגחה.`);
+      const pending = Object.entries(p.tests).filter(([, t]) => !t.arrived && t.orderedAt <= p.closed.t).map(([id]) => D.catalog.tests[id].name);
+      if (pending.length) discharge.push(`שחררתם לפני שחזרה תוצאה שהזמנתם: ${pending.join(", ")}. בדיקה שהוזמנה צריך לקרוא לפני שמחליטים.`);
     }
     return { mustDo, avoided, harmful, dxOk, destOk, keyAsked, discharge, teaching: d.debrief.teachingPoints, links: d.debrief.curriculumLinks,
       correctDx: d.diagnosis.options[0], correctDest: D.catalog.dispositions[d.diagnosis.disposition], hidden: d.hiddenDiagnosis };
