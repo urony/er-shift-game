@@ -1,12 +1,16 @@
 // מוניטור ליד המיטה: עקומת אק"ג, עקומת ריווי ונשימה, ציור "בסריקה" כמו במוניטור אמיתי.
-// source() מחזיר: { on, rhythm: "sinus"|"af"|"vf", hr, spo2, rr, st, sys }. af: פרפור פרוזדורים, קצב לא סדיר ובלי גל P
+// source() מחזיר: { on, rhythm: "sinus"|"af"|"vf"|"hyperk", hr, spo2, rr, st, sys }. af: פרפור פרוזדורים, קצב לא סדיר ובלי גל P.
+// hyperk: אשלגן גבוה (גל T מחודד, QRS רחב). בנתוני המטופל: monitor.rhythm, ו-monitor.rhythmAfter למצב "השתפר".
 const Monitor = (() => {
   const COLORS = { ecg: "#46F08E", pleth: "#45D6F4", resp: "#F2D14B", grid: "rgba(120,190,170,0.07)" };
   const g = (x, mu, w) => Math.exp(-((x - mu) * (x - mu)) / (2 * w * w));
 
-  function ecgShape(s, rr, st, noP) {
+  function ecgShape(s, rr, st, noP, hyperK) {
     const k = Math.min(1, rr / 0.62);          // דחיסה בדופק מהיר
     const x = s / k;
+    if (hyperK) {                              // אשלגן גבוה: בלי גל P, QRS רחב, גל T גבוה ומחודד
+      return -0.08 * g(x, 0.15, 0.016) + 0.8 * g(x, 0.19, 0.024) - 0.3 * g(x, 0.245, 0.022) + 0.85 * g(x, 0.37, 0.03);
+    }
     let v = (noP ? 0 : 0.12 * g(x, 0.08, 0.022)) - 0.1 * g(x, 0.165, 0.007) + 1.0 * g(x, 0.185, 0.009) - 0.26 * g(x, 0.205, 0.009);
     if (st) {                                  // עליית ST: מישור מורם בין ה-S ל-T
       const up = 1 / (1 + Math.exp(-(x - 0.212) / 0.006)), down = 1 / (1 + Math.exp((x - 0.33) / 0.03));
@@ -54,7 +58,7 @@ const Monitor = (() => {
       } else {
         const rr = 60 / Math.max(20, v.hr);
         const s = t - lastBeat;
-        ecg = s >= 0 && s < rr * 1.2 ? ecgShape(s, rr, v.st || 0, v.rhythm === "af") : 0;
+        ecg = s >= 0 && s < rr * 1.2 ? ecgShape(s, rr, v.st || 0, v.rhythm === "af", v.rhythm === "hyperk") : 0;
         ecg += 0.012 * Math.sin(t * 50) + 0.01 * Math.sin(t * 0.7);
         if (v.rhythm === "af") ecg += 0.035 * Math.sin(2 * Math.PI * 6.3 * t) + 0.025 * Math.sin(2 * Math.PI * 8.9 * t + 0.7); // גלי f
         const p = s - 0.2, amp = Math.max(0.15, Math.min(1, (v.sys || 120) / 120));

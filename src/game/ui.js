@@ -748,7 +748,7 @@
   function displayVitals(p) {
     const d = Dt(p.id), mon = d.monitor || {};
     const vf = p.vitals.rhythm === "vf";
-    return { on: p.monitor && !p.away && !p.closed, rhythm: vf ? "vf" : (mon.rhythm || "sinus"), hr: p.vitals.hr, spo2: p.vitals.spo2, rr: p.vitals.rr,
+    return { on: p.monitor && !p.away && !p.closed, rhythm: vf ? "vf" : ((p.state === "better" && mon.rhythmAfter) || mon.rhythm || "sinus"), hr: p.vitals.hr, spo2: p.vitals.spo2, rr: p.vitals.rr,
       sys: p.nibp ? p.nibp.sys : p.vitals.sys, st: p.state === "better" ? (mon.stAfter || 0) : (mon.st || 0) };
   }
   function alarmLevel(p) { return Monitor.alarmLevel(displayVitals(p)); }

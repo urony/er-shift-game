@@ -33,9 +33,10 @@ for p in patients:
     check([p["diagnosis"]["disposition"]], catalog["dispositions"], f"{n}.disposition")
     check(p["debrief"]["mustAvoid"], p["treatments"], f"{n}.mustAvoid")
     for m in p["debrief"]["mustDo"]:
-        kind, i = m["action"].split(":")
-        table = {"test": {**p["tests"], **p.get("panels", {})}, "treat": p["treatments"], "ask": p["history"]}[kind]
-        check([i], table, f"{n}.mustDo")
+        for action in [m["action"]] + ([m["alternative"]] if m.get("alternative") else []):
+            kind, i = action.split(":")
+            table = {"test": {**p["tests"], **p.get("panels", {})}, "treat": p["treatments"], "ask": p["history"], "exam": p["exam"]}[kind]
+            check([i], table, f"{n}.mustDo")
     for t, v in p["treatments"].items():
         for req in v.get("requires", []):
             for option in req.split("|"):  # a|b = מספיק אחד מהם
