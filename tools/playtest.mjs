@@ -45,8 +45,10 @@ await shot('room');
 await step('ask', async () => {
   await send('מה קרה? ממתי זה כואב? לאן זה מקרין?');
   await send('תרופות');
-  await page.click('#bankBtn'); await page.waitForTimeout(250);
-  await page.click('.sheet .bank .chip:has-text("עישון?")'); await page.waitForTimeout(250);
+  // מסך רחב: הרשימה בצד. מסך צר: כפתור שפותח חלון
+  if (await page.$('#bankBtn')) { await page.click('#bankBtn'); await page.waitForTimeout(250); await page.click('.sheet .bank .chip:has-text("עישון?")'); }
+  else await page.click('#qside .chip:has-text("עישון?")');
+  await page.waitForTimeout(250);
   await page.locator('#text').blur();
   await shot('asked');
 });

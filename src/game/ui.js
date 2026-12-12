@@ -570,7 +570,10 @@
   function renderTools() {
     const pid = view, p = P(pid), tools = $("tools");
     tools.textContent = "";
-    if (mode === "ask") {
+    renderSide();
+    if (mode === "ask" && sideOn()) {
+      tools.append(h("div", { class: "hint" }, "לא בטוחים איך לנסח? הרשימה בצד מראה שאלות שהמחשב מכיר."));
+    } else if (mode === "ask") {
       tools.append(h("div", { class: "hint inline" }, "לא בטוחים איך לנסח?"),
         h("button", { type: "button", id: "bankBtn", class: `chip bank${S().bankNudge ? " nudge" : ""}`, onclick: bankModal, disabled: p.closed || p.away ? true : null },
           h("span", { html: '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4h12M4 8h12M4 12h8M4 16h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>' }), game.questionBank.title));
@@ -682,13 +685,40 @@
     s.missStreak = (s.missStreak || 0) + 1; s.bankNudge = true;
     Engine.note(pid, { type: "unsure", text: msg, bank: true, options: [{ kind: "bank", label: game.questionBank.title }] });
     renderTools();
-    if (s.missStreak >= 2 && !modalOpen()) setTimeout(() => { if (!modalOpen() && view === pid) bankModal(); }, 700);
+    if (s.missStreak >= 2 && !modalOpen() && !sideOn()) setTimeout(() => { if (!modalOpen() && view === pid) bankModal(); }, 700);
+  }
+  // ---------- רשימת השאלות בצד (מסך רחב) ----------
+  // כברירת מחדל הרשימה פתוחה בצד, כי הניסוח הוא הקושי הגדול. אפשר להסתיר אותה, והבחירה נשמרת.
+  const sideWanted = () => { try { return localStorage.getItem("er-qside") !== "0"; } catch (e) { return true; } };
+  const sideFits = () => matchMedia("(min-width: 1200px)").matches;
+  const sideOn = () => sideWanted() && sideFits();
+  function setSide(on) {
+    try { localStorage.setItem("er-qside", on ? "1" : "0"); } catch (e) {}
+    renderSide(); renderTools();
+  }
+  function renderSide() {
+    const box = $("qside"), room = $("room");
+    const on = !!(S() && view in S().patients) && sideWanted();
+    room.classList.toggle("with-qside", on);
+    box.textContent = "";
+    if (!on) return;
+    const pid = view, p = P(pid), Q = game.questionBank, locked = p.closed || p.away;
+    box.append(
+      h("div", { class: "qs-head" }, h("h2", {}, Q.title), h("button", { type: "button", class: "btn ghost", onclick: () => setSide(false), title: "הסתרת הרשימה. אפשר להחזיר אותה מהכפתור מתחת לשיחה" }, "הסתרה")),
+      h("p", { class: "qs-intro" }, "רשימה כללית, זהה לכל המטופלים. מה חשוב לשאול את המטופל הזה, מחליטים אתם. לחיצה שואלת."),
+      h("div", { class: "qs-body" }, Q.groups.map(g => h("section", {}, h("h3", {}, g.name),
+        h("div", { class: "bq" }, g.intents.map(id => h("button", { type: "button", class: `chip${p.asked[id] ? " done" : ""}`, disabled: locked ? true : null, title: p.asked[id] ? "כבר נשאל. לחיצה שואלת שוב" : null,
+          onclick: () => { Engine.note(pid, { type: "q", text: intents[id].label, via: "bank" }); act("ask", id, "bank"); } },
+          p.asked[id] ? h("span", { class: "tick", "aria-hidden": "true" }, "✓") : null, intents[id].label)))))));
+    if (S().bankNudge) { box.classList.remove("nudge"); void box.offsetWidth; box.classList.add("nudge"); }
   }
   function bankModal() {
     const pid = view; if (!S() || !(pid in S().patients)) return;
     const p = P(pid), Q = game.questionBank, locked = p.closed || p.away;
     S().bankNudge = false; renderTools();
-    modal([h("header", {}, h("div", { class: "grow" }, h("h2", {}, Q.title), h("div", { class: "note" }, Q.intro)), h("button", { class: "btn", onclick: closeModals }, "סגירה")),
+    modal([h("header", {}, h("div", { class: "grow" }, h("h2", {}, Q.title), h("div", { class: "note" }, Q.intro)),
+        sideFits() ? h("button", { class: "btn", onclick: () => { closeModals(); setSide(true); } }, "להציג בצד") : null,
+        h("button", { class: "btn", onclick: closeModals }, "סגירה")),
       h("div", { class: "body bank" },
         Q.groups.map(g => h("section", {}, h("h3", {}, g.name),
           h("div", { class: "bq" }, g.intents.map(id => h("button", { type: "button", class: `chip${p.asked[id] ? " done" : ""}`, disabled: locked ? true : null, title: p.asked[id] ? "כבר נשאל. לחיצה שואלת שוב" : null,
@@ -1206,6 +1236,7 @@
       }
       if (e.key === "Escape") hideSugg();
     });
+    matchMedia("(min-width: 1200px)").addEventListener("change", () => { if (S() && view in S().patients) renderTools(); });
     document.addEventListener("keydown", e => {
       if (e.key === "Escape" && document.getElementById("soundMenu")) { document.getElementById("soundMenu").remove(); $("soundBtn").focus(); return; }
       if (e.key === "Escape" && modalOpen()) closeModals();

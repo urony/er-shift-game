@@ -590,3 +590,24 @@ textarea.reason { width: 100%; min-height: 64px; border: 1px solid var(--rule); 
 #soundMenu button[aria-checked="true"]::after { content: "✓"; position: absolute; left: 10px; top: 9px; color: var(--scrub); font-weight: 700; }
 #soundMenu small { color: var(--ink-2); font-size: 12.5px; line-height: 1.35; }
 #soundBtn[data-mode="monitor"] #waves { opacity: .35; }
+
+/* רשימת השאלות בצד, רק במסך רחב */
+.qside { display: none; }
+@media (min-width: 1200px) {
+  #room.with-qside { grid-template-columns: minmax(0, 1fr) 250px minmax(400px, 34vw); }
+  #room.with-qside .qside { display: grid; grid-template-rows: auto auto minmax(0, 1fr); min-height: 0; background: #F4F7F6; color: var(--ink); border-inline-start: 1px solid var(--rule); }
+}
+.qside .qs-head { display: flex; align-items: center; gap: 6px; padding: 10px 12px 4px; }
+.qside .qs-head h2 { margin: 0; font-size: 15px; flex: 1; color: var(--scrub-deep); }
+.qside .qs-head .btn { padding: 3px 8px; font-size: 13px; color: var(--ink-2); }
+.qside .qs-intro { margin: 0; padding: 0 12px 8px; font-size: 12.5px; line-height: 1.4; color: var(--ink-2); border-bottom: 1px solid var(--rule); }
+.qside .qs-body { overflow-y: auto; padding: 8px 10px 14px; display: grid; gap: 12px; align-content: start; }
+.qside h3 { margin: 0 0 5px; font-size: 13px; color: var(--scrub-deep); }
+.qside .bq { display: flex; flex-wrap: wrap; gap: 5px; }
+.qside .chip { cursor: pointer; font-size: 13px; padding: 4px 9px; background: var(--paper); border-color: #B9CFCC; color: var(--ink); text-align: start; }
+.qside .chip:hover { border-color: var(--scrub); background: var(--scrub-tint); }
+.qside .chip.done { background: var(--scrub-tint); border-color: #B5D6D1; color: var(--ink-2); }
+.qside .chip .tick { color: var(--green); font-weight: 700; }
+.qside .chip:disabled { opacity: .55; cursor: default; }
+.qside.nudge { animation: qnudge 1.4s ease-in-out 2; }
+@keyframes qnudge { 50% { box-shadow: inset 0 0 0 3px #D9A92A; } }
