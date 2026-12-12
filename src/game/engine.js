@@ -109,6 +109,8 @@ const Engine = (() => {
   }
 
   function fire(p, d, step) {
+    // רק מצב חירום אחד בכל פעם: השני מחכה שהראשון יסתיים, אחרת הוא היה דורס אותו (קורה בתורנויות עם הרבה מטופלים)
+    if (step.emergency && S.emergency) return;
     p.fired[step.id] = S.elapsed;
     const fromCompanion = d.companion && step.message.startsWith(d.companion.name);
     if (step.emergency) {

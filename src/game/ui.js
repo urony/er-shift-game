@@ -157,6 +157,10 @@
       else if (unread) b.append(h("span", { class: "badge" }, String(unread)));
       nav.append(b);
     }
+    const cur = nav.querySelector('[aria-current="true"]');
+    // רק כשעוברים מסך, כדי לא להילחם בגלילה של המשתמש
+    if (cur && nav.dataset.view !== view && nav.scrollWidth > nav.clientWidth) cur.scrollIntoView({ block: "nearest", inline: "nearest" });
+    nav.dataset.view = view;
   }
 
   // ---------- מפה ----------
@@ -186,7 +190,8 @@
               h("div", { class: "cc" }, d.triage.complaint))),
           h("div", { class: "meta" }, meta)));
     };
-    const rooms = game.rooms;
+    const rooms = Math.max(game.rooms, S().order.length);
+    plan.classList.toggle("big", rooms > game.rooms);
     for (let n = 1; n <= Math.ceil(rooms / 2); n++) plan.append(bay(n));
     plan.append(h("div", { class: "station" }, h("span", {}, "עמדת האחיות"), nurseOn() ? h("span", {}, `· ${game.nurse.title} ${game.nurse.name} במשמרת`) : null));
     for (let n = Math.ceil(rooms / 2) + 1; n <= rooms; n++) plan.append(bay(n));
@@ -700,9 +705,14 @@
     const box = $("qside"), room = $("room");
     const on = !!(S() && view in S().patients) && sideWanted();
     room.classList.toggle("with-qside", on);
-    box.textContent = "";
-    if (!on) return;
+    if (!on) { box.textContent = ""; box.dataset.sig = ""; return; }
     const pid = view, p = P(pid), Q = game.questionBank, locked = p.closed || p.away;
+    // המסך מתעדכן כל כמה שניות. בונים את הרשימה מחדש רק כשמשהו בה השתנה, ושומרים על מקום הגלילה
+    const sig = `${pid}|${!!locked}|${Object.keys(p.asked).join()}|${S().bankNudge ? S().misses.length : ""}`;
+    if (box.dataset.sig === sig && box.firstChild) return;
+    const old = box.querySelector(".qs-body"), keep = old && box.dataset.pid === pid ? old.scrollTop : 0;
+    box.dataset.sig = sig; box.dataset.pid = pid;
+    box.textContent = "";
     box.append(
       h("div", { class: "qs-head" }, h("h2", {}, Q.title), h("button", { type: "button", class: "btn ghost", onclick: () => setSide(false), title: "הסתרת הרשימה. אפשר להחזיר אותה מהכפתור מתחת לשיחה" }, "הסתרה")),
       h("p", { class: "qs-intro" }, "רשימה כללית, זהה לכל המטופלים. מה חשוב לשאול את המטופל הזה, מחליטים אתם. לחיצה שואלת."),
@@ -710,6 +720,7 @@
         h("div", { class: "bq" }, g.intents.map(id => h("button", { type: "button", class: `chip${p.asked[id] ? " done" : ""}`, disabled: locked ? true : null, title: p.asked[id] ? "כבר נשאל. לחיצה שואלת שוב" : null,
           onclick: () => { Engine.note(pid, { type: "q", text: intents[id].label, via: "bank" }); act("ask", id, "bank"); } },
           p.asked[id] ? h("span", { class: "tick", "aria-hidden": "true" }, "✓") : null, intents[id].label)))))));
+    box.querySelector(".qs-body").scrollTop = keep;
     if (S().bankNudge) { box.classList.remove("nudge"); void box.offsetWidth; box.classList.add("nudge"); }
   }
   function bankModal() {
@@ -1093,7 +1104,7 @@
     const n = sh.events + (Math.random() < 0.5 ? 1 : 0);
     const chosen = [...mine.slice(0, Math.ceil(n / 2)), ...general].slice(0, n);
     s.disturb = chosen.map(e => {
-      let at = e.minute * MIN;
+      let at = e.minute * (sh.eventStretch || 1) * MIN;
       if (e.patient) at = Math.max(at, P(e.patient).arriveAt + 3 * MIN);   // רק אחרי שהמטופל כבר במיון
       return { id: e.id, at };
     }).sort((a, b) => a.at - b.at);
@@ -1214,6 +1225,8 @@
     const saved = loadSaved();
     if (saved) { $("resumeBtn").hidden = false; $("resumeBtn").textContent = `המשך המשמרת השמורה (${clockAt(saved.elapsed)})`; }
     renderShifts(saved);
+    // הרבה לשוניות: גלגלת העכבר מזיזה את שורת המטופלים (מימין לשמאל)
+    $("nav").addEventListener("wheel", e => { const n = $("nav"); if (n.scrollWidth <= n.clientWidth || !e.deltaY) return; e.preventDefault(); n.scrollLeft -= e.deltaY; }, { passive: false });
     $("helpBtn").onclick = helpModal;
     $("askBoss").onclick = consultModal;
     $("alarmTxt").onclick = () => { const k = $("alarmTxt").dataset.kind; if (k) alarmHelp(k); };

@@ -379,6 +379,40 @@
         14
       ],
       "events": 3
+    },
+    {
+      "id": 4,
+      "no": "4",
+      "name": "תורנות גרנד מז'ור",
+      "about": "עשרה מטופלים בזה אחר זה: ארבעה דחופים מאוד, ארבעה פחות דחופים ושניים שאי אפשר לדעת. ויש גם הפרעות מבחוץ. כל צוות מקבל הרכב אחר.",
+      "ready": true,
+      "count": 10,
+      "groups": [
+        ["shimon", "yoav", "rivka", "maya", "itay", "victor", "yael", "hadas"],
+        ["shimon", "yoav", "rivka", "maya", "itay", "victor", "yael", "hadas"],
+        ["shimon", "yoav", "rivka", "maya", "itay", "victor", "yael", "hadas"],
+        ["shimon", "yoav", "rivka", "maya", "itay", "victor", "yael", "hadas"],
+        ["shimon", "yoav", "rivka", "maya", "itay", "victor", "yael", "hadas", "tal", "alon", "shira", "neta", "rotem", "shlomo", "omer", "mazal"],
+        ["shimon", "yoav", "rivka", "maya", "itay", "victor", "yael", "hadas", "tal", "alon", "shira", "neta", "rotem", "shlomo", "omer", "mazal"],
+        ["tal", "alon", "shira", "neta", "rotem", "shlomo", "omer", "mazal"],
+        ["tal", "alon", "shira", "neta", "rotem", "shlomo", "omer", "mazal"],
+        ["tal", "alon", "shira", "neta", "rotem", "shlomo", "omer", "mazal"],
+        ["tal", "alon", "shira", "neta", "rotem", "shlomo", "omer", "mazal"]
+      ],
+      "arrivals": [0.08, 2.5, 5, 7.5, 10, 13, 16, 19, 22.5, 26],
+      "events": 4,
+      "eventStretch": 1.2
+    },
+    {
+      "id": 5,
+      "no": "5",
+      "name": "תורנות האימה",
+      "about": "כל 16 המטופלים של המשחק באותה תורנות. מתחילים בקצב מהיר, ואחר כך המטופלים מגיעים במרווחים קצת יותר גדולים. תורנות ארוכה, בערך שעה.",
+      "ready": true,
+      "count": 16,
+      "arrivals": [0.08, 2.5, 5, 7.5, 10, 13.5, 17, 20.5, 24, 27.5, 31.5, 35.5, 39.5, 43.5, 47.5, 51.5],
+      "events": 6,
+      "eventStretch": 1.5
     }
   ],
   "path": [

@@ -117,8 +117,8 @@ for (const pid of Object.keys(PLAN).filter(p => !only || only === 'patients' || 
   await page.close();
 }
 
-// תורנות 2 ו-3: הרבה מטופלים והפרעות. רק בודקים שהכול רץ בלי שגיאות.
-for (const shiftNo of (!only || only === 'shifts' ? [2, 3] : [])) {
+// תורנויות 2 עד 5: הרבה מטופלים והפרעות. רק בודקים שהכול רץ בלי שגיאות.
+for (const shiftNo of (!only || only === 'shifts' ? [2, 3, 4, 5] : [])) {
   const page = await b.newPage({ viewport: { width: W, height: H }, isMobile: phone, hasTouch: phone });
   const errors = [], notes = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
@@ -127,7 +127,8 @@ for (const shiftNo of (!only || only === 'shifts' ? [2, 3] : [])) {
   await page.locator('#shifts .shift').nth(shiftNo - 1).locator('button').click();
   let disturb = 0, tri = 0;
   const t0 = Date.now();
-  while (Date.now() - t0 < 50000) {
+  const span = shiftNo < 4 ? 50000 : shiftNo === 4 ? 85000 : 140000; // תורנויות ארוכות צריכות יותר זמן
+  while (Date.now() - t0 < span) {
     if (await page.$('.tri-pick button')) { await page.click('.tri-pick button.y'); tri++; await page.waitForTimeout(300); continue; }
     if (await page.$('#tour')) { await page.click('#tour .bub .btn.primary', { force: true }).catch(() => {}); await page.waitForTimeout(200); continue; }
     const emBack = page.locator('#emergency:not([hidden]) .btn.primary');
