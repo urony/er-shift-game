@@ -20,6 +20,25 @@
     "omer",
     "mazal"
   ],
+  "linkOrderAbout": "המקום של כל מטופל כאן הוא חלק מקוד הקישור לכיתה. מוסיפים מטופל חדש רק בסוף, ולא משנים את הסדר.",
+  "linkOrder": [
+    "shimon",
+    "tal",
+    "yoav",
+    "rivka",
+    "itay",
+    "shira",
+    "maya",
+    "neta",
+    "alon",
+    "victor",
+    "yael",
+    "hadas",
+    "rotem",
+    "shlomo",
+    "omer",
+    "mazal"
+  ],
   "rooms": 6,
   "nurse": {
     "name": "מרים",

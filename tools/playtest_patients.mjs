@@ -118,7 +118,7 @@ for (const pid of Object.keys(PLAN).filter(p => !only || only === 'patients' || 
 }
 
 // תורנויות 2 עד 5: הרבה מטופלים והפרעות. רק בודקים שהכול רץ בלי שגיאות.
-for (const shiftNo of (!only || only === 'shifts' ? [2, 3, 4, 5] : [])) {
+await Promise.all((!only || only === 'shifts' ? [2, 3, 4, 5] : []).map(async shiftNo => {
   const page = await b.newPage({ viewport: { width: W, height: H }, isMobile: phone, hasTouch: phone });
   const errors = [], notes = [];
   page.on('pageerror', e => errors.push(e.message)); page.on('console', m => m.type() === 'error' && errors.push(m.text()));
@@ -128,11 +128,15 @@ for (const shiftNo of (!only || only === 'shifts' ? [2, 3, 4, 5] : [])) {
   let disturb = 0, tri = 0;
   const t0 = Date.now();
   const span = shiftNo < 4 ? 50000 : shiftNo === 4 ? 85000 : 140000; // תורנויות ארוכות צריכות יותר זמן
+  let allAt = 0;
   while (Date.now() - t0 < span) {
-    if (await page.$('.tri-pick button')) { await page.click('.tri-pick button.y'); tri++; await page.waitForTimeout(300); continue; }
+    // כולם הגיעו: עוד 12 שניות (6 דקות משחק) ומסיימים, בלי לחכות לסוף הזמן
+    if (!allAt && await page.evaluate(() => { const x = JSON.parse(localStorage.getItem('er-shift-v1')); return !!x && Object.values(x.patients).every(p => p.arrived); })) allAt = Date.now();
+    if (allAt && Date.now() - allAt > 12000) break;
     if (await page.$('#tour')) { await page.click('#tour .bub .btn.primary', { force: true }).catch(() => {}); await page.waitForTimeout(200); continue; }
     const emBack = page.locator('#emergency:not([hidden]) .btn.primary');
     if (await emBack.count() && await emBack.first().isVisible()) { await emBack.first().click().catch(() => {}); await page.waitForTimeout(300); continue; }
+    if (await page.$('.tri-pick button')) { await page.click('.tri-pick button.y', { timeout: 3000 }).then(() => tri++, () => {}); await page.waitForTimeout(300); continue; }
     const dist = page.locator('.sheet .foot.col .btn').first();
     if (await dist.count()) { if (!disturb) await page.screenshot({ path: `${out}/shift${shiftNo}-disturb.png` }); await dist.click({ timeout: 5000 }).catch(e => notes.push('disturb click: ' + e.message.split('\n')[0])); disturb++; await page.waitForTimeout(300); continue; }
     if (await page.$('#emergency:not([hidden]) .em')) { await page.locator('#emergency .acts button').first().click().catch(() => {}); await page.waitForTimeout(300); }
@@ -143,10 +147,12 @@ for (const shiftNo of (!only || only === 'shifts' ? [2, 3, 4, 5] : [])) {
   await page.screenshot({ path: `${out}/shift${shiftNo}-map.png`, fullPage: true });
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('er-shift-v1')));
   notes.push(`roster: ${s.order.join(',')} · arrived ${Object.values(s.patients).filter(p => p.arrived).length} · triaged ${tri} · disturbances ${disturb} · planned ${(s.disturb || []).length} left`);
+  // חלון חירום או הודעה יכולים לקפוץ בדיוק עכשיו: עוצרים את השעון, סוגרים ומסיימים
+  await page.evaluate(() => { Engine.S.paused = true; document.getElementById('layer').textContent = ''; document.getElementById('emergency').hidden = true; });
   await page.click('#endBtn'); await page.click('.sheet .foot .btn.primary'); await page.waitForTimeout(500);
   await page.screenshot({ path: `${out}/shift${shiftNo}-report.png`, fullPage: true });
   results['shift' + shiftNo] = { errors, notes };
   await page.close();
-}
+}));
 console.log(JSON.stringify({ W, results }, null, 1));
 await b.close();

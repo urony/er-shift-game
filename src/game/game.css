@@ -57,6 +57,9 @@ bdi.n { unicode-bidi: isolate; direction: ltr; white-space: nowrap; }
 #start .shift .btn { flex: none; }
 #start .shift.soon { opacity: .62; }
 #start .shift .tag { flex: none; font-size: 12px; border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 2px 10px; color: #E4F0EE; }
+#start .linkbad { display: grid; gap: 6px; background: #FFF6DC; color: #1B1B1B; border-radius: 12px; padding: 14px 16px; }
+#start .linkbad b { font-size: 17px; }
+#start .linkbad a { color: #1B1B1B; font-weight: 600; }
 #start .fine { font-size: 13px; color: #A9C9C4; }
 
 /* ---------- סרגל עליון ---------- */

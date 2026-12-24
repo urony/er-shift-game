@@ -7,6 +7,7 @@ load = lambda p: json.loads(p.read_text(encoding="utf-8"))
 catalog = load(root / "data" / "catalog.json")
 intents = load(root / "data" / "intents.json")["intents"]
 game = load(root / "data" / "game.json")
+topics = load(root / "data" / "topics.json")["topics"]
 patients = [load(p) for p in sorted((root / "patients").glob("*.json"))]
 patients = [p for p in patients if p.get("media", {}).get("images", {}).get("start")]
 
@@ -287,6 +288,7 @@ def render_intro():
     return f"""<section class="page" id="p-intro">
 <h2>אתר המורה למשחק חדר מיון</h2>
 <p class="lede">כאן מוסבר, לכל מטופל, מה קורה במשחק, מה נכון לעשות, מה מזיק, ולמה מבחינה רפואית. האתר נבנה אוטומטית מאותם קבצים של המשחק, ולכן הוא תמיד מתאים לגרסה האחרונה.</p>
+<p class="cta"><a href="#class">הכנת משחק לכיתה: רק עם מטופלים מתחומים שלמדתם</a></p>
 <p class="note">אין כאן שום דבר סודי. אם האתר מגיע לתלמידים, זה לא נורא: בסך הכול זה משחק. אבל הוא מגלה את כל התשובות, ולכן עדיף לשלוח אותו רק למורים.</p>
 
 <h3>איך המשחק עובד, בקצרה</h3>
@@ -319,6 +321,38 @@ def render_intro():
 </section>"""
 
 
+URG = {1: "מיידי", 2: "דחוף מאוד", 3: "דחוף", 4: "פחות דחוף", 5: "לא דחוף"}
+
+
+def render_class():
+    by = {p["id"]: p for p in patients}
+    cards = []
+    for tp in topics:
+        rows = "".join(
+            f'<li><label><input type="checkbox" name="pt" value="{i}" data-urg="{by[i]["trueUrgency"]}"><span><b>{t(by[i]["name"])}</b>, <bdi>{by[i]["age"]}</bdi>'
+            f'<small>{t(by[i]["diagnosis"]["options"][0])} · {URG[by[i]["trueUrgency"]]}</small></span></label>'
+            f'<a href="#{i}" title="פרטים על {esc(by[i]["name"])}">פרטים</a></li>' for i in tp["patients"] if i in by)
+        cards.append(f'<fieldset class="topic"><legend><label><input type="checkbox" data-topic="{tp["id"]}"> {t(tp["name"])}</label></legend><ul>{rows}</ul></fieldset>')
+    return f"""<section class="page" id="p-class" hidden>
+<h2>הכנת משחק לכיתה</h2>
+<p class="lede">מסמנים תחומים שהכיתה למדה, או מטופלים בודדים, ושולחים לתלמידים את הקישור שנוצר. הם ישחקו רק עם המטופלים שבחרתם.</p>
+<div class="topics">{"".join(cards)}</div>
+<p class="note">בגינקולוגיה אין עדיין מטופלות במשחק.</p>
+<label class="surprise"><input type="checkbox" id="clsSurprise"><span><b>להוסיף מטופל מפתיע</b><small>בכל תורנות של כמה מטופלים יהיה גם אחד אקראי מאלה שלא סימנתם. ככה התלמידים לא יכולים להניח שכולם מאותו תחום. שימו לב: ייתכן שהכיתה עוד לא למדה עליו.</small></span></label>
+<div class="result" aria-live="polite">
+<h3 id="clsCount"></h3>
+<p id="clsTip" class="tip" hidden></p>
+<div id="clsOut" hidden>
+<label for="clsLink"><b>הקישור לתלמידים</b></label>
+<div class="linkrow"><input id="clsLink" type="text" readonly dir="ltr"><button type="button" id="clsCopy">העתקת הקישור</button><a id="clsOpen" target="_blank" rel="noopener">לנסות בעצמי</a></div>
+<p id="clsLocal" class="note" hidden>האתר פתוח עכשיו מקובץ במחשב, ולכן הקישור הזה עובד רק במחשב הזה. קישור לתלמידים יוצרים מהאתר באינטרנט.</p>
+<h4>התורנויות שהתלמידים יוכלו לבחור</h4>
+<ul id="clsShifts"></ul>
+<p class="note">התלמידים לא רואים את שמות התחומים או המטופלים לפני שהם מגיעים. אין צורך בהרשמה, והבחירה שלכם שמורה בתוך הקישור עצמו.</p>
+</div></div>
+</section>"""
+
+
 def render_all():
     def li(items):
         return "".join(f"<li>{t(x)}</li>" for x in items)
@@ -343,10 +377,12 @@ def build():
     for w in (400, 600, 700):
         fonts.append(f'@font-face{{font-family:"Plex";font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b64(root/"assets"/"fonts"/f"plex-hebrew-{w}.woff2")}) format("woff2");unicode-range:U+0590-05FF,U+200C-2010,U+20AA,U+25CC,U+FB1D-FB4F;}}')
         fonts.append(f'@font-face{{font-family:"Plex";font-weight:{w};font-display:swap;src:url(data:font/woff2;base64,{b64(root/"assets"/"fonts"/f"plex-latin-{w}.woff2")}) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}}')
-    nav = ['<a href="#intro" data-p="intro">מבוא</a>'] + [f'<a href="#{p["id"]}" data-p="{p["id"]}">{t(p["name"].split()[0])}</a>' for p in patients] + ['<a href="#all" data-p="all">כל האפשרויות</a>']
-    body = render_intro() + "".join(render_patient(p) for p in patients) + render_all()
+    nav = ['<a href="#intro" data-p="intro">מבוא</a>', '<a href="#class" data-p="class">הכנה לכיתה</a>'] + [f'<a href="#{p["id"]}" data-p="{p["id"]}">{t(p["name"].split()[0])}</a>' for p in patients] + ['<a href="#all" data-p="all">כל האפשרויות</a>']
+    body = render_intro() + render_class() + "".join(render_patient(p) for p in patients) + render_all()
     css = (root / "src" / "teacher" / "teacher.css").read_text(encoding="utf-8")
     js = (root / "src" / "teacher" / "teacher.js").read_text(encoding="utf-8")
+    link_js = (root / "src" / "classlink.js").read_text(encoding="utf-8")
+    link_data = json.dumps({"order": game["linkOrder"], "shifts": [{k: s[k] for k in ("count", "arrivals", "events", "eventStretch") if k in s} for s in game["shifts"]]})
     page = f"""<!DOCTYPE html>
 <html lang="he" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
@@ -357,7 +393,7 @@ def build():
 <nav aria-label="מטופלים">{"".join(nav)}</nav>
 <div class="tools"><input id="find" type="search" placeholder="חיפוש בעמוד" aria-label="חיפוש בעמוד"><button id="expand" type="button">פתיחת הכול</button><button id="collapse" type="button">סגירת הכול</button></div></header>
 <main>{body}<p class="foot">נבנה אוטומטית מקובצי המשחק. תוכן רפואי: לבדיקה של המורה לפני שימוש בכיתה.</p></main>
-<script>{js}</script></body></html>"""
+<script>{link_js}</script><script>const LINK = {link_data};</script><script>{js}</script></body></html>"""
     out = root / "teachers.html"
     out.write_text(page, encoding="utf-8")
     print(f"ok: {out.name}, {out.stat().st_size // 1024} KB, {len(patients)} מטופלים")

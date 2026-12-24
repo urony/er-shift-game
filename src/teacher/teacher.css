@@ -104,3 +104,31 @@ li.hide { display: none; }
 .jump a:hover { background: #C9E3DE; }
 @media print { .jump { display: none; } }
 @media (max-width: 640px) { #top { position: static; } html { scroll-padding-top: 8px; } }
+
+
+/* הכנת משחק לכיתה */
+.cta a { display: inline-block; background: var(--scrub-deep); color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 9px 18px; }
+.cta a:hover { background: var(--scrub); }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+.topic { border: 1px solid var(--rule); border-radius: 12px; padding: 4px 12px 10px; margin: 0; background: #F8FAF9; min-width: 0; }
+.topic legend { padding: 0 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.topic legend label, .topic li label, .surprise { cursor: pointer; }
+.topic input, .surprise input { width: 19px; height: 19px; accent-color: var(--scrub); flex: none; vertical-align: -3px; }
+.topic ul { list-style: none; padding: 0; margin: 0; }
+.topic li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.topic li:first-child { border-top: 0; }
+.topic li label { display: flex; gap: 9px; flex: 1; align-items: flex-start; }
+.topic li input { margin-top: 3px; }
+.topic small, .surprise small { display: block; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.topic li > a { font-size: 13.5px; color: var(--ink); padding: 2px 4px; }
+.surprise { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
+.surprise input { margin-top: 4px; }
+.surprise:has(input:disabled) { opacity: .6; }
+.result { border-top: 2px solid var(--rule); margin-top: 14px; }
+.result .tip { background: var(--amber-tint); color: #1B1B1B; border-radius: 8px; padding: 8px 12px; margin: 6px 0 12px; }
+.linkrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; align-items: center; }
+.linkrow input { flex: 1 1 300px; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #7C918D; border-radius: 8px; background: #fff; color: var(--ink); }
+.linkrow button { font: inherit; font-weight: 600; background: var(--scrub-deep); color: #fff; border: 0; border-radius: 8px; padding: 9px 18px; cursor: pointer; }
+.linkrow button:hover { background: var(--scrub); }
+.linkrow a { color: var(--ink); padding: 8px 6px; }
+#p-class :is(input, button, a):focus-visible { outline: 3px solid #D9A92A; outline-offset: 2px; }

@@ -118,6 +118,12 @@ for p in patients:
     if any(e.get("emergency") for e in p["timeline"]) and "arrest" not in m["images"] and p["id"] != "shimon":
         errors.append(f"{p['id']}: יש מצב חירום בלי תמונת arrest")
 
+# תחומים וקישור לכיתה
+topics = load(root / "data" / "topics.json")["topics"]
+placed = [i for x in topics for i in x["patients"]]
+if sorted(placed) != sorted(ids): errors.append(f"topics: כל מטופל צריך להופיע בתחום אחד בדיוק {sorted(set(placed) ^ ids)}")
+if sorted(game["linkOrder"]) != sorted(ids): errors.append(f"linkOrder: לא תואם למטופלים {sorted(set(game['linkOrder']) ^ ids)}")
+
 for p in patients:
     print(f"{p['name']}: {len(p['history'])} תשובות, {len(p['exam'])} ממצאים בבדיקה, "
           f"{len(p['tests'])} בדיקות מותאמות, {len(p['treatments'])} טיפולים עם תגובה")

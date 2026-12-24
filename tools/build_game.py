@@ -42,6 +42,7 @@ parts = {
     "/*DATA*/": "const DATA = " + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + ";",
     "/*IMAGES*/": "const IMAGES = " + json.dumps(images) + ";",
     "/*MATCHER*/": js((root / "src" / "matcher.js").read_text(encoding="utf-8")),
+    "/*CLASSLINK*/": js((root / "src" / "classlink.js").read_text(encoding="utf-8")),
     "/*AUDIO*/": js((src / "audio.js").read_text(encoding="utf-8")),
     "/*MONITOR*/": js((src / "monitor.js").read_text(encoding="utf-8")),
     "/*ENGINE*/": js((src / "engine.js").read_text(encoding="utf-8")),

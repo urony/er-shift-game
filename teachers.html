@@ -109,13 +109,42 @@ li.hide { display: none; }
 .jump a:hover { background: #C9E3DE; }
 @media print { .jump { display: none; } }
 @media (max-width: 640px) { #top { position: static; } html { scroll-padding-top: 8px; } }
+
+
+/* הכנת משחק לכיתה */
+.cta a { display: inline-block; background: var(--scrub-deep); color: #fff; text-decoration: none; font-weight: 600; border-radius: 10px; padding: 9px 18px; }
+.cta a:hover { background: var(--scrub); }
+.topics { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; margin: 14px 0 6px; }
+.topic { border: 1px solid var(--rule); border-radius: 12px; padding: 4px 12px 10px; margin: 0; background: #F8FAF9; min-width: 0; }
+.topic legend { padding: 0 6px; font-size: 17px; font-weight: 700; color: var(--ink); }
+.topic legend label, .topic li label, .surprise { cursor: pointer; }
+.topic input, .surprise input { width: 19px; height: 19px; accent-color: var(--scrub); flex: none; vertical-align: -3px; }
+.topic ul { list-style: none; padding: 0; margin: 0; }
+.topic li { display: flex; align-items: flex-start; gap: 8px; padding: 6px 0; border-top: 1px solid var(--rule); }
+.topic li:first-child { border-top: 0; }
+.topic li label { display: flex; gap: 9px; flex: 1; align-items: flex-start; }
+.topic li input { margin-top: 3px; }
+.topic small, .surprise small { display: block; font-size: 13.5px; line-height: 1.45; color: var(--ink-2); }
+.topic li > a { font-size: 13.5px; color: var(--ink); padding: 2px 4px; }
+.surprise { display: flex; gap: 10px; align-items: flex-start; margin: 12px 0; }
+.surprise input { margin-top: 4px; }
+.surprise:has(input:disabled) { opacity: .6; }
+.result { border-top: 2px solid var(--rule); margin-top: 14px; }
+.result .tip { background: var(--amber-tint); color: #1B1B1B; border-radius: 8px; padding: 8px 12px; margin: 6px 0 12px; }
+.linkrow { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0; align-items: center; }
+.linkrow input { flex: 1 1 300px; min-width: 0; font: inherit; font-size: 15px; padding: 8px 10px; border: 1px solid #7C918D; border-radius: 8px; background: #fff; color: var(--ink); }
+.linkrow button { font: inherit; font-weight: 600; background: var(--scrub-deep); color: #fff; border: 0; border-radius: 8px; padding: 9px 18px; cursor: pointer; }
+.linkrow button:hover { background: var(--scrub); }
+.linkrow a { color: var(--ink); padding: 8px 6px; }
+#p-class :is(input, button, a):focus-visible { outline: 3px solid #D9A92A; outline-offset: 2px; }
 </style></head><body>
 <header id="top"><div class="brand">חדר מיון <small>אתר למורה</small></div>
-<nav aria-label="מטופלים"><a href="#intro" data-p="intro">מבוא</a><a href="#shimon" data-p="shimon">שמעון</a><a href="#tal" data-p="tal">טל</a><a href="#yoav" data-p="yoav">יואב</a><a href="#rivka" data-p="rivka">רבקה</a><a href="#itay" data-p="itay">איתי</a><a href="#shira" data-p="shira">שירה</a><a href="#maya" data-p="maya">מאיה</a><a href="#neta" data-p="neta">נטע</a><a href="#alon" data-p="alon">אלון</a><a href="#victor" data-p="victor">ויקטור</a><a href="#yael" data-p="yael">יעל</a><a href="#hadas" data-p="hadas">הדס</a><a href="#rotem" data-p="rotem">רותם</a><a href="#shlomo" data-p="shlomo">שלמה</a><a href="#omer" data-p="omer">עומר</a><a href="#mazal" data-p="mazal">מזל</a><a href="#all" data-p="all">כל האפשרויות</a></nav>
+<nav aria-label="מטופלים"><a href="#intro" data-p="intro">מבוא</a><a href="#class" data-p="class">הכנה לכיתה</a><a href="#shimon" data-p="shimon">שמעון</a><a href="#tal" data-p="tal">טל</a><a href="#yoav" data-p="yoav">יואב</a><a href="#rivka" data-p="rivka">רבקה</a><a href="#itay" data-p="itay">איתי</a><a href="#shira" data-p="shira">שירה</a><a href="#maya" data-p="maya">מאיה</a><a href="#neta" data-p="neta">נטע</a><a href="#alon" data-p="alon">אלון</a><a href="#victor" data-p="victor">ויקטור</a><a href="#yael" data-p="yael">יעל</a><a href="#hadas" data-p="hadas">הדס</a><a href="#rotem" data-p="rotem">רותם</a><a href="#shlomo" data-p="shlomo">שלמה</a><a href="#omer" data-p="omer">עומר</a><a href="#mazal" data-p="mazal">מזל</a><a href="#all" data-p="all">כל האפשרויות</a></nav>
 <div class="tools"><input id="find" type="search" placeholder="חיפוש בעמוד" aria-label="חיפוש בעמוד"><button id="expand" type="button">פתיחת הכול</button><button id="collapse" type="button">סגירת הכול</button></div></header>
 <main><section class="page" id="p-intro">
 <h2>אתר המורה למשחק חדר מיון</h2>
 <p class="lede">כאן מוסבר, לכל מטופל, מה קורה במשחק, מה נכון לעשות, מה מזיק, ולמה מבחינה רפואית. האתר נבנה אוטומטית מאותם קבצים של המשחק, ולכן הוא תמיד מתאים לגרסה האחרונה.</p>
+<p class="cta"><a href="#class">הכנת משחק לכיתה: רק עם מטופלים מתחומים שלמדתם</a></p>
 <p class="note">אין כאן שום דבר סודי. אם האתר מגיע לתלמידים, זה לא נורא: בסך הכול זה משחק. אבל הוא מגלה את כל התשובות, ולכן עדיף לשלוח אותו רק למורים.</p>
 
 <h3>איך המשחק עובד, בקצרה</h3>
@@ -145,6 +174,23 @@ li.hide { display: none; }
 <li>המטופלים הם מקרים שהתלמידים למדו. מה שלא מופיע במסלול הנכון נחשב מיותר או מזיק, ומוסבר למה.</li>
 <li>המשחק שומר את התורנות בדפדפן ואפשר להמשיך אחרי רענון. שום מידע לא נשלח לשום מקום.</li>
 </ul>
+</section><section class="page" id="p-class" hidden>
+<h2>הכנת משחק לכיתה</h2>
+<p class="lede">מסמנים תחומים שהכיתה למדה, או מטופלים בודדים, ושולחים לתלמידים את הקישור שנוצר. הם ישחקו רק עם המטופלים שבחרתם.</p>
+<div class="topics"><fieldset class="topic"><legend><label><input type="checkbox" data-topic="cardio"> קרדיולוגיה וכלי דם</label></legend><ul><li><label><input type="checkbox" name="pt" value="shimon" data-urg="1"><span><b>שמעון אזולאי</b>, <bdi>58</bdi><small>אוטם בשריר הלב · מיידי</small></span></label><a href="#shimon" title="פרטים על שמעון אזולאי">פרטים</a></li><li><label><input type="checkbox" name="pt" value="rivka" data-urg="1"><span><b>רבקה שטרן</b>, <bdi>74</bdi><small>אירוע מוחי איסכמי · מיידי</small></span></label><a href="#rivka" title="פרטים על רבקה שטרן">פרטים</a></li><li><label><input type="checkbox" name="pt" value="shlomo" data-urg="2"><span><b>שלמה ברגר</b>, <bdi>71</bdi><small>אירוע מוחי חולף (<bdi>TIA</bdi>) · דחוף מאוד</small></span></label><a href="#shlomo" title="פרטים על שלמה ברגר">פרטים</a></li></ul></fieldset><fieldset class="topic"><legend><label><input type="checkbox" data-topic="hema"> המטולוגיה</label></legend><ul><li><label><input type="checkbox" name="pt" value="shira" data-urg="4"><span><b>שירה ביטון</b>, <bdi>22</bdi><small>אנמיה מחוסר ברזל · פחות דחוף</small></span></label><a href="#shira" title="פרטים על שירה ביטון">פרטים</a></li><li><label><input type="checkbox" name="pt" value="omer" data-urg="2"><span><b>עומר ששון</b>, <bdi>13</bdi><small>פירוק כדוריות אדומות בחסר <bdi>G6PD</bdi> · דחוף מאוד</small></span></label><a href="#omer" title="פרטים על עומר ששון">פרטים</a></li><li><label><input type="checkbox" name="pt" value="mazal" data-urg="4"><span><b>מזל דהן</b>, <bdi>68</bdi><small>אנמיה מחוסר <bdi>B12</bdi> · פחות דחוף</small></span></label><a href="#mazal" title="פרטים על מזל דהן">פרטים</a></li></ul></fieldset><fieldset class="topic"><legend><label><input type="checkbox" data-topic="endo"> אנדוקרינולוגיה</label></legend><ul><li><label><input type="checkbox" name="pt" value="yoav" data-urg="1"><span><b>יואב ברק</b>, <bdi>23</bdi><small>היפוגליקמיה · מיידי</small></span></label><a href="#yoav" title="פרטים על יואב ברק">פרטים</a></li><li><label><input type="checkbox" name="pt" value="yael" data-urg="1"><span><b>יעל אדלר</b>, <bdi>34</bdi><small>משבר אדיסוני (אי ספיקה חריפה של יותרת הכליה) · מיידי</small></span></label><a href="#yael" title="פרטים על יעל אדלר">פרטים</a></li><li><label><input type="checkbox" name="pt" value="hadas" data-urg="1"><span><b>הדס לוי</b>, <bdi>16</bdi><small>חמצת קטוטית סוכרתית · מיידי</small></span></label><a href="#hadas" title="פרטים על הדס לוי">פרטים</a></li><li><label><input type="checkbox" name="pt" value="rotem" data-urg="3"><span><b>רותם שרעבי</b>, <bdi>28</bdi><small>פעילות יתר של בלוטת התריס · דחוף</small></span></label><a href="#rotem" title="פרטים על רותם שרעבי">פרטים</a></li></ul></fieldset><fieldset class="topic"><legend><label><input type="checkbox" data-topic="nephro"> נפרולוגיה ודרכי השתן</label></legend><ul><li><label><input type="checkbox" name="pt" value="neta" data-urg="5"><span><b>נטע אברהם</b>, <bdi>26</bdi><small>דלקת בשלפוחית השתן · לא דחוף</small></span></label><a href="#neta" title="פרטים על נטע אברהם">פרטים</a></li><li><label><input type="checkbox" name="pt" value="alon" data-urg="3"><span><b>אלון מזרחי</b>, <bdi>41</bdi><small>אבן בכליה · דחוף</small></span></label><a href="#alon" title="פרטים על אלון מזרחי">פרטים</a></li><li><label><input type="checkbox" name="pt" value="victor" data-urg="1"><span><b>ויקטור לוין</b>, <bdi>66</bdi><small>אשלגן גבוה בדם (היפרקלמיה) · מיידי</small></span></label><a href="#victor" title="פרטים על ויקטור לוין">פרטים</a></li></ul></fieldset><fieldset class="topic"><legend><label><input type="checkbox" data-topic="misc"> שונות</label></legend><ul><li><label><input type="checkbox" name="pt" value="tal" data-urg="3"><span><b>טל אברמוב</b>, <bdi>29</bdi><small>התקף חרדה · דחוף</small></span></label><a href="#tal" title="פרטים על טל אברמוב">פרטים</a></li><li><label><input type="checkbox" name="pt" value="itay" data-urg="2"><span><b>איתי כהן</b>, <bdi>16</bdi><small>התקף אסתמה · דחוף מאוד</small></span></label><a href="#itay" title="פרטים על איתי כהן">פרטים</a></li><li><label><input type="checkbox" name="pt" value="maya" data-urg="1"><span><b>מאיה פרידמן</b>, <bdi>17</bdi><small>אנפילקסיס · מיידי</small></span></label><a href="#maya" title="פרטים על מאיה פרידמן">פרטים</a></li></ul></fieldset></div>
+<p class="note">בגינקולוגיה אין עדיין מטופלות במשחק.</p>
+<label class="surprise"><input type="checkbox" id="clsSurprise"><span><b>להוסיף מטופל מפתיע</b><small>בכל תורנות של כמה מטופלים יהיה גם אחד אקראי מאלה שלא סימנתם. ככה התלמידים לא יכולים להניח שכולם מאותו תחום. שימו לב: ייתכן שהכיתה עוד לא למדה עליו.</small></span></label>
+<div class="result" aria-live="polite">
+<h3 id="clsCount"></h3>
+<p id="clsTip" class="tip" hidden></p>
+<div id="clsOut" hidden>
+<label for="clsLink"><b>הקישור לתלמידים</b></label>
+<div class="linkrow"><input id="clsLink" type="text" readonly dir="ltr"><button type="button" id="clsCopy">העתקת הקישור</button><a id="clsOpen" target="_blank" rel="noopener">לנסות בעצמי</a></div>
+<p id="clsLocal" class="note" hidden>האתר פתוח עכשיו מקובץ במחשב, ולכן הקישור הזה עובד רק במחשב הזה. קישור לתלמידים יוצרים מהאתר באינטרנט.</p>
+<h4>התורנויות שהתלמידים יוכלו לבחור</h4>
+<ul id="clsShifts"></ul>
+<p class="note">התלמידים לא רואים את שמות התחומים או המטופלים לפני שהם מגיעים. אין צורך בהרשמה, והבחירה שלכם שמורה בתוך הקישור עצמו.</p>
+</div></div>
 </section><section class="patient" id="p-shimon" hidden><div class="phead"><img src="data:image/webp;base64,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" alt="שמעון אזולאי"><div><h2>שמעון אזולאי, 58</h2><p class="headline">&quot;סתם צרבת&quot;</p><p class="dx"><b>מה באמת קורה:</b> אוטם חריף בדופן התחתונה של הלב (<bdi>STEMI</bdi>) עם מעורבות החדר הימני</p><p class="meta">דחיפות רפואית 1 מתוך 5 (1 הכי דחוף; בקירוב: אדום) · מגיע בדקה 0 של התורנות · עם אתי, אשתו</p></div></div><nav class="jump" aria-label="קפיצה לחלק"><a href="#shimon" data-jump="shimon-route">המסלול הנכון</a><a href="#shimon" data-jump="shimon-time">מהלך התורנות</a><a href="#shimon" data-jump="shimon-ask">שאלות</a><a href="#shimon" data-jump="shimon-exam">בדיקה גופנית</a><a href="#shimon" data-jump="shimon-test">בדיקות עזר</a><a href="#shimon" data-jump="shimon-treat">טיפולים</a><a href="#shimon" data-jump="shimon-end">סיום</a><a href="#shimon" data-jump="shimon-teach">למידה</a></nav><details class="sec " open id="shimon-sum"><summary><h3>תקציר</h3></summary><div class="secbody">
 <div class="kv">
 <div><b>מה אומרים בטריאז׳</b>צרבת ובחילה</div>
@@ -314,7 +360,66 @@ li.hide { display: none; }
 <h3>שאלות שהמחשב מכיר</h3><p class="note">המחשב מבין גם ניסוחים אחרים וגם שגיאות כתיב. אלה הנושאים העיקריים.</p><h4>מה קרה ומתי</h4><ul class="cols"><li>מה קרה? למה הגעת?</li><li>מתי זה התחיל?</li><li>מתי לאחרונה הכול היה תקין?</li><li>מה עשית כשזה התחיל?</li><li>קבוע או בא והולך?</li><li>קרה בעבר?</li><li>מה שלומך עכשיו?</li></ul><h4>הכאב</h4><ul class="cols"><li>איפה כואב?</li><li>איך הכאב מרגיש?</li><li>הכאב מקרין?</li><li>כמה כואב מ-<bdi>1</bdi> עד <bdi>10</bdi>?</li><li>מה משפר או מחמיר?</li></ul><h4>תסמינים נלווים</h4><ul class="cols"><li>יש עוד תסמינים?</li><li>קוצר נשימה?</li><li>בחילה או הקאה?</li><li>הזעה?</li><li>דפיקות לב?</li><li>סחרחורת או עילפון?</li><li>חולשה ביד או ברגל?</li><li>נימול או עקצוצים?</li><li>שינוי בדיבור או בראייה?</li><li>כאב ראש?</li><li>חום או מחלה לאחרונה?</li><li>איך היציאות? יש דם או צואה שחורה?</li><li>איך השתן?</li><li>יש גרד או פריחה?</li></ul><h4>רקע רפואי</h4><ul class="cols"><li>מחלות רקע?</li><li>תרופות?</li><li>הפסקת תרופה או דילגת?</li><li>תרופות בלי מרשם או תוספים?</li><li>רגישויות?</li><li>מחלות במשפחה?</li><li>ניתוח, דימום או חבלה לאחרונה?</li><li>נפיחות ברגל, טיסה, ניתוח, גלולות?</li><li>כמה אתה שוקל?</li><li>הזרקת אינסולין היום?</li><li>אתה בדיאליזה? מתי הטיפול האחרון?</li><li>איך הווסת?</li><li>אפשרות להיריון?</li></ul><h4>הרגלים ואורח חיים</h4><ul class="cols"><li>עישון?</li><li>אלכוהול?</li><li>סמים?</li><li>קפה או משקאות אנרגיה?</li><li>מתי אכלת לאחרונה?</li><li>איך התזונה? כמה שותים?</li><li>פעילות גופנית היום?</li><li>אכלת או נחשפת למשהו חדש? משהו עקץ?</li><li>לחץ או משהו שקרה בחיים?</li></ul><h4>שיחה עם המטופל</h4><ul class="cols"><li>איך קוראים לך? איפה אתה?</li><li>מה אתה חושב שקורה? ממה אתה חושש?</li><li>הרגעה ואמפתיה</li><li>לבקש לדבר ביחידות</li></ul>
 <h3>מצבי חירום</h3><ul class="cols"><li>בדיקת דופק ונשימה</li><li>קריאה לצוות החייאה</li><li>עיסויי חזה</li><li>שוק חשמלי (דפיברילציה)</li><li>חמצן במסכה</li><li>אדרנלין לשריר</li><li>גלוקוז לווריד</li><li>משאף להרחבת סימפונות</li><li>סידן לווריד</li></ul>
 </section><p class="foot">נבנה אוטומטית מקובצי המשחק. תוכן רפואי: לבדיקה של המורה לפני שימוש בכיתה.</p></main>
-<script>(function () {
+<script>// קישור לכיתה: המורה בוחר מטופלים, והבחירה נשמרת בקוד קצר בתוך הקישור (?class=...).
+// משותף למשחק ולאתר המורה, כדי ששניהם יבינו את הקוד ואת התורנויות באותה דרך.
+(function (root) {
+  // order: game.linkOrder. המקום של כל מטופל ברשימה קבוע, ולכן קישורים ישנים ממשיכים לעבוד כשמוסיפים מטופלים בסוף.
+  const checkChar = s => ([...s].reduce((a, c, i) => a + c.charCodeAt(0) * (i + 3), 0) % 36).toString(36);
+
+  function encode(ids, surprise, order) {
+    const mask = ids.reduce((a, id) => a + 2 ** order.indexOf(id), 0);
+    const body = (surprise ? "b" : "a") + mask.toString(36);
+    return body + checkChar(body);
+  }
+  // מחזיר {ids, surprise}, או null אם הקישור נחתך או השתבש
+  function decode(code, order) {
+    code = String(code || "").trim().toLowerCase();
+    if (!/^[ab][0-9a-z]+$/.test(code) || code.length < 3) return null;
+    const body = code.slice(0, -1);
+    if (checkChar(body) !== code.slice(-1)) return null;
+    let mask = parseInt(body.slice(1), 36);
+    if (!(mask > 0) || mask >= 2 ** order.length) return null;
+    const ids = order.filter((id, i) => Math.floor(mask / 2 ** i) % 2 === 1);
+    return { ids, surprise: body[0] === "b" && ids.length < order.length };
+  }
+
+  const WORDS = { 2: "שני", 3: "שלושה", 4: "ארבעה", 5: "חמישה", 6: "שישה", 7: "שבעה", 8: "שמונה", 9: "תשעה", 10: "עשרה" };
+  const many = n => `${WORDS[n] || n} מטופלים`;
+  // אילו תורנויות מתאימות למספר המטופלים שנבחרו. קצב ההגעות וההפרעות נלקחים מהתורנויות הרגילות.
+  function shiftsFor(count, surprise, shifts) {
+    const total = count + (surprise ? 1 : 0), out = [];
+    const base = n => shifts.find(s => s.count >= n) || shifts[shifts.length - 1];
+    const add = (n, name, about) => {
+      const b = base(n);
+      out.push({ id: 100 + n, no: String(out.length + 1), name, about, ready: true, count: n, all: n === total,
+        surprise: !!surprise && n > 1, arrivals: b.arrivals.slice(0, n), events: n > 3 ? b.events : 0, eventStretch: b.eventStretch });
+    };
+    const order = " לא יודעים מראש מי ומתי. צריך להחליט את מי רואים קודם.";
+    const extra = n => n > 3 ? " יש גם הפרעות מבחוץ: משפחות, טלפונים, מאבטח." : "";
+    add(1, "תורנות ראשונה: מטופל אחד", "מתחילים כאן. מטפלים במטופל אחד מההתחלה ועד הסוף.");
+    for (const n of [3, 6, 10]) if (n < total) add(n, `תורנות של ${many(n)}`, `${many(n)} מגיעים בזה אחר זה.${order}${extra(n)}`);
+    if (total > 1) add(total, `התורנות המלאה: ${many(total)}`, `כל המטופלים שנבחרו לכיתה, בזה אחר זה.${total > 3 ? "" : order}${extra(total)}`);
+    return out;
+  }
+  // הגרלת הרכב: עד 40% דחופים מאוד, השאר פחות דחופים, ומטופל מפתיע אחד מחוץ לבחירה אם המורה ביקש
+  function draw(shift, ids, everyone, isUrgent, last) {
+    const shuffle = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+    const pick = shift.surprise ? shuffle(everyone.filter(id => !ids.includes(id))).slice(0, 1) : [];
+    let pool = shuffle(ids);
+    if (shift.count === 1 && pool.length > 1) return [pool.find(id => id !== last)];
+    const need = shift.count - pick.length;
+    if (need >= pool.length) return shuffle([...pick, ...pool]);
+    const hot = Math.max(0, Math.round(shift.count * 0.4) - pick.filter(isUrgent).length);
+    const mine = pool.filter(isUrgent).slice(0, Math.min(hot, need));
+    mine.push(...pool.filter(id => !isUrgent(id)).slice(0, need - mine.length));
+    mine.push(...pool.filter(id => !mine.includes(id)).slice(0, need - mine.length));
+    return shuffle([...pick, ...mine]);
+  }
+
+  const api = { encode, decode, shiftsFor, draw };
+  if (typeof module !== "undefined") module.exports = api; else root.ClassLink = api;
+})(this);
+</script><script>const LINK = {"order": ["shimon", "tal", "yoav", "rivka", "itay", "shira", "maya", "neta", "alon", "victor", "yael", "hadas", "rotem", "shlomo", "omer", "mazal"], "shifts": [{"count": 1, "arrivals": [0.08]}, {"count": 3, "arrivals": [0.08, 3, 6]}, {"count": 6, "arrivals": [0.08, 2.5, 5, 8, 11, 14], "events": 3}, {"count": 10, "arrivals": [0.08, 2.5, 5, 7.5, 10, 13, 16, 19, 22.5, 26], "events": 4, "eventStretch": 1.2}, {"count": 16, "arrivals": [0.08, 2.5, 5, 7.5, 10, 13.5, 17, 20.5, 24, 27.5, 31.5, 35.5, 39.5, 43.5, 47.5, 51.5], "events": 6, "eventStretch": 1.5}]};</script><script>(function () {
   const pages = [...document.querySelectorAll(".page, .patient")];
   const links = [...document.querySelectorAll("#top nav a")];
   const $ = id => document.getElementById(id);
@@ -347,6 +452,47 @@ li.hide { display: none; }
     const el = document.getElementById(a.dataset.jump); if (!el) return;
     el.open = true; el.scrollIntoView({ behavior: "smooth", block: "start" });
   });
+  // ---------- הכנת משחק לכיתה ----------
+  const boxes = [...document.querySelectorAll('#p-class input[name="pt"]')];
+  const topicBoxes = [...document.querySelectorAll("#p-class input[data-topic]")];
+  const kids = tb => [...tb.closest("fieldset").querySelectorAll('input[name="pt"]')];
+  function classUpdate() {
+    topicBoxes.forEach(tb => { const k = kids(tb), n = k.filter(b => b.checked).length; tb.checked = n === k.length; tb.indeterminate = n > 0 && n < k.length; });
+    const on = boxes.filter(b => b.checked), ids = on.map(b => b.value), everyone = ids.length === LINK.order.length;
+    $("clsSurprise").disabled = everyone;
+    const surprise = $("clsSurprise").checked && !everyone;
+    $("clsCount").textContent = !ids.length ? "עדיין לא נבחרו מטופלים" : ids.length === 1 ? "נבחר מטופל אחד" : `נבחרו ${ids.length} מטופלים`;
+    $("clsOut").hidden = !ids.length;
+    const touched = topicBoxes.filter(tb => tb.checked || tb.indeterminate).length;
+    const tip = !ids.length ? "" : everyone ? "בחרתם את כל המטופלים, ולכן זה הקישור למשחק הרגיל, עם כל התורנויות שלו."
+      : touched === 1 && !surprise ? "כל המטופלים מאותו תחום. אם התלמידים יודעים את זה, קל יותר לנחש את האבחנה. אפשר להוסיף מטופל מפתיע."
+      : ids.length > 3 && on.every(b => b.dataset.urg === "1") ? "כל המטופלים שבחרתם במצב מסכן חיים. זו תורנות קשה מאוד." : "";
+    $("clsTip").textContent = tip; $("clsTip").hidden = !tip;
+    if (!ids.length) return;
+    const local = location.protocol === "file:";
+    const url = new URL(local ? "חדר מיון - המשחק.html" : "./", location.href.split("#")[0]);
+    if (!everyone) url.searchParams.set("class", ClassLink.encode(ids, surprise, LINK.order));
+    $("clsLink").value = url.href; $("clsOpen").href = url.href; $("clsLocal").hidden = !local;
+    $("clsCopy").textContent = "העתקת הקישור";
+    const list = everyone ? [] : ClassLink.shiftsFor(ids.length, surprise, LINK.shifts);
+    $("clsShifts").replaceChildren(...list.map(s => {
+      const li = document.createElement("li"), last = Math.round(s.arrivals[s.arrivals.length - 1]);
+      li.textContent = s.name + (s.count > 1 ? `. המטופל האחרון מגיע אחרי ${last} דקות.` : ".");
+      return li;
+    }));
+    if (everyone) $("clsShifts").innerHTML = "<li>כל התורנויות הרגילות של המשחק.</li>";
+  }
+  topicBoxes.forEach(tb => tb.addEventListener("change", () => { const on = tb.checked; kids(tb).forEach(b => { b.checked = on; }); classUpdate(); }));
+  [...boxes, $("clsSurprise")].forEach(b => b.addEventListener("change", classUpdate));
+  $("clsLink").addEventListener("focus", e => e.target.select());
+  $("clsCopy").onclick = async () => {
+    let ok = false;
+    try { await navigator.clipboard.writeText($("clsLink").value); ok = true; }
+    catch (e) { $("clsLink").select(); try { ok = document.execCommand("copy"); } catch (e2) {} }
+    $("clsCopy").textContent = ok ? "הועתק ✓" : "סמנו את הקישור והעתיקו";
+  };
+  classUpdate();
+
   window.addEventListener("hashchange", show);
   // הדפסה: פותחים הכול כדי שההסברים יודפסו
   window.addEventListener("beforeprint", () => current().querySelectorAll("details").forEach(d => d.open = true));

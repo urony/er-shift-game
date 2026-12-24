@@ -1,0 +1,10 @@
+{
+  "about": "חלוקת המטופלים לתחומים, לאתר המורה בלבד (לא נכנס למשחק, כדי לא לגלות אבחנות). כל מטופל בתחום אחד בדיוק.",
+  "topics": [
+    { "id": "cardio", "name": "קרדיולוגיה וכלי דם", "patients": ["shimon", "rivka", "shlomo"] },
+    { "id": "hema", "name": "המטולוגיה", "patients": ["shira", "omer", "mazal"] },
+    { "id": "endo", "name": "אנדוקרינולוגיה", "patients": ["yoav", "yael", "hadas", "rotem"] },
+    { "id": "nephro", "name": "נפרולוגיה ודרכי השתן", "patients": ["neta", "alon", "victor"] },
+    { "id": "misc", "name": "שונות", "patients": ["tal", "itay", "maya"] }
+  ]
+}

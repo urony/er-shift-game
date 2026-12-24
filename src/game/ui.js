@@ -964,7 +964,7 @@
     return out;
   }
 
-  function shiftName(s) { const sh = game.shifts.find(x => x.id === s.shift); return sh ? sh.name + " · " : ""; }
+  function shiftName(s) { const sh = game.shifts.find(x => x.id === s.shift); const n = s.shiftName || (sh && sh.name); return n ? n + " · " : ""; }
   function verdict(ok, text, mid) { return h("span", { class: `verdict${ok ? "" : mid ? " mid" : " no"}` }, text); }
 
   function renderReport() {
@@ -1095,7 +1095,7 @@
   // ---------- הפרעות מבחוץ (התורנות הגדולה) ----------
   // בוחרים 3 עד 4 הפרעות: קודם אלה שקשורות למטופלים שבמשמרת, ואחר כך כלליות. לכל בחירה יש מחיר בזמן.
   function planDisturbances(opts) {
-    const sh = game.shifts.find(x => x.id === (opts || {}).shift) || {};
+    const sh = (opts || {}).def || {};
     const s = S(); s.disturb = []; s.disturbLog = []; s.trust = 0;
     if (!sh.events) return;
     const shuffle = a => [...a].sort(() => Math.random() - 0.5);
@@ -1171,7 +1171,7 @@
   function begin(saved, opts) {
     Sound.unlock();
     if (saved) Engine.init(DATA, saved, onEvent);
-    else { Engine.newShift($("teamName").value.trim(), opts); planDisturbances(opts); }
+    else { Engine.newShift($("teamName").value.trim(), opts); S().shiftName = opts.def.name; S().classCode = opts.classCode; planDisturbances(opts); }
     if (saved) S().paused = false;
     renderCredit();
     save();
@@ -1179,11 +1179,23 @@
   }
 
   // ---------- בחירת תורנות ----------
+  // קישור לכיתה: ?class=קוד. מציגים רק תורנויות עם המטופלים שהמורה בחר, בלי לגלות מי הם או מאיזה תחום.
+  const classCode = new URLSearchParams(location.search).get("class");
+  const classSet = classCode == null ? null : ClassLink.decode(classCode, game.linkOrder);
+  const shiftList = () => classSet ? ClassLink.shiftsFor(classSet.ids.length, classSet.surprise, game.shifts) : game.shifts;
   function renderShifts(saved) {
-    $("shifts").replaceChildren(...game.shifts.map(s => h("div", { class: `shift${s.ready ? "" : " soon"}` },
+    if (classCode != null && !classSet) {
+      // קישור שנחתך: לא פותחים את כל המטופלים בשקט, כי ייתכן שיש ביניהם כאלה שהכיתה לא למדה
+      $("shifts").replaceChildren(h("div", { class: "linkbad", role: "alert" }, h("b", {}, "הקישור לא שלם"),
+        h("span", {}, "כנראה שחלק ממנו נחתך בהעתקה. בקשו מהמורה לשלוח אותו שוב."),
+        h("a", { href: location.pathname }, "או כניסה למשחק עם כל המטופלים")));
+      return;
+    }
+    if (classSet) $("pickTitle").textContent = "בחרו תורנות (הוכנה לכיתה שלכם)";
+    $("shifts").replaceChildren(...shiftList().map(s => h("div", { class: `shift${s.ready ? "" : " soon"}` },
       h("div", { class: "no" }, s.no),
       h("div", { class: "grow" }, h("b", {}, s.name), h("span", {}, s.about)),
-      s.ready ? h("button", { class: "btn primary", id: s.id === 1 ? "startBtn" : null, onclick: () => startShift(s, saved) }, "התחלה") : h("span", { class: "tag" }, "בקרוב"))));
+      s.ready ? h("button", { class: "btn primary", id: s.no === "1" ? "startBtn" : null, onclick: () => startShift(s, saved) }, "התחלה") : h("span", { class: "tag" }, "בקרוב"))));
   }
   function startShift(s, saved) {
     if (saved && !confirm("להתחיל תורנות חדשה? המשמרת השמורה תימחק.")) return;
@@ -1193,6 +1205,7 @@
     let last = null; try { last = localStorage.getItem("er-last"); } catch (e) {}
     let pick;
     if (want && pool.includes(want)) pick = [want];
+    else if (classSet) pick = ClassLink.draw(s, classSet.ids, game.linkOrder, id => Dt(id).trueUrgency === 1, last);
     else if (s.patients) pick = s.patients.filter(id => pool.includes(id)); // תורנות עם מטופלים קבועים
     else if (s.groups) {
       // מטופל אחד מכל קבוצה (למשל: אחד דחוף מאוד ושניים פחות), בלי כפילויות, ובסדר הגעה מעורבב
@@ -1205,7 +1218,7 @@
       pick = [...choices].sort(() => Math.random() - 0.5).slice(0, s.count);
     }
     try { localStorage.setItem("er-last", pick[0]); } catch (e) {}
-    begin(null, { shift: s.id, roster: pick, arrivals: s.arrivals });
+    begin(null, { shift: s.id, roster: pick, arrivals: s.arrivals, def: s, classCode: classSet ? classCode : "" });
   }
 
   function boot() {
@@ -1223,7 +1236,8 @@
     monitor.start();
     $("startImg").src = IMG((DATA.patients[0].media.images || {}).start || "");
     const saved = loadSaved();
-    if (saved) { $("resumeBtn").hidden = false; $("resumeBtn").textContent = `המשך המשמרת השמורה (${clockAt(saved.elapsed)})`; }
+    // ממשיכים רק משמרת שהתחילה מאותו קישור
+    if (saved && (saved.classCode || "") === (classCode || "")) { $("resumeBtn").hidden = false; $("resumeBtn").textContent = `המשך המשמרת השמורה (${clockAt(saved.elapsed)})`; }
     renderShifts(saved);
     // הרבה לשוניות: גלגלת העכבר מזיזה את שורת המטופלים (מימין לשמאל)
     $("nav").addEventListener("wheel", e => { const n = $("nav"); if (n.scrollWidth <= n.clientWidth || !e.deltaY) return; e.preventDefault(); n.scrollLeft -= e.deltaY; }, { passive: false });
